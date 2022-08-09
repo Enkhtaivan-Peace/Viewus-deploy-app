@@ -35,7 +35,7 @@ const FormRow: FC<any> = ({
         <FieldWrapper>
           <Field
             inputType={inputType}
-            label={"이메일 주소"}
+            label={"비밀번호 확인"}
             name={"passwordRepeat"}
             required={required}
             register={register}
