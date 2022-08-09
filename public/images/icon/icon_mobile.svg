@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+    <mask id="u7at8y3q6a" width="14" height="14" x="0" y="0" maskUnits="userSpaceOnUse">
+        <path fill="#C4C4C4" d="M0 0H14V14H0z"/>
+    </mask>
+    <g mask="url(#u7at8y3q6a)">
+        <path fill="#3E3F40" fill-rule="evenodd" d="M5.333.333H12c.735 0 1.333.598 1.333 1.334v10.666c0 .736-.598 1.334-1.333 1.334H5.333c-.735 0-1.333-.598-1.333-1.333V1.667C4 .93 4.598.333 5.333.333zm0 2v8h6.668l-.001-8H5.333zM8.667 13c.552 0 1-.448 1-1s-.448-1-1-1c-.553 0-1 .448-1 1s.447 1 1 1z" clip-rule="evenodd"/>
+    </g>
+</svg>

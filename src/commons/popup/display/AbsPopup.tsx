@@ -1,0 +1,182 @@
+import React from "react";
+import styled, { css } from "styled-components";
+import { commonSVG } from "styles/svgIcon";
+import { AbsPopupType } from "../AbsPopupType";
+import {
+  useAbsPopupButton,
+  useAbsPopupData,
+  useAbsPopupTitle,
+} from "../store/absPopupHook";
+import { ButtonState, IButton } from "../store/absPopupVo";
+
+const MsgWrapper = styled.div<{ width: number | string }>`
+  display: flex;
+  flex-direction: column;
+  width: ${props => {
+    switch (typeof props.width) {
+      case "number":
+        return props.width + "px";
+      case "string":
+        return props.width;
+    }
+  }};
+  min-height: 150px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+  border: solid 1px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+`;
+
+const headerStyle = () => {
+  return css`
+    display: flex;
+    position: relative;
+    min-height: 55px;
+    padding: 15px 25px;
+    border-bottom: 1px solid ${props => props.theme.colors.borderGrey};
+    justify-content: center;
+
+    button {
+      position: absolute;
+      right: 25px;
+      width: 25px;
+      height: 25px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: url(${commonSVG.close("323232")}) no-repeat center center;
+
+      &:before,
+      &:after {
+        margin: 0;
+      }
+    }
+  `;
+};
+
+const MsgHeader = styled.div`
+  ${headerStyle};
+`;
+
+const bodyStyle = () => {
+  return css`
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      display: block;
+      margin-bottom: 13px;
+    }
+  `;
+};
+
+const MsgBody = styled.div<{ type: AbsPopupType | string }>`
+  ${bodyStyle};
+
+  ${props => {
+    switch (props.type) {
+      case AbsPopupType.WARNING:
+        return css`
+          padding: 85px 60px 5px 60px;
+          background: url("../../../images/icon/icon_error.png") no-repeat
+            center 30px;
+          background-size: 40px;
+        `;
+      case AbsPopupType.INPUT:
+        return css`
+          padding: 20px 26px;
+        `;
+      case AbsPopupType.ALERT:
+      case AbsPopupType.CONFIRM:
+        return css`
+          padding: 55px 60px 25px 60px;
+        `;
+      default:
+        return css`
+          padding: 20px;
+        `;
+    }
+  }}
+`;
+
+const MsgFooter = styled.div<{ type: AbsPopupType | string }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 20px 25px;
+
+  & > * {
+    flex-grow: 1;
+    margin-left: 15px;
+  }
+
+  & > *:first-child {
+    margin-left: 0;
+  }
+`;
+
+function AbsPopupTitle(props: { type: AbsPopupType | string }) {
+  const { title, isClose, close } = useAbsPopupTitle(props.type);
+  return (
+    <>
+      {title !== undefined || isClose === true ? (
+        <MsgHeader>
+          <h3>{title}</h3>
+          {isClose && (
+            <button onClick={close.bind(null, ButtonState.NO)}></button>
+          )}
+        </MsgHeader>
+      ) : (
+        <></>
+      )}
+    </>
+  );
+}
+
+function AbsPopupButtonList(props: { type: AbsPopupType | string }) {
+  const { buttonOption, Button, close } = useAbsPopupButton(props.type);
+  return (
+    <MsgFooter type={props.type}>
+      {buttonOption?.map((item: IButton, idx: number) => {
+        if (Button !== undefined) {
+          return (
+            <Button
+              key={idx}
+              {...item}
+              onClick={close.bind(null, item?.state)}
+            />
+          );
+        } else {
+          return (
+            <button key={idx} {...item} onClick={close.bind(null, item?.state)}>
+              {item.text}
+            </button>
+          );
+        }
+      })}
+    </MsgFooter>
+  );
+}
+
+export interface IAbsPopupProps {
+  type: AbsPopupType | string;
+  children?: React.ReactNode;
+}
+
+function AbsPopup(props: IAbsPopupProps) {
+  const { width, ButtonWrapper } = useAbsPopupData(props.type);
+  return (
+    <>
+      <MsgWrapper width={width ? width : 440}>
+        <AbsPopupTitle type={props.type} />
+        <MsgBody type={props.type}>{props.children}</MsgBody>
+        {ButtonWrapper !== undefined ? (
+          <ButtonWrapper />
+        ) : (
+          <AbsPopupButtonList type={props.type} />
+        )}
+      </MsgWrapper>
+    </>
+  );
+}
+export default React.memo(AbsPopup);

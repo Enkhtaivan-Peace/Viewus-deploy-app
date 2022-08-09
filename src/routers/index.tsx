@@ -1,0 +1,114 @@
+import React, { Suspense } from "react";
+import { useRoutes } from "react-router-dom";
+import Spinner from "commons/loading/display/Spinner";
+import ProtectedRoute from "./ProtectedRoute";
+import {
+  AdminHomePage,
+  AdminLogin,
+  ContentPage,
+  PpSaPage,
+  PpSaAdd,
+  PpsaList,
+  CustomersPage,
+  CustomerAdd,
+  CustomerEdit,
+  LoginTestPage,
+} from "pages";
+const MainRouters = () => {
+  const routes = [
+    {
+      path: "/testLogin",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <LoginTestPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: "/content",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <ContentPage />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/pp/create",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <PpSaAdd />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/pp",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <PpsaList />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/customers/create",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <CustomerAdd />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/customers/:id/edit",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <CustomerEdit />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/customers",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <CustomersPage />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <AdminHomePage />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/login",
+      element: <AdminLogin />,
+    },
+    {
+      path: "*",
+      element: <div>페이지 없음</div>,
+    },
+  ];
+  const mainRouters = useRoutes(routes);
+  return (
+    <Suspense fallback={<Spinner text="로딩중입니다." />}>
+      {mainRouters}
+    </Suspense>
+  );
+};
+
+export default MainRouters;

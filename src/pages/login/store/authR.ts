@@ -1,0 +1,57 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import Http, { IRes } from "commons/Http";
+
+import { Grade, ILoginFetc, IResLogin, ITokenInfo } from "./authVo";
+import { rdxRemoveCookie, rdxSetCookie } from "commons/cookies/cookiesR";
+import { createAppThunk } from "store/common";
+// import { HttpR } from "../../../commons/Http";
+
+// 이름 설정
+const name = "login";
+
+/**
+ * 저장될 유저 정보 인터페이스 설정
+ */
+export interface IAuth {
+  isLogin: boolean;
+  name?: string;
+  grade?: Grade;
+  company_id?: number;
+  reference_id?: number;
+  token?: string;
+}
+
+/**
+ * CSR 에서 로그인을 위한 서버통신 액션 함수
+ * 비동기 함수를 생성 pending, fulfilled, rejected 를 실행되게
+ */
+export const apiPlogin = createAppThunk<IResLogin, ILoginFetc>(
+  `${name}/apiPlogin`,
+  async (params, thunkApi) => {
+    const res = await Http.post<IRes<IResLogin>>(`/staff/auth/signin`, params);
+    thunkApi.dispatch(
+      rdxSetToken({
+        value: res.data.content?.refresh_token.token as string,
+        expire: res.data.content?.refresh_token.expireDate as string,
+      })
+    );
+    return res.data;
+  }
+);
+
+const loginSlice = createSlice({
+  name,
+  initialState: { isLogin: false, token: undefined } as IAuth,
+  reducers: {
+    rdxSetToken(
+      state: IAuth,
+      action: PayloadAction<{ value: string; expire: string }>
+    ) {
+      state.isLogin = true;
+      state.token = action.payload.value;
+    },
+  },
+});
+export const { rdxSetToken } = loginSlice.actions;
+// data 를 관리하는 reducer 기본 반환 설정
+export default loginSlice.reducer;
