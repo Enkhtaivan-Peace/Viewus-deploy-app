@@ -20,7 +20,7 @@ const CustomerAdd = () => {
     {
       inputType: "password",
       name: "password",
-      label: "비밀번호",
+      label: "비밀번호 확인",
       required: true,
       descText:
         "공백없이 8~15글자의 영문 대소문자, 숫자, 일부 특수기호만을 조합해 만들어 주세요(사용가능한 특수기호 : !@#$%^&*()_+=><)",
