@@ -93,7 +93,7 @@ export function useDeletePopup() {
     dispatch(
       rdxPopupOpen({
         width: 540,
-        type: PopupType.GRID,
+        type: PopupType.DELETEPOPUP,
         title: title,
         data: data,
         isClose: true,

@@ -21,7 +21,7 @@ const PpSaAdd = () => {
     {
       inputType: "select",
       name: "contentTime",
-      selectArr: ["1 цаг", "2 цаг", "3 цаг", "4 цаг"],
+      selectOption: ["1 цаг", "2 цаг", "3 цаг", "4 цаг"],
       label: "콘텐츠 크롤링",
       required: true,
     },

@@ -7,7 +7,7 @@
     "serve:test": "env-cmd -f .env.development react-scripts start",
     "serve:live": "env-cmd -f .env.production react-scripts start",
     "analyze": "npx cra-bundle-analyzer",
-    "build": "react-scripts build",
+    "build": "env-cmd -f .env.production react-scripts build && mv build dist",
     "build:dev": "BUILD_PATH='./dist' env-cmd -f .env.production.dev react-scripts build",
     "build:test": "BUILD_PATH='./dist' env-cmd -f .env.development react-scripts build",
     "test": "react-scripts test",

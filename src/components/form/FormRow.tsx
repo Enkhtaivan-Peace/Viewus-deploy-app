@@ -4,16 +4,18 @@ import { Field } from "./parts";
 import { IFormValues } from "./type";
 import { FormField, FieldWrapper } from "./style";
 import { Text } from "styles/components";
-const FormRow: FC<any> = ({
-  inputType,
-  label,
-  name,
-  required,
-  register,
-  errors,
-  watch,
-  descText,
-}) => {
+const FormRow: FC<any> = props => {
+  const {
+    inputType,
+    label,
+    name,
+    required,
+    register,
+    errors,
+    watch,
+    selectOption,
+    descText,
+  } = props;
   return (
     <FormField>
       <FieldWrapper>
@@ -21,6 +23,7 @@ const FormRow: FC<any> = ({
           inputType={inputType}
           label={label}
           name={name as Path<IFormValues>}
+          selectOption={selectOption}
           required={required}
           register={register}
           errors={errors}
@@ -35,7 +38,7 @@ const FormRow: FC<any> = ({
         <FieldWrapper>
           <Field
             inputType={inputType}
-            label={"비밀번호 확인"}
+            label={"이메일 주소"}
             name={"passwordRepeat"}
             required={required}
             register={register}

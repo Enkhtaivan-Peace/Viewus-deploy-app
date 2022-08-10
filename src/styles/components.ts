@@ -333,6 +333,21 @@ export const SelectWrapper = styled.div`
   text-align: left;
 `;
 
+export const SelectBox = styled.select`
+  width: 150px;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--font-primary);
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  z-index: 99;
+  border: 1px solid var(--border-primary);
+  & option {
+  }
+`;
+
 export const ListTitleBox = styled.div`
   display: flex;
   align-items: center;

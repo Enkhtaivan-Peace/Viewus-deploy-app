@@ -19,18 +19,23 @@ const Error = styled.div`
   left: 0;
   color: red;
 `;
+
 const Field = ({
   name,
   inputType,
   label,
   register,
   required,
+  selectOption,
   errors,
+  login,
 }: InputProps) => {
-  function checkInputRender(inputType: string) {
-    if (inputType === "select") return <Select />;
+  const checkInputRender = (inputType: string) => {
+    if (inputType === "select")
+      return <Select {...register(name)} selectOption={selectOption} />;
     return <Input inputSize="400px" type={inputType} {...register(name)} />;
-  }
+  };
+  console.log("errors", errors);
   return (
     <div style={{ display: "flex", alignItems: "center" }}>
       <div style={{ width: "120px" }}>
@@ -41,7 +46,7 @@ const Field = ({
       <div>
         <MainInputWrapper>
           {checkInputRender(inputType!)}
-          <Error>{errors && errors[name]?.message}</Error>
+          <Error>{login ? null : errors && errors[name]?.message}</Error>
         </MainInputWrapper>
       </div>
     </div>

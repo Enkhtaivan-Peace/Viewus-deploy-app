@@ -12,6 +12,7 @@ import SVG from "styles/svgIcon";
 const BtnCommon = css<{
   thin?: boolean;
   maxWidth?: string;
+  width?: string;
 }>`
   display: inline-flex;
   justify-content: center;
@@ -22,6 +23,9 @@ const BtnCommon = css<{
   letter-spacing: -0.2px;
   transition: border 0.1s;
   max-width: ${props => (props.maxWidth ? props.maxWidth : "auto")};
+  width: ${props => {
+    return props.width ? props.width + " !important" : "auto";
+  }};
 
   &:hover {
     cursor: pointer;
@@ -373,6 +377,7 @@ const ButtonComponent = styled.button<{
   disabled?: boolean;
   isHover?: boolean;
   maxWidth?: string;
+  width?: string;
 }>`
   ${BtnCommon};
 
@@ -471,6 +476,7 @@ const ButtonComponent = styled.button<{
 
 export interface IButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  width?: string;
   maxWidth?: string;
   text?: string;
   kinds?: ButtonType;
@@ -523,6 +529,7 @@ function Button(
       onMouseUp={props.onMouseUp}
       onMouseDown={props.onMouseDown}
       maxWidth={props.maxWidth}
+      width={props.width}
       type={props.type && props.type}
     >
       {props.text}

@@ -23,31 +23,6 @@ export const PassRepeatText = styled.span`
   margin-right: 19px;
 `;
 
-export const PageTitleWrapper = styled.div`
-  width: 100%;
-  margin-top: 0px;
-  margin-bottom: 10px;
-  padding: 40px 44px 20px 42px;
-  border-bottom: 1px solid #e0e0e0;
-  display: "flex";
-  justify-content: "space-between";
-`;
-export const Ad = styled.span`
-  font-family: Inter;
-  font-size: 18px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: left;
-`;
-export const AdTitle = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-`;
-
 export const Buttons = styled.div`
   button:first-child {
     margin-right: 10px;

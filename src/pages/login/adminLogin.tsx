@@ -13,6 +13,7 @@ import {
   AdError,
   InputTextLine,
 } from "styles/frontStyles";
+import Form from "components/form/Form";
 
 interface IInputTextProps {
   label: string;
@@ -70,24 +71,18 @@ function AdminLogin(): JSX.Element {
       alert("아이디 혹은 비밀번호를 확인해주세요.");
     }
   };
-  const InputListData = [
+  const loginFields = [
     {
-      id: "id",
       label: "이메일",
-      //   placeholder: "아이디를 입력하세요",
-      target: passwordRef,
-      value: id,
-      setValue: setValue,
+      name: "email",
+      inputType: "text",
+      required: true,
     },
     {
-      id: "password",
-      type: "password",
       label: "비밀번호",
-      //   placeholder: "비밀번호를 입력하세요",
-      refTarget: passwordRef,
-      value: password,
-      next: submitHandler,
-      setValue: setValue,
+      name: "password",
+      inputType: "password",
+      required: true,
     },
   ];
   return (
@@ -97,20 +92,7 @@ function AdminLogin(): JSX.Element {
           <img src="./images/admin_login.png" />
           <Add>AD</Add>
         </ImgAD>
-        <InputTextRow>
-          {InputListData.map((item, idx) => (
-            <InputLabelText key={idx} {...item} />
-          ))}
-          <AdError>이메일 또는 비밀번호를 다시 확인 해주세요.</AdError>
-          <Button
-            type="submit"
-            text="로그인"
-            btnSize={ButtonSize.LOGIN}
-            color={ButtonColor.LOGIN}
-            ref={submitRef}
-            // onClick={submitHandler}
-          />
-        </InputTextRow>
+        <Form login fields={loginFields} />
       </AdContent>
     </AdminContent>
   );
