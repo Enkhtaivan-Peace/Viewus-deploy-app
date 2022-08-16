@@ -18,13 +18,13 @@ import React from "react";
  */
 export function useClosePopup(type: AbsPopupType | string) {
   const { callBack, returnData } = useSelectorEq((state: ICommonsStore) => ({
-    callBack: state.popups.popup[type].callBack,
+    callBack: state.popups.popup[type]?.callBack,
     returnData: state.popups.returnData[type],
   }));
   const dispatch = useDispatch();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const close = async (state?: ButtonState, params?: any): Promise<void> => {
-    if (callBack) {
+    if (callBack && typeof callBack === "function") {
       const st = state ? state : ButtonState.NO;
       if (returnData || params !== undefined) {
         callBack({ ...returnData, ...params, state: st });

@@ -7,12 +7,15 @@ import Button from "components/ui/Button";
 import { useNavigate } from "react-router-dom";
 import { FormProps } from "./type";
 const GeneralForm: FC<FormProps> = ({
+  edit,
   fields,
   errors,
   register,
+  setValue,
   watch,
   handleSubmit,
   onSubmit,
+  defaultValue,
 }) => {
   const navigate = useNavigate();
   return (
@@ -21,7 +24,7 @@ const GeneralForm: FC<FormProps> = ({
         padding="40px 52px 12px 45px"
         style={{ borderBottom: "1px solid #e0e0e0" }}
       >
-        <Position yAxis="space-between">
+        <Position yAxis="space-between" width="100%">
           <Title size="lg" weight="medium">
             사용자 등록
           </Title>
@@ -43,6 +46,7 @@ const GeneralForm: FC<FormProps> = ({
               thin={true}
               ellipsis={false}
               text="등록하기"
+              onClick={() => setValue()}
             />
           </Buttons>
         </Position>
@@ -56,8 +60,11 @@ const GeneralForm: FC<FormProps> = ({
                   key={`form-row-${idx}`}
                   {...field}
                   register={register}
+                  setValue={setValue}
                   errors={errors}
                   watch={watch}
+                  edit={edit}
+                  // defaultValue={defaultValue && defaultValue[field?.name]}
                 />
               </Item>
             );
@@ -67,4 +74,4 @@ const GeneralForm: FC<FormProps> = ({
   );
 };
 
-export default GeneralForm;
+export default React.memo(GeneralForm);

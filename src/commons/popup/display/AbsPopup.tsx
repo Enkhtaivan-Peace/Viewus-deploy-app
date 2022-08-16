@@ -12,6 +12,7 @@ import { ButtonState, IButton } from "../store/absPopupVo";
 const MsgWrapper = styled.div<{ width: number | string }>`
   display: flex;
   flex-direction: column;
+  position: relative;
   width: ${props => {
     switch (typeof props.width) {
       case "number":
@@ -25,6 +26,22 @@ const MsgWrapper = styled.div<{ width: number | string }>`
   box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
   border: solid 1px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;
+  & .close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: url(${commonSVG.close("323232")}) no-repeat center center;
+
+    &:before,
+    &:after {
+      margin: 0;
+    }
+  }
 `;
 
 const headerStyle = () => {
@@ -35,22 +52,6 @@ const headerStyle = () => {
     padding: 15px 25px;
     border-bottom: 1px solid ${props => props.theme.colors.borderGrey};
     justify-content: center;
-
-    button {
-      position: absolute;
-      right: 25px;
-      width: 25px;
-      height: 25px;
-      padding: 0;
-      margin: 0;
-      border: 0;
-      background: url(${commonSVG.close("323232")}) no-repeat center center;
-
-      &:before,
-      &:after {
-        margin: 0;
-      }
-    }
   `;
 };
 
@@ -119,15 +120,18 @@ function AbsPopupTitle(props: { type: AbsPopupType | string }) {
   const { title, isClose, close } = useAbsPopupTitle(props.type);
   return (
     <>
-      {title !== undefined || isClose === true ? (
+      {title !== undefined ? (
         <MsgHeader>
           <h3>{title}</h3>
-          {isClose && (
-            <button onClick={close.bind(null, ButtonState.NO)}></button>
-          )}
         </MsgHeader>
       ) : (
         <></>
+      )}
+      {isClose && (
+        <button
+          className="close"
+          onClick={close.bind(null, ButtonState.NO)}
+        ></button>
       )}
     </>
   );
@@ -143,12 +147,16 @@ function AbsPopupButtonList(props: { type: AbsPopupType | string }) {
             <Button
               key={idx}
               {...item}
-              onClick={close.bind(null, item?.state)}
+              onClick={close.bind(null, item?.state, undefined)}
             />
           );
         } else {
           return (
-            <button key={idx} {...item} onClick={close.bind(null, item?.state)}>
+            <button
+              key={idx}
+              {...item}
+              onClick={close.bind(null, item?.state, undefined)}
+            >
               {item.text}
             </button>
           );

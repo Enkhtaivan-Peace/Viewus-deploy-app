@@ -1,4 +1,4 @@
-import React, { FC, useCallback } from "react";
+import React, { FC, useCallback, useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { FormProps, IFormValues } from "./type";
 import useLayout from "components/layouts/hooks/useLayout";
@@ -9,9 +9,15 @@ import {
 } from "./validation";
 import LoginForm from "./LoginForm";
 import GeneralForm from "./GeneralForm";
-const Form: FC<FormProps> = ({ fields, login, children }) => {
+const Form: FC<FormProps> = ({
+  fields,
+  login,
+  edit,
+  defaultValue,
+  onSubmit,
+  children,
+}) => {
   const { pageName } = useLayout();
-  console.log("pageName", pageName);
   const checkFormValidationRule = useCallback(
     (pageName: string) => {
       if (pageName === "pp") {
@@ -33,11 +39,17 @@ const Form: FC<FormProps> = ({ fields, login, children }) => {
     register,
     handleSubmit,
     watch,
+    setValue,
+    reset,
     formState: { errors },
   } = useForm<IFormValues>(validationRule);
-  const onSubmit: SubmitHandler<IFormValues> = data => console.log(data);
+  // const onSubmit: SubmitHandler<IFormValues> = data => console.log(data);
 
-  console.log(watch("name"));
+  // console.log(watch("name"));
+  useEffect(() => {
+    reset(defaultValue);
+  }, [defaultValue]);
+
   if (login) {
     return (
       <LoginForm
@@ -55,9 +67,12 @@ const Form: FC<FormProps> = ({ fields, login, children }) => {
       register={register}
       handleSubmit={handleSubmit}
       onSubmit={onSubmit}
+      setValue={setValue}
       errors={errors}
+      edit={edit}
+      // defaultValue={defaultValue}
     />
   );
 };
 
-export default Form;
+export default React.memo(Form);

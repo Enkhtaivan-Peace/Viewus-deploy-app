@@ -19,10 +19,14 @@ const Arrow = styled.div`
 interface SelectProps {
   register: any;
   selectOption: Array<any>;
+  defaultValue?: string;
 }
-function Select({ register, selectOption }: SelectProps): JSX.Element {
+function Select({
+  register,
+  selectOption,
+  defaultValue,
+}: SelectProps): JSX.Element {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  console.log("from select:", selectOption);
   const renderChevron = useCallback(
     (isExpanded: boolean): JSX.Element => {
       return isExpanded ? <Arrow>&#9650;</Arrow> : <Arrow>&#9660;</Arrow>;
@@ -31,17 +35,16 @@ function Select({ register, selectOption }: SelectProps): JSX.Element {
   );
   return (
     <SelectBoxWrapper>
-      <SelectBox
-        name="cars"
-        id="cars"
-        onClick={() => setIsExpanded(prevState => !prevState)}
-      >
+      <SelectBox onClick={() => setIsExpanded(prevState => !prevState)}>
         {selectOption?.length > 0 &&
-          selectOption.map((option, idx) => (
-            <option key={idx} value={option}>
-              {option}
-            </option>
-          ))}
+          selectOption.map((optionText, idx) => {
+            const optionValue = +optionText.replace(/\D/g, "");
+            return (
+              <option key={"select-" + idx} value={optionValue}>
+                {optionText}
+              </option>
+            );
+          })}
       </SelectBox>
       {renderChevron(isExpanded)}
     </SelectBoxWrapper>

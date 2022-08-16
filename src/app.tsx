@@ -7,10 +7,12 @@ import LoadingView from "commons/loading/LoadingView";
 import Layer from "commons/layers/LayerController";
 import MainRouters from "routers";
 import { BrowserRouter } from "react-router-dom";
+import DeletePopup from "components/popup/display/DeletePopup";
+import { PageProvider } from "pages/pageCtx/PageContext";
 
 function RootApp(): JSX.Element {
   const [theme] = useState<DefaultTheme>(lightTheme);
-
+  console.log(`env path:`, process.env.REACT_APP_BACKEND_URL);
   return (
     <ThemeProvider theme={{ ...theme }}>
       <GlobalStyle />
@@ -18,7 +20,9 @@ function RootApp(): JSX.Element {
       <LoadingView />
       <Layer />
       <BrowserRouter>
-        <MainRouters />
+        <PageProvider>
+          <MainRouters />
+        </PageProvider>
       </BrowserRouter>
     </ThemeProvider>
   );

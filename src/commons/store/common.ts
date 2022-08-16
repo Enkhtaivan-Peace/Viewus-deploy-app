@@ -68,9 +68,13 @@ export const useAbsApi = <State extends ICommonsStore>(
         case 200:
         case 201:
         case 204:
-        case 400:
           return res.payload as IRes<Returned>;
+        case 400:
+        case 404:
+        case 405:
         case 409:
+        case 460:
+        case 500:
           return res.payload as IRes<Returned>;
         default:
           // navigates("/");

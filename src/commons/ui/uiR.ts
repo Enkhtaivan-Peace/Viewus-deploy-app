@@ -122,6 +122,9 @@ function stateRemove(state: IUi, action: IUiAction) {
       break;
     case UiType.CHECK_BOX:
       delete state.checkBox[action.key][action.value as string];
+      if (Object.keys(state.checkBox[action.key]).length === 0) {
+        delete state.checkBox[action.key];
+      }
       break;
     case UiType.CHECK_BOX_GROUP:
       delete state.checkBoxGoup[action.key];

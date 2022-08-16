@@ -1,11 +1,10 @@
 export { default as AdminHomePage } from "./AdminHomePage/AdminHomePage";
-export { default as AdminLogin } from "./login/adminLogin";
+export { default as AdminLogin } from "./login/login";
 export { default as ContentPage } from "./ContentPage";
 export { default as CustomersPage } from "./CustomersPage/CustomerList";
 export { default as CustomerAdd } from "./CustomersPage/CustomerAdd";
 export { default as CustomerEdit } from "./CustomersPage/CustomerEdit";
 export { default as LoginTestPage } from "./login/login";
-export { default as LoginPage } from "./LoginPage/LoginPage";
-export { default as PpSaPage } from "./PpSaPage/PpsaList";
 export { default as PpSaAdd } from "./PpSaPage/PpSaAdd";
+export { default as PpSaEdit } from "./PpSaPage/PpSaEdit";
 export { default as PpsaList } from "./PpSaPage/PpsaList";

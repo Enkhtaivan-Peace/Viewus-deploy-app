@@ -1,36 +1,29 @@
 import React, { FC } from "react";
 import styled from "styled-components";
+import { Wrapper } from "styles/components";
 import { Header, Sidebar } from "./index";
 interface MainLayoutProps {
   children: JSX.Element;
 }
 
-const MainLayoutWrapper = styled.div`
-  width: 100%;
-  margin: 0 auto;
-  background-color: #f6f6f6;
-`;
-
-const MainWrapper = styled.main`
-  display: flex;
-`;
-
 const PageWrapper = styled.div`
   width: 100%;
-  margin-top: 5px;
-  padding: 0px 7px;
+  height: 100vh;
+  min-height: 100%;
+  margin: 10px;
+  padding: 0px 10px;
   background-color: #fff;
 `;
 
 const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   return (
-    <MainLayoutWrapper>
+    <Wrapper column bg="#f6f6f6">
       <Header />
-      <MainWrapper>
+      <Wrapper>
         <Sidebar />
         <PageWrapper>{children}</PageWrapper>
-      </MainWrapper>
-    </MainLayoutWrapper>
+      </Wrapper>
+    </Wrapper>
   );
 };
 

@@ -4,7 +4,6 @@ import Button from "components/ui/Button";
 import {
   HeaderThreeButton,
   HeaderBox,
-  HeaderTitle,
   HeaderTitleBox,
   Divider,
   PpNameTitle,
@@ -13,12 +12,13 @@ import {
   BestContentTitle,
 } from "./style";
 import Switch from "components/uiCustom/switch/switch";
+import { Title } from "styles/components";
 const PpSlotControl = () => {
   return (
     <div>
       <HeaderBox>
         <HeaderTitleBox>
-          <HeaderTitle>PP사 슬롯 관리</HeaderTitle>
+          <Title>PP사 슬롯 관리</Title>
           <HeaderThreeButton>
             <Button
               text="초기화"
@@ -39,6 +39,11 @@ const PpSlotControl = () => {
         <PpNameTitle>PP사 이름</PpNameTitle>
         <BestContentBox>
           <BestContentTitle>인기 급상승</BestContentTitle>
+          <Button
+            text="초기화"
+            btnSize={ButtonSize.CONTENT}
+            color={ButtonColor.WHITE}
+          />
           <Switch />
         </BestContentBox>
         <DividerPpName />

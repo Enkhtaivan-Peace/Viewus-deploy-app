@@ -1,6 +1,5 @@
 import PPCompanyList from "components/uiCustom/list/ppcompanylist";
-import React, { useState } from "react";
-import { styled } from "styles/theme";
+import React from "react";
 import Button from "components/ui/Button";
 import {
   ButtonColor,
@@ -10,23 +9,41 @@ import {
 } from "components/ComponentsType";
 import {
   HeaderBox,
-  HeaderTitle,
   HeaderTitleBox,
   HeaderInput,
   Divider,
   SearchButton,
   SearchContainer,
 } from "./style";
+import { Title } from "styles/components";
+const data = [
+  {
+    id: Date.now() + 1,
+    companyName: "PP사 이름",
+    watched: "999",
+  },
+  {
+    id: Date.now() + 2,
+    companyName: "PP사 이름",
+    watched: "999",
+  },
+  {
+    id: Date.now() + 3,
+    companyName: "PP사 이름",
+    watched: "999",
+  },
+  {
+    id: Date.now() + 4,
+    companyName: "PP사 이름",
+    watched: "999",
+  },
+];
 const PpContentControl = (props: any) => {
-  const [clicked, setClicked] = useState(false);
-  const handleChange = () => {
-    setClicked(!clicked);
-  };
   return (
     <div>
       <HeaderBox>
         <HeaderTitleBox>
-          <HeaderTitle>PP사 관리</HeaderTitle>
+          <Title>PP사 관리</Title>
           <Button text="등록하기" btnSize={ButtonSize.CUSTOMER} />
         </HeaderTitleBox>
         <Divider />
@@ -42,9 +59,7 @@ const PpContentControl = (props: any) => {
           </SearchButton>
         </SearchContainer>
       </HeaderBox>
-      <PPCompanyList onClick={handleChange} clicked={clicked} />
-      <PPCompanyList />
-      <PPCompanyList />
+      <PPCompanyList data={data} />
     </div>
   );
 };

@@ -44,7 +44,7 @@ ${ResetStyle};
   --btn-positive: ${props => props.theme.colors.btnPositive};
   --btn-positive-hover: ${props => props.theme.colors.btnPositiveHover};
   
-  --font-family-title: ${props => props.theme.fontFamily.title};
+  --font-family-title: ${props => props.theme.fontFamily.bold};
   --font-family-normal: ${props => props.theme.fontFamily.normal};
 
   --font-size-sm: ${props => props.theme.fontSize.text.sm}

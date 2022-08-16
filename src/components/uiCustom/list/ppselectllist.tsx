@@ -1,4 +1,5 @@
 import React from "react";
+import { Item, Text } from "styles/components";
 import {
   ListBox,
   ListIndex,
@@ -12,16 +13,16 @@ const PpSelectList = (props: any) => {
     <div>
       {props.data ? (
         (props.data || []).map((elment: any, idx: any) => (
-          <div key={elment.id}>
+          <Item key={elment.id}>
             <ListBox>
               <ListIndex>{idx + 1}</ListIndex>
               <ListTextAndSwitch>
-                <p>{elment.name}</p>
+                <Text size="md">{elment.name}</Text>
                 <Switch id={elment.id} />
               </ListTextAndSwitch>
             </ListBox>
             <Divider></Divider>
-          </div>
+          </Item>
         ))
       ) : (
         <div></div>

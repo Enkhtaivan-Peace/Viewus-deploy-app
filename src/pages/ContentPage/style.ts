@@ -15,17 +15,6 @@ export const Divider = styled.div`
   margin: 7px 0 9px;
   background-color: #e0e0e0;
 `;
-export const HeaderTitle = styled.span`
-  font-family: Inter;
-  font-size: 12px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: left;
-  color: #000;
-`;
 export const HeaderInput = styled.input`
   width: 100%;
   border-radius: 2px;
@@ -73,7 +62,7 @@ export const SearchContainer = styled.div`
 export const SearchButton = styled.div`
   position: absolute;
   margin-right: 7px;
-  margin-top: 1px;
+  margin-top: 3px;
   button {
     width: 15px;
     height: 15px;

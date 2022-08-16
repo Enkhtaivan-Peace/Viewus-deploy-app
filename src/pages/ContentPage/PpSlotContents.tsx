@@ -10,20 +10,39 @@ import ListPP from "components/uiCustom/list/pplist";
 import {
   HeaderThreeButton,
   HeaderBox,
-  HeaderTitle,
   HeaderTitleBox,
   HeaderInput,
   Divider,
   SearchButton,
   SearchContainer,
 } from "./style";
-
+import { Title } from "styles/components";
+const data = [
+  {
+    id: Date.now() + 1,
+    content:
+      "가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카",
+    smallText: "PP명ㅣPP 전체 카테고리 ㅣ콘텐츠 등록시간",
+  },
+  {
+    id: Date.now() + 2,
+    content:
+      "가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카",
+    smallText: "PP명ㅣPP 전체 카테고리 ㅣ콘텐츠 등록시간",
+  },
+  {
+    id: Date.now() + 3,
+    content:
+      "가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카 가나다라마바사 아자차카",
+    smallText: "PP명ㅣPP 전체 카테고리 ㅣ콘텐츠 등록시간",
+  },
+];
 const PpSlotContents = (props: any) => {
   return (
     <div>
       <HeaderBox>
         <HeaderTitleBox>
-          <HeaderTitle>슬롯별 콘텐츠 관리</HeaderTitle>
+          <Title>슬롯별 콘텐츠 관리</Title>
           <HeaderThreeButton>
             <Button
               text="초기화"
@@ -51,7 +70,7 @@ const PpSlotContents = (props: any) => {
             />
           </SearchButton>
         </SearchContainer>
-        <ListPP />
+        <ListPP data={data} />
       </HeaderBox>
     </div>
   );

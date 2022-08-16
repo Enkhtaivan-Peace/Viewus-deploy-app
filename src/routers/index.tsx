@@ -2,12 +2,13 @@ import React, { Suspense } from "react";
 import { useRoutes } from "react-router-dom";
 import Spinner from "commons/loading/display/Spinner";
 import ProtectedRoute from "./ProtectedRoute";
+import LoginWrapper from "./LoginWrapper";
 import {
   AdminHomePage,
   AdminLogin,
   ContentPage,
-  PpSaPage,
   PpSaAdd,
+  PpSaEdit,
   PpsaList,
   CustomersPage,
   CustomerAdd,
@@ -40,6 +41,16 @@ const MainRouters = () => {
         <Suspense fallback={<Spinner text="로딩중입니다." />}>
           <ProtectedRoute>
             <PpSaAdd />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+    },
+    {
+      path: "/pp/:id/edit",
+      element: (
+        <Suspense fallback={<Spinner text="로딩중입니다." />}>
+          <ProtectedRoute>
+            <PpSaEdit />
           </ProtectedRoute>
         </Suspense>
       ),
@@ -96,7 +107,11 @@ const MainRouters = () => {
     },
     {
       path: "/login",
-      element: <AdminLogin />,
+      element: (
+        <LoginWrapper>
+          <AdminLogin />
+        </LoginWrapper>
+      ),
     },
     {
       path: "*",

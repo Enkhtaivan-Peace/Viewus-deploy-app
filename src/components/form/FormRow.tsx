@@ -8,14 +8,18 @@ const FormRow: FC<any> = props => {
   const {
     inputType,
     label,
+    edit,
     name,
     required,
     register,
+    setValue,
     errors,
     watch,
     selectOption,
     descText,
+    defaultValue,
   } = props;
+
   return (
     <FormField>
       <FieldWrapper>
@@ -27,9 +31,11 @@ const FormRow: FC<any> = props => {
           required={required}
           register={register}
           errors={errors}
+          edit={edit}
+          defaultValue={defaultValue}
         />
         {name !== "password" && (
-          <Text style={{ marginLeft: 31 }} size="md" color="#676767">
+          <Text mgLeft={27} size="md" color="#676767">
             {descText}
           </Text>
         )}
@@ -42,14 +48,12 @@ const FormRow: FC<any> = props => {
             name={"passwordRepeat"}
             required={required}
             register={register}
+            setValue={setValue}
             errors={errors}
+            // defaultValue={defaultValue}
           />
           {name === "password" && (
-            <Text
-              size="md"
-              color="#676767"
-              style={{ marginLeft: 31, marginRight: 151 }}
-            >
+            <Text mgLeft={31} mgRight={151} size="md" color="#676767">
               {descText}
             </Text>
           )}
@@ -59,4 +63,4 @@ const FormRow: FC<any> = props => {
   );
 };
 
-export default FormRow;
+export default React.memo(FormRow);

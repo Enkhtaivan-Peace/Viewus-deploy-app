@@ -12,12 +12,15 @@ import {
 } from "./uiR";
 import {
   addInit,
+  addUi,
   getInit,
   getRemove,
+  getUi,
   ICheckBox,
   removeEnd,
   resetInit,
   resetRemove,
+  resteUi,
   UiType,
 } from "./uiVo";
 import { IValid, useChangeValue, useValid, validInput } from "./useValid";
@@ -41,20 +44,23 @@ export const useInitUi = () => {
   }, [location]);
 };
 
-export const useUiAction = () => {
+export const useUiAction = (namespace?: string) => {
   const dispatch = useDispatch();
   const add = (type: UiType, key: string, value: IUiActionValue) => {
-    addInit({
-      type: type,
-      key: key,
-      value: value,
-    });
+    addUi(
+      {
+        type: type,
+        key: key,
+        value: value,
+      },
+      namespace
+    );
   };
   const commit = () => {
-    const init = getInit();
-    if (init.length > 0) {
-      dispatch(rdxTotalSetUi(init));
-      resetInit();
+    const uiArr = getUi(namespace);
+    if (uiArr.length > 0) {
+      dispatch(rdxTotalSetUi(uiArr));
+      resteUi(namespace);
     }
   };
   return { add, commit };
@@ -128,12 +134,17 @@ export const useInputText = (
       });
     };
   }, []);
-  const { changeValue } = useValid(id, valid, (value?: string) => {
-    dispatch(rdxSetUi({ type: UiType.INPUT_TEXT, key: id, value: value }));
-    if (callBack) {
-      callBack(value);
-    }
-  });
+  const { changeValue } = useValid(
+    id,
+    valid,
+    (value?: string) => {
+      dispatch(rdxSetUi({ type: UiType.INPUT_TEXT, key: id, value: value }));
+      if (callBack) {
+        callBack(value);
+      }
+    },
+    init ? init : ""
+  );
   return { inputTextValue, changeValue };
 };
 

@@ -1,13 +1,12 @@
 import React from "react";
+import { Item, Text } from "styles/components";
 import {
   ContainerBox,
   ListIndexBox,
   ListImage,
   ListContent,
-  ListText,
   DivBox,
   PcIcon,
-  NextText,
 } from "styles/frontStyles";
 
 const ListPP = (props: any) => {
@@ -19,10 +18,10 @@ const ListPP = (props: any) => {
             <ListIndexBox>{idx + 1}</ListIndexBox>
             <ListImage>{elment.image}</ListImage>
             <ListContent>
-              <ListText>{elment.content}</ListText>
+              <Text size="sm">{elment.content}</Text>
               <DivBox>
                 <PcIcon></PcIcon>
-                <NextText>{elment.smallText}</NextText>
+                <Text size="sm">{elment.smallText}</Text>
               </DivBox>
             </ListContent>
           </ContainerBox>

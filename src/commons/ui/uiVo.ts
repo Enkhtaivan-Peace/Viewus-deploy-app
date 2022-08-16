@@ -1,29 +1,55 @@
 import { IUiAction } from "./uiR";
 
-let initUi: Array<IUiAction> = [];
-let removeUi: Array<IUiAction> = [];
-let removeCode: NodeJS.Timeout | undefined;
-let initCode: NodeJS.Timeout | undefined;
+enum UiCenter {
+  INIT = "init",
+  REMOVE = "remove",
+  DEFAULT = "default",
+}
+const center: { [key: string]: Array<IUiAction> } = {};
+const codeCenter: { [key: string]: NodeJS.Timeout } = {};
+center[UiCenter.INIT] = [];
+center[UiCenter.REMOVE] = [];
+
 /**
  * ui 초기화시 한번에 호출되게 하기 위해 처리되는 로직
  * @returns
  */
 export function getInit() {
-  return initUi;
+  return center[UiCenter.INIT];
 }
 
 export function getRemove() {
-  return removeUi;
+  return center[UiCenter.REMOVE];
+}
+
+export function getUi(key?: string) {
+  switch (key) {
+    case undefined:
+      return center[UiCenter.DEFAULT];
+    default:
+      return center[key];
+  }
 }
 
 /**
  * ui 초기화시 등록된 호출이 끝났을경우 초기화를 위해 호출됨
  */
 export function resetInit() {
-  initUi = [];
+  center[UiCenter.INIT] = [];
 }
 export function resetRemove() {
-  removeUi = [];
+  center[UiCenter.REMOVE] = [];
+}
+
+export function resteUi(key?: string) {
+  switch (key) {
+    case undefined:
+      center[UiCenter.DEFAULT] = [];
+      break;
+    default:
+      center[key] = [];
+      break;
+  }
 }
 
 /**
@@ -31,29 +57,44 @@ export function resetRemove() {
  * @param value
  */
 export function addInit(value: IUiAction, callBack?: () => void) {
-  initUi.push(value);
-  if (initCode !== undefined) {
-    clearTimeout(initCode);
+  center[UiCenter.INIT].push(value);
+  if (codeCenter[UiCenter.INIT] !== undefined) {
+    clearTimeout(codeCenter[UiCenter.INIT]);
   }
-  initCode = setTimeout(() => {
-    if (initUi.length > 0 && callBack !== undefined) {
+  codeCenter[UiCenter.INIT] = setTimeout(() => {
+    if (center[UiCenter.INIT].length > 0 && callBack !== undefined) {
       callBack();
-      initCode = undefined;
+      delete codeCenter[UiCenter.INIT];
     }
   }, 100);
 }
 
 export function removeEnd(value: IUiAction, callBack?: () => void) {
-  removeUi.push(value);
-  if (removeCode !== undefined) {
-    clearTimeout(removeCode);
+  center[UiCenter.REMOVE].push(value);
+  if (codeCenter[UiCenter.REMOVE] !== undefined) {
+    clearTimeout(codeCenter[UiCenter.REMOVE]);
   }
-  removeCode = setTimeout(() => {
-    if (removeUi.length > 0 && callBack !== undefined) {
+  codeCenter[UiCenter.REMOVE] = setTimeout(() => {
+    if (center[UiCenter.REMOVE].length > 0 && callBack !== undefined) {
       callBack();
-      removeCode = undefined;
+      delete codeCenter[UiCenter.REMOVE];
     }
   }, 100);
+}
+
+export function addUi(vo: IUiAction, key?: string) {
+  switch (key) {
+    case undefined:
+      if (center[UiCenter.DEFAULT] === undefined) {
+        center[UiCenter.DEFAULT] = [];
+      }
+      return center[UiCenter.DEFAULT].push(vo);
+    default:
+      if (center[key] === undefined) {
+        center[key] = [];
+      }
+      return center[key].push(vo);
+  }
 }
 
 /**

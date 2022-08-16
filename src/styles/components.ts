@@ -4,6 +4,7 @@ import {
   TitleSize,
   TextSize,
   FontWeight,
+  FontFamily,
   TextAlign,
   FlexWrap,
   FlexAlighItem,
@@ -44,14 +45,17 @@ export const Title = styled.h3<{
 
 export const Text = styled.p<{
   size?: string;
+  font?: string;
   weight?: string;
   align?: string;
   color?: string;
   mgBottom?: number;
   mgTop?: number;
+  mgRight?: number;
+  mgLeft?: number;
 }>`
+  ${FontFamily};
   ${TextSize};
-  ${FontWeight};
   ${TextAlign}
   font-family: ${props => props.theme.fontFamily.title};
   color: ${props => {
@@ -78,6 +82,14 @@ export const Text = styled.p<{
       : props.mgBottom}px;
   margin-top: ${props =>
     props.mgTop === undefined ? 0 : props.mgTop === 0 ? 0 : props.mgTop}px;
+  margin-right: ${props =>
+    props.mgRight === undefined
+      ? 0
+      : props.mgRight === 0
+      ? 0
+      : props.mgRight}px;
+  margin-left: ${props =>
+    props.mgLeft === undefined ? 0 : props.mgTop === 0 ? 0 : props.mgLeft}px;
 `;
 
 /**
@@ -277,7 +289,11 @@ export const VerticalMiddle = styled.span`
   vertical-align: middle !important;
 `;
 
-export const Input = styled.input<{ inputSize?: string }>`
+export const Input = styled.input<{
+  inputSize?: string;
+  padding?: string;
+  borderR?: number;
+}>`
   ${props => {
     switch (props.type) {
       case "text":
@@ -290,9 +306,9 @@ export const Input = styled.input<{ inputSize?: string }>`
         return css`
           width: ${props.inputSize ? props.inputSize : "100%"};
           //height: 36px;
-          padding: 16px 10px;
+          padding: ${props.padding ? props.padding : "16px 10px"};
           border: 1px solid var(--border-primary);
-          border-radius: 4px;
+          border-radius: ${props.borderR ? `${props.borderR}px` : "4px"};
           color: var(--font-primary);
           font-weight: 400;
           font-size: ${props => props.theme.fontSize.default};
@@ -456,42 +472,52 @@ export const Wrapper = styled.div<{
   grid?: boolean;
   col?: number;
   bg?: string;
+  borderB?: string;
 }>`
   width: 100%;
   display: ${props => (props.grid ? "grid" : "flex")};
   flex-wrap: ${props => props.grid && "wrap"};
   flex-basis: ${props => props.grid && "auto"};
-
   flex-direction: ${props => (!props.grid && props.column ? "column" : "row")};
   grid-template-columns: ${props =>
     props.grid && `repeat(${props.col ? props.col : "3"}, 1fr)`};
   gap: ${props => (props.gap ? props.gap : "0px")};
   padding: ${props => (props.padding ? props.padding : "0")};
   background: ${props => (props.bg ? props.bg : "transparent")};
+  border-bottom: ${props => (props.borderB ? props.borderB : "none")};
+
   @media (max-width: 1430px) {
     grid-template-columns: repeat(2, 1fr);
   }
 `;
 
-export const Position = styled.div<{ xAxis?: string; yAxis?: string }>`
+export const Position = styled.div<{
+  xAxis?: string;
+  yAxis?: string;
+  width?: string;
+  gap?: string;
+  margin?: string;
+}>`
   display: flex;
   justify-content: ${props => (props.yAxis ? props.yAxis : "center")};
   align-items: ${props => (props.xAxis ? props.xAxis : "center")};
-  width: 100%;
+  width: ${props => (props.width ? props.width : "auto")};
+  gap: ${props => (props.gap ? props.gap : "0px")};
+  margin: ${props => (props.margin ? props.margin : "0")};
 `;
 
 export const Item = styled.div<{
   padding?: string;
   customPad?: string;
   margin?: string;
-  width?: Array<string>;
+  width?: string;
   bg?: string;
   border?: string;
   borderRadius?: string;
 }>`
   ${Padding};
   margin: ${props => (props.margin ? props.margin : "0")};
-  width: ${props => (props.width ? props.width[0] : "auto")};
+  width: ${props => (props.width ? props.width : "auto")};
   border-radius: ${props => (props.borderRadius ? props.borderRadius : "0")};
   border: ${props => (props.border ? props.border : "0")};
   background: ${props => (props.bg ? props.bg : "transparent")};

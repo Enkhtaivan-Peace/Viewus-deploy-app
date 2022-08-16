@@ -12,19 +12,16 @@ export enum Grade {
  * 서버와 통신할때 필요한 정보
  */
 export interface ILoginFetc {
-  account: string;
+  email: string;
   password: string;
 }
 
+export interface IData {
+  token: string;
+}
 export interface IResLogin {
-  access_token: {
-    expireDate: string;
-    token: string;
-  };
-  refresh_token: {
-    expireDate: string;
-    token: string;
-  };
+  token?: string;
+  data?: IData;
 }
 
 export interface ITokenInfo {

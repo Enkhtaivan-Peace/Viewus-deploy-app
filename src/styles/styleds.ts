@@ -10,6 +10,8 @@ export const TextSize = css<{
 }>`
   font-size: ${props => {
     switch (props.size) {
+      case "xs":
+        return props.theme.fontSize.text.xs;
       case "sm":
         return props.theme.fontSize.text.sm;
       case "md":
@@ -18,6 +20,8 @@ export const TextSize = css<{
         return props.theme.fontSize.text.lg;
       case "xl":
         return props.theme.fontSize.text.xl;
+      case "xxl":
+        return props.theme.fontSize.text.xxl;
       default:
         return props.theme.fontSize.default;
     }
@@ -60,6 +64,22 @@ export const FontWeight = css<{ weight?: string }>`
         return props.theme.fontWeight.regular;
       case "exBold":
         return props.theme.fontWeight.exBold;
+      default:
+        return props.theme.fontWeight.bold;
+    }
+  }};
+`;
+export const FontFamily = css<{ font?: string }>`
+  font-family: ${props => {
+    switch (props.font) {
+      case "light":
+        return props.theme.fontFamily.light;
+      case "normal":
+        return props.theme.fontFamily.normal;
+      case "bold":
+        return props.theme.fontFamily.bold;
+      case "extrabold":
+        return props.theme.fontFamily.extraBold;
       default:
         return props.theme.fontWeight.bold;
     }
@@ -159,6 +179,13 @@ export enum Size {
   LG = "lg",
   XL = "xl",
   XXL = "xxl",
+}
+
+export enum FontFamilyKIND {
+  LIGHT = "light",
+  NORMAL = "normal",
+  BOLD = "bold",
+  EXTRABOLD = "extrabold",
 }
 
 // form 관련 넓이

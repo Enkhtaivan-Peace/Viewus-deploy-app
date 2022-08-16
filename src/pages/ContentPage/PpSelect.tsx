@@ -7,15 +7,14 @@ import {
   ButtonType,
 } from "components/ComponentsType";
 import {
-  HeaderBox,
-  HeaderTitle,
-  HeaderTitleBox,
-  HeaderInput,
   Divider,
+  HeaderInput,
   SearchButton,
   SearchContainer,
+  HeaderTitleBox,
 } from "./style";
 import PpSelectList from "components/uiCustom/list/ppselectllist";
+import { ListTitleBox, Title, Wrapper } from "styles/components";
 const data = [
   {
     id: Date.now(),
@@ -49,9 +48,9 @@ const data = [
 const PpSelect = (props: any) => {
   return (
     <div>
-      <HeaderBox>
+      <Wrapper column>
         <HeaderTitleBox>
-          <HeaderTitle>PP사 선택하기</HeaderTitle>
+          <Title>PP사 선택하기</Title>
           <Button text="저장하기" btnSize={ButtonSize.CUSTOMER} />
         </HeaderTitleBox>
         <Divider />
@@ -66,7 +65,7 @@ const PpSelect = (props: any) => {
             />
           </SearchButton>
         </SearchContainer>
-      </HeaderBox>
+      </Wrapper>
       <PpSelectList data={data} />
     </div>
   );

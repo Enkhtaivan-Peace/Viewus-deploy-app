@@ -9,12 +9,16 @@ export interface FormFieldType {
 export interface FormProps {
   fields: Array<FormFieldType>;
   children?: JSX.Element;
+  defaultValue?: any;
   login?: boolean;
+  edit?: boolean;
   register?: any;
+  setValue?: any;
   errors?: any;
   watch?: any;
   handleSubmit?: any;
   onSubmit?: any;
+  isSuccess?: boolean;
 }
 export interface IFormValues {
   name?: string;
@@ -27,10 +31,13 @@ export interface IFormValues {
 export interface InputProps {
   name: Path<IFormValues>;
   register: any;
+  setValue?: any;
   errors?: FieldError | any;
   label: string;
   required: boolean;
   inputType?: string;
   selectOption?: Array<any>;
   login?: boolean;
+  edit?: boolean;
+  defaultValue?: any;
 }

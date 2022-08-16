@@ -3,12 +3,15 @@ import { combineReducers } from "redux";
 
 import commons, { ICommonsStore } from "commons";
 import auth, { IAuth } from "pages/login/store/authR";
-
+import customers, {
+  ICustomerState,
+} from "pages/CustomersPage/store/customersR";
 /**
  * state interface 설정
  */
 export interface State extends ICommonsStore {
   auth: IAuth;
+  customers: ICustomerState;
 }
 
 /**
@@ -25,8 +28,11 @@ const rootReducer = (state: State | undefined, action: AnyAction) => {
       return combineReducers({
         ...commons,
         auth,
+        customers,
       } as ReducersMapObject)(state, action);
   }
 };
+
+export type RootState = ReturnType<typeof rootReducer>;
 
 export default rootReducer;

@@ -1,10 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import Http, { IRes } from "commons/Http";
 
-import { Grade, ILoginFetc, IResLogin, ITokenInfo } from "./authVo";
-import { rdxRemoveCookie, rdxSetCookie } from "commons/cookies/cookiesR";
+import { Grade, ILoginFetc, IResLogin } from "./authVo";
 import { createAppThunk } from "store/common";
-// import { HttpR } from "../../../commons/Http";
+import { rdxRemoveCookie, rdxSetCookie } from "commons/cookies/cookiesR";
+import { CookieName } from "../../../store/storageVo";
 
 // 이름 설정
 const name = "login";
@@ -28,11 +28,19 @@ export interface IAuth {
 export const apiPlogin = createAppThunk<IResLogin, ILoginFetc>(
   `${name}/apiPlogin`,
   async (params, thunkApi) => {
-    const res = await Http.post<IRes<IResLogin>>(`/staff/auth/signin`, params);
+    const res = await Http.post<IRes<IResLogin>>(`/login`, params);
+    thunkApi.dispatch(rdxRemoveCookie(CookieName.AUTH));
+    thunkApi.dispatch(
+      rdxSetCookie({
+        name: CookieName.AUTH,
+        value: res.data.content?.token as string,
+        expire: "",
+      })
+    );
+
     thunkApi.dispatch(
       rdxSetToken({
-        value: res.data.content?.refresh_token.token as string,
-        expire: res.data.content?.refresh_token.expireDate as string,
+        value: (res.data as IResLogin)?.token as string,
       })
     );
     return res.data;
@@ -43,10 +51,7 @@ const loginSlice = createSlice({
   name,
   initialState: { isLogin: false, token: undefined } as IAuth,
   reducers: {
-    rdxSetToken(
-      state: IAuth,
-      action: PayloadAction<{ value: string; expire: string }>
-    ) {
+    rdxSetToken(state: IAuth, action: PayloadAction<{ value: string }>) {
       state.isLogin = true;
       state.token = action.payload.value;
     },

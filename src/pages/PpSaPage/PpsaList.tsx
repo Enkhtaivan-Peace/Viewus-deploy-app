@@ -12,7 +12,7 @@ function PpSaPage(): JSX.Element {
         padding="40px 52px 12px 45px"
         style={{ borderBottom: "1px solid #e0e0e0" }}
       >
-        <Position yAxis="space-between">
+        <Position yAxis="space-between" width="100%">
           <Title size="lg" weight="medium">
             사용자 등록
           </Title>

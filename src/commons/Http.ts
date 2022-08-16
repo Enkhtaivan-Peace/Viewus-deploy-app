@@ -1,12 +1,11 @@
 import axios, { AxiosInstance } from "axios";
 import { config } from "config/config";
-import { API_BASE, API_BASE2 } from "./api";
 
 /**
  * axios 생성
  */
 const Http: AxiosInstance = axios.create({
-  baseURL: config.Url.BACKEND_URL + API_BASE,
+  baseURL: config.Url.BACKEND_URL,
   headers: {
     // enctype: "multipart/form-data",
     "Cache-Control": "no-cache",
@@ -38,7 +37,7 @@ export default Http;
  * v2 연결
  */
 export const Http2: AxiosInstance = axios.create({
-  baseURL: config.Url.BACKEND_URL + API_BASE2,
+  baseURL: config.Url.BACKEND_URL,
   headers: {
     // enctype: "multipart/form-data",
     "Cache-Control": "no-cache",
@@ -59,7 +58,7 @@ export const Http2: AxiosInstance = axios.create({
  * 이전 api 연결
  */
 export const HttpR: AxiosInstance = axios.create({
-  baseURL: config.Url.BACKEND_R_URL + API_BASE,
+  baseURL: config.Url.BACKEND_R_URL,
   headers: {
     // enctype: "multipart/form-data",
     "Cache-Control": "no-cache",

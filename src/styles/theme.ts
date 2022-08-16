@@ -8,7 +8,6 @@ const fonts = {
     normal: `NanumSquareRegular`,
     bold: `NanumSquareBold`,
     extraBold: `NanumSquareExtraBold`,
-    title: `NanumSquareBold`,
   },
   size: {
     convert: "14px", //기준 픽셀값을 바꾸면 전체 폰트 사이즈가 변경됨

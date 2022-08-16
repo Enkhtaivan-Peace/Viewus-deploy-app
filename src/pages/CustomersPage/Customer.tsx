@@ -1,6 +1,6 @@
+import React, { FC, useState } from "react";
 import { ButtonColor, ButtonSize, ButtonType } from "components/ComponentsType";
 import Button from "components/ui/Button";
-import React, { FC } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Item, Text, Wrapper } from "styles/components";
@@ -8,23 +8,35 @@ import styled from "styled-components";
 import { rdxPopupOpen } from "commons/popup/store/popupR";
 import { AbsPopupType } from "commons/popup/AbsPopupType";
 import { ButtonState } from "commons/popup/store/absPopupVo";
-interface ICustomer {
-  id: number;
-  name: string;
-  email: string;
-  date: string;
-}
+import { ICustomer } from "./store/customerVO";
+import useCustomers from "./store/customersHook";
+import { usePageContext } from "../pageCtx/PageContext";
+
 const CustomerBtn = styled.div`
   display: flex;
   justify-content: right;
   gap: 17px;
   width: 100%;
 `;
-const CustomerNew: FC<ICustomer> = ({ id, name, email, date }) => {
+const Customer: FC<ICustomer> = ({
+  id,
+  user_name,
+  email,
+  created_at,
+  updated_at,
+}) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { deleteCustomer } = useCustomers();
+  const { setShouldUpdate } = usePageContext();
+  const runDeleteCustomer = async () => {
+    const resCode = await deleteCustomer(id);
+    if (resCode === 200) {
+      setShouldUpdate!();
+    }
+    return;
+  };
   const handleDelete = () => {
-    console.log("delete button clicked ...");
     dispatch(
       rdxPopupOpen({
         type: AbsPopupType.CONFIRM,
@@ -36,7 +48,7 @@ const CustomerNew: FC<ICustomer> = ({ id, name, email, date }) => {
           { text: "취소", state: ButtonState.OK },
           { text: "삭제", state: ButtonState.NO },
         ],
-        callBack: () => console.log("popup callback function"),
+        callBack: runDeleteCustomer,
       })
     );
   };
@@ -48,7 +60,7 @@ const CustomerNew: FC<ICustomer> = ({ id, name, email, date }) => {
       border=" solid 1px #e0e0e0"
     >
       <Text mgBottom={15} size="lg" weight="medium" color="#363636">
-        {name}
+        {user_name}
       </Text>
       <Wrapper>
         <Text mgBottom={15} size="lg" weight="medium" color="#363636">
@@ -62,7 +74,7 @@ const CustomerNew: FC<ICustomer> = ({ id, name, email, date }) => {
             thin={false}
             ellipsis={true}
             text="삭제"
-            onClick={() => handleDelete()}
+            onClick={handleDelete}
           />
           <Button
             kinds={ButtonType.BORDER}
@@ -76,10 +88,10 @@ const CustomerNew: FC<ICustomer> = ({ id, name, email, date }) => {
         </CustomerBtn>
       </Wrapper>
       <Text size="lg" weight="medium" color="#363636">
-        {date}
+        <>등록일 {created_at}</>
       </Text>
     </Item>
   );
 };
 
-export default CustomerNew;
+export default Customer;
