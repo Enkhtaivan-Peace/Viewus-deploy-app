@@ -4,6 +4,7 @@ import { formFields } from "./customerFormFields";
 import { IResAddCustomer } from "./store/customerVO";
 import useCustomers from "./store/customersHook";
 import { useNavigate } from "react-router-dom";
+import { WhiteLayer } from "styles/components";
 const CustomerAdd = () => {
   const navigate = useNavigate();
   const { addCustomer } = useCustomers();
@@ -16,9 +17,9 @@ const CustomerAdd = () => {
     return;
   };
   return (
-    <div>
-      <Form fields={formFields} onSubmit={runAddCustomer} />
-    </div>
+    <WhiteLayer>
+      <Form title="사용자 등록" fields={formFields} onSubmit={runAddCustomer} />
+    </WhiteLayer>
   );
 };
 

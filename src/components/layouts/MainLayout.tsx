@@ -6,24 +6,27 @@ interface MainLayoutProps {
   children: JSX.Element;
 }
 
+const AppWrapper = styled.div`
+  background-color: var(--default);
+`;
 const PageWrapper = styled.div`
   width: 100%;
-  height: 100vh;
-  min-height: 100%;
-  margin: 10px;
+  height: inherit;
+  margin: 10px 0 0 0;
   padding: 0px 10px;
-  background-color: #fff;
 `;
 
 const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   return (
-    <Wrapper column bg="#f6f6f6">
-      <Header />
-      <Wrapper>
-        <Sidebar />
-        <PageWrapper>{children}</PageWrapper>
+    <AppWrapper>
+      <Wrapper column>
+        <Header />
+        <Wrapper>
+          <Sidebar />
+          <PageWrapper>{children}</PageWrapper>
+        </Wrapper>
       </Wrapper>
-    </Wrapper>
+    </AppWrapper>
   );
 };
 

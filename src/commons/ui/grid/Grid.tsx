@@ -418,11 +418,11 @@ function Grid<Data, Setting extends IGridSetting<Data>[], not>(
                     if (item.isAllCheck) {
                       return (
                         <th key={idx + 1} scope="col">
-                          {/* <CheckBox
-                          onlyBox
-                          name="grideCheckbox"
-                          change={checkboxChange}
-                        /> */}
+                          {/*<CheckBox*/}
+                          {/*  onlyBox*/}
+                          {/*  name="grideCheckbox"*/}
+                          {/*  // change={checkboxChange}*/}
+                          {/*/>*/}
                         </th>
                       );
                     } else {

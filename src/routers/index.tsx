@@ -1,10 +1,9 @@
-import React, { Suspense } from "react";
-import { useRoutes } from "react-router-dom";
+import React, { Suspense, useEffect } from "react";
+import { useRoutes, useNavigate } from "react-router-dom";
 import Spinner from "commons/loading/display/Spinner";
 import ProtectedRoute from "./ProtectedRoute";
 import LoginWrapper from "./LoginWrapper";
 import {
-  AdminHomePage,
   AdminLogin,
   ContentPage,
   PpSaAdd,
@@ -15,7 +14,16 @@ import {
   CustomerEdit,
   LoginTestPage,
 } from "pages";
+import useLayout from "components/layouts/hooks/useLayout";
 const MainRouters = () => {
+  const navigate = useNavigate();
+  const { pageName } = useLayout();
+
+  useEffect(() => {
+    if (pageName === "" || pageName === "/") {
+      navigate("/content");
+    }
+  }, [pageName]);
   const routes = [
     {
       path: "/testLogin",
@@ -91,16 +99,6 @@ const MainRouters = () => {
         <Suspense fallback={<Spinner text="로딩중입니다." />}>
           <ProtectedRoute>
             <CustomersPage />
-          </ProtectedRoute>
-        </Suspense>
-      ),
-    },
-    {
-      path: "/",
-      element: (
-        <Suspense fallback={<Spinner text="로딩중입니다." />}>
-          <ProtectedRoute>
-            <AdminHomePage />
           </ProtectedRoute>
         </Suspense>
       ),

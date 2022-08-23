@@ -18,8 +18,8 @@ const FormRow: FC<any> = props => {
     selectOption,
     descText,
     defaultValue,
+    ...rest
   } = props;
-
   return (
     <FormField>
       <FieldWrapper>
@@ -32,7 +32,9 @@ const FormRow: FC<any> = props => {
           register={register}
           errors={errors}
           edit={edit}
+          setValue={setValue}
           defaultValue={defaultValue}
+          {...rest}
         />
         {name !== "password" && (
           <Text mgLeft={27} size="md" color="#676767">
@@ -44,16 +46,17 @@ const FormRow: FC<any> = props => {
         <FieldWrapper>
           <Field
             inputType={inputType}
-            label={"이메일 주소"}
+            label={"비밀번호 확인"}
             name={"passwordRepeat"}
             required={required}
             register={register}
             setValue={setValue}
             errors={errors}
+            {...rest}
             // defaultValue={defaultValue}
           />
           {name === "password" && (
-            <Text mgLeft={31} mgRight={151} size="md" color="#676767">
+            <Text mgLeft={31} mgRight={31} size="md" color="#676767">
               {descText}
             </Text>
           )}

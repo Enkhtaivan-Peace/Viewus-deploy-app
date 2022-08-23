@@ -3,15 +3,24 @@ import { combineReducers } from "redux";
 
 import commons, { ICommonsStore } from "commons";
 import auth, { IAuth } from "pages/login/store/authR";
+import ppsaReducer from "pages/PpSaPage/store/ppsaR";
+import { IPPsa } from "pages/PpSaPage/store/ppsaR";
+
 import customers, {
   ICustomerState,
-} from "pages/CustomersPage/store/customersR";
+} from "../pages/CustomersPage/store/customersR";
+import content, { IContentState } from "pages/ContentPage/store/contentR";
+
 /**
  * state interface 설정
  */
+// customers: any;
 export interface State extends ICommonsStore {
+  [x: string]: any;
   auth: IAuth;
   customers: ICustomerState;
+  content: IContentState;
+  ppsa: IPPsa;
 }
 
 /**
@@ -29,6 +38,8 @@ const rootReducer = (state: State | undefined, action: AnyAction) => {
         ...commons,
         auth,
         customers,
+        ppsaReducer,
+        content,
       } as ReducersMapObject)(state, action);
   }
 };

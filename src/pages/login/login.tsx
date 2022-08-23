@@ -1,19 +1,41 @@
-import React, { useRef, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import useInput, { IUseChangeParam, IUseInput } from "commons/hook/useInput";
-import { useAlert } from "components/popup/popupHook";
+import React, { useCallback, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { IUseChangeParam } from "commons/hook/useInput";
 import useAuth from "./store/authHook";
-import { AdContent, Add, AdminContent, ImgAD } from "../../styles/frontStyles";
 import Form from "../../components/form/Form";
-
+import styled from "styled-components";
+export const AdminContent = styled.div`
+  width: 100%;
+  height: 100%;
+`;
+export const AdContent = styled.div`
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+`;
+export const Add = styled.span`
+  font-style: normal;
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 182px;
+  color: #000000;
+  margin-left: 8.4px;
+`;
+export const ImgAD = styled.div`
+  display: flex;
+  align-items: center;
+  margin-bottom: 6.18rem;
+`;
 let id = "";
 let password = "";
-
 function Login(): JSX.Element {
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const { login } = useAuth();
-  const { alert } = useAlert();
   const navigate = useNavigate();
+  const [loginErr, setLoginErr] = useState<boolean>(false);
   const setValue = (e: IUseChangeParam) => {
     switch (e.id) {
       case "id":
@@ -24,39 +46,44 @@ function Login(): JSX.Element {
         break;
     }
   };
-
-  const runlogin = async (data: any) => {
+  const submitHandler = useCallback(async (data: any) => {
     const { email, password } = data;
-
-    try {
-      const resultCode = await login(email, password);
-      navigate("/");
-    } catch (err) {
-      alert("아이디 혹은 비밀번호를 확인해주세요.....");
+    console.log(data);
+    const resultCode = await login(email, password);
+    console.log("resultcode:", resultCode);
+    if (resultCode === 200 || resultCode === 204) {
+      navigate("/content");
+    } else {
+      setLoginErr(true);
     }
-    // if (resultCode !== 200) {
-    // }
-  };
+  }, []);
 
-  const loginFields = [
-    {
-      id: "id",
-      label: "이메일",
-      name: "email",
-      inputType: "text",
-      required: true,
-      setValue: setValue,
-    },
-    {
-      id: "password",
-      label: "비밀번호",
-      name: "password",
-      inputType: "password",
-      required: true,
-      onSubmit: runlogin,
-      setValue: setValue,
-    },
-  ];
+  const onChangeInputVal = useCallback((e: IUseChangeParam) => {
+    setValue(e);
+    setLoginErr(false);
+  }, []);
+
+  const loginFields = useMemo(
+    () => [
+      {
+        id: "id",
+        label: "이메일",
+        name: "email",
+        inputType: "text",
+        required: true,
+        setValue: onChangeInputVal,
+      },
+      {
+        id: "password",
+        label: "비밀번호",
+        name: "password",
+        inputType: "password",
+        required: true,
+        setValue: onChangeInputVal,
+      },
+    ],
+    []
+  );
 
   return (
     <AdminContent>
@@ -67,9 +94,9 @@ function Login(): JSX.Element {
         </ImgAD>
         <Form
           login
-          isSuccess={isSuccess}
+          loginErr={loginErr}
           fields={loginFields}
-          onSubmit={runlogin}
+          onSubmit={submitHandler}
         />
       </AdContent>
     </AdminContent>

@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const FormMain = styled.form`
   width: 100%;
+  padding: 10px;
 `;
 export const FormField = styled.div`
   width: 100%;

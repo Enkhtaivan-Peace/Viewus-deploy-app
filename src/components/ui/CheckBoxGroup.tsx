@@ -113,10 +113,10 @@ function CheckBoxGroup(props: IInputCheckBoxProps): JSX.Element {
     <CheckBoxGroupStyle isBelong={props.isBelong} direction={props.direction}>
       {props.data?.map(item => (
         <CheckBox
-          key={item.id as unknown as string}
+          key={(item.id as unknown) as string}
           onlyBox={props.onlyBox}
           name={props.name}
-          id={item.id as unknown as string}
+          id={(item.id as unknown) as string}
           text={item.text}
           value={item.isAll ? isAll : props.selected?.indexOf(item.id) !== -1}
           change={change}

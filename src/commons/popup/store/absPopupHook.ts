@@ -1,10 +1,11 @@
 import { useDispatch } from "react-redux";
 import { AbsPopupType } from "../AbsPopupType";
-import { rdxPopupClose, rdxPopupOpen, POPUP_OPEN } from "./popupR";
+import { rdxPopupClose, rdxPopupOpen } from "./popupR";
 import {
   AlertParam,
   ButtonState,
   ConfirmParam,
+  IButton,
   IPopupDo,
   PopupCallBackParam,
 } from "./absPopupVo";
@@ -41,13 +42,16 @@ export function useClosePopup(type: AbsPopupType | string) {
  * @param type {@link AbsPopupType} 팝업 타입
  * @returns `popupDo` 팝업 정보
  */
-export function usePopupData<T, U extends PopupCallBackParam = undefined>(
-  type: AbsPopupType | string
-) {
+export function usePopupData<
+  T,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  K extends IButton = any,
+  U extends PopupCallBackParam = ButtonState
+>(type: AbsPopupType | string) {
   const { popupDo } = useSelectorEq((state: ICommonsStore) => ({
     popupDo: state.popups.popup[type] ? state.popups.popup[type] : undefined,
   }));
-  return { popupDo: popupDo as IPopupDo<T, U> };
+  return { popupDo: popupDo as IPopupDo<T, K, U> };
 }
 
 /**
@@ -56,13 +60,17 @@ export function usePopupData<T, U extends PopupCallBackParam = undefined>(
  * @returns `width` 팝업의 가로 사이즈
  * @returns `type` {@link AbsPopupType} 팝업 타입
  * @returns `ButtonWrapper` 하단 버튼영역 대체 컴포넌트
+ * @returns `maxHeight` 최대 높이값
  */
 export function useAbsPopupData(type: AbsPopupType | string) {
-  const { width, ButtonWrapper } = useSelectorEq((state: ICommonsStore) => ({
-    width: state.popups.popup[type].width,
-    ButtonWrapper: state.popups.popup[type].buttonWrapper,
-  }));
-  return { width, type, ButtonWrapper };
+  const { width, ButtonWrapper, maxHeight } = useSelectorEq(
+    (state: ICommonsStore) => ({
+      width: state.popups.popup[type].width,
+      ButtonWrapper: state.popups.popup[type].buttonWrapper,
+      maxHeight: state.popups.popup[type].maxHeight,
+    })
+  );
+  return { width, type, ButtonWrapper, maxHeight };
 }
 
 /**
@@ -120,8 +128,8 @@ export default usePopup;
  * @param buttonComponent 사용될 버튼컴포넌트 지정
  * @returns `alert` 안내창 띄움
  */
-export function useAbsAlert(
-  buttonComponent?: React.FC,
+export function useAbsAlert<T>(
+  buttonComponent?: React.FC<T>,
   width?: string | number
 ) {
   const dispatch = useDispatch();
@@ -135,8 +143,15 @@ export function useAbsAlert(
         data: message,
         isClose: false,
         width: width,
-        buttons: [{ text: "확인", state: ButtonState.OK }],
         buttonComponent: buttonComponent,
+        buttons: [{ text: "확인", state: ButtonState.OK }],
+        buttonsList: [
+          {
+            component: buttonComponent,
+            style: { text: "확인", state: ButtonState.OK },
+          },
+        ],
+        // buttonComponent: buttonComponent,
         callBack: callBack,
       } as IPopupDo<string>)
     );
@@ -159,25 +174,21 @@ export function useAbsConfirm(
   ) => {
     const message = typeof params === "string" ? params : params.message;
     const title = typeof params === "string" ? undefined : params.title;
-    dispatch({
-      type: POPUP_OPEN,
-      payload: {
+    dispatch(
+      rdxPopupOpen({
         type: AbsPopupType.CONFIRM,
         title: title,
         data: message,
         width: width,
         isClose: false,
+        buttonComponent: buttonComponent,
         buttons: [
           { text: "확인", state: ButtonState.OK },
-          {
-            text: "취소",
-            state: ButtonState.NO,
-          },
+          { text: "취소", state: ButtonState.NO },
         ],
-        buttonComponent: buttonComponent,
         callBack: callBack,
-      },
-    });
+      } as IPopupDo<string>)
+    );
   };
   return { confirm };
 }
@@ -236,9 +247,8 @@ export function useInputPopup(buttonComponent?: React.FC) {
     params: { result: T; title: string },
     callback?: (value: string) => void
   ) => {
-    dispatch({
-      type: POPUP_OPEN,
-      payload: {
+    dispatch(
+      rdxPopupOpen({
         title: params.title,
         type: AbsPopupType.INPUT,
         data: params.result,
@@ -252,8 +262,8 @@ export function useInputPopup(buttonComponent?: React.FC) {
         ],
         buttonComponent: buttonComponent,
         callBack: callback,
-      },
-    });
+      } as IPopupDo<T>)
+    );
   };
   return { input };
 }

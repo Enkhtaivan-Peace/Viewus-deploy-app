@@ -12,7 +12,7 @@ import { PageProvider } from "pages/pageCtx/PageContext";
 
 function RootApp(): JSX.Element {
   const [theme] = useState<DefaultTheme>(lightTheme);
-  console.log(`env path:`, process.env.REACT_APP_BACKEND_URL);
+
   return (
     <ThemeProvider theme={{ ...theme }}>
       <GlobalStyle />

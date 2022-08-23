@@ -4,6 +4,7 @@ import Form from "components/form/Form";
 import { formFields } from "./customerFormFields";
 import useCustomers from "./store/customersHook";
 import { IResEditCustomer } from "./store/customerVO";
+import { WhiteLayer } from "styles/components";
 const CustomersEdit = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -24,12 +25,15 @@ const CustomersEdit = () => {
     return;
   };
   return (
-    <Form
-      edit
-      defaultValue={customer}
-      fields={formFields}
-      onSubmit={runEditCustomer}
-    />
+    <WhiteLayer>
+      <Form
+        title="사용자 등록"
+        edit
+        defaultValue={customer}
+        fields={formFields}
+        onSubmit={runEditCustomer}
+      />
+    </WhiteLayer>
   );
 };
 

@@ -1,6 +1,10 @@
 import React, { FC, useCallback } from "react";
 import { useLocation } from "react-router-dom";
-const useLayout = () => {
+interface IUseLayoutReturn {
+  pageName: string;
+  checkPageName: (pathname: string) => string;
+}
+const useLayout = (): IUseLayoutReturn => {
   const { pathname } = useLocation();
   const pageName: string = pathname.split("/")[1];
 

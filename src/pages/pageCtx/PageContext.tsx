@@ -1,3 +1,4 @@
+import { IResPPsa } from "pages/PpSaPage/store/ppsaVo";
 import React, {
   createContext,
   useState,
@@ -5,7 +6,7 @@ import React, {
   FC,
   ReactNode,
 } from "react";
-import { IPageContext } from "./CtxVO";
+import { IPageContext, ICheckedItem } from "./CtxVO";
 
 interface PageProviderProps {
   children: ReactNode;
@@ -13,21 +14,34 @@ interface PageProviderProps {
 
 const defaultStates: IPageContext = {
   page: 0,
-  length: 2,
+  length: 10,
 };
 
 const PageContext = createContext<IPageContext>(defaultStates);
 
 const PageProvider: FC<PageProviderProps> = ({ children }) => {
   const [page, setPage] = useState<number>(0);
-  const [length, updateLength] = useState<number>(2);
+  const [length, updateLength] = useState<number>(10);
   const [shouldUpdate, updateShouldUpdate] = useState<boolean>(false);
+  const [checkedList, updateCheckedList] = useState<ICheckedItem[]>([]);
 
   const setLength = (val: number) => {
     updateLength(prev => prev + val);
   };
   const setShouldUpdate = () => {
     updateShouldUpdate(prev => !prev);
+  };
+
+  const setCheckedList = (checkedItem: any): void => {
+    updateCheckedList((current: ICheckedItem[]): ICheckedItem[] => {
+      const item: ICheckedItem = current.find(
+        el => el.id === checkedItem.id
+      ) as ICheckedItem;
+      if (item) {
+        return current.filter(el => el.id !== checkedItem.id);
+      }
+      return [...current, checkedItem];
+    });
   };
   return (
     <PageContext.Provider
@@ -38,6 +52,8 @@ const PageProvider: FC<PageProviderProps> = ({ children }) => {
         setLength,
         shouldUpdate,
         setShouldUpdate,
+        checkedList,
+        setCheckedList,
       }}
     >
       {children}

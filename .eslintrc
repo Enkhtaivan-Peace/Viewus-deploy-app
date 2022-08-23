@@ -20,6 +20,8 @@
     "react/display-name": "off",
     "react/react-in-jsx-scope": "off",
     "prefer-const": "off",
+    "no-case-declarations": "off",
+    "no-extra-boolean-cast": "off",
     "prettier/prettier": [
       "error",
       {

@@ -23,7 +23,13 @@ import {
   resteUi,
   UiType,
 } from "./uiVo";
-import { IValid, useChangeValue, useValid, validInput } from "./useValid";
+import {
+  IValid,
+  useChangeValid,
+  useChangeValue,
+  useValid,
+  validInput,
+} from "./useValid";
 
 /**
  * validation 초기화 (UiInputText 의 Validation 을 체크하기 위해선 선행되어야 한다)
@@ -58,7 +64,7 @@ export const useUiAction = (namespace?: string) => {
   };
   const commit = () => {
     const uiArr = getUi(namespace);
-    if (uiArr.length > 0) {
+    if (uiArr && uiArr.length > 0) {
       dispatch(rdxTotalSetUi(uiArr));
       resteUi(namespace);
     }
@@ -245,10 +251,12 @@ export const useCheckBox = (
   init?: boolean,
   change?: (value?: boolean) => void
 ) => {
-  const { checkValue } = useSelectorEq((state: ICommonsStore) => ({
+  const { checkValue, validP } = useSelectorEq((state: ICommonsStore) => ({
     checkValue: state.ui.checkBox[id],
+    validP: state.ui.validP,
   }));
   const dispatch = useDispatch();
+  const changeValid = useChangeValid();
   useEffect(() => {
     addInit(
       {
@@ -268,7 +276,7 @@ export const useCheckBox = (
       });
     };
   }, []);
-  const checkBoxValid = useValid(key, valid, (data?: boolean) => {
+  const checkBoxValid = useValid(id + "_" + key, valid, (data?: boolean) => {
     if (checkValue) {
       const action: IUiAction[] = [];
       if (key !== "isAll") {
@@ -295,6 +303,12 @@ export const useCheckBox = (
             key: id,
             value: { key: ikey, value: data! },
           });
+          if (ikey !== "isAll") {
+            const vkey = id + "_" + ikey;
+            if (validP[vkey]) {
+              action.push(changeValid(vkey, validP[vkey], true));
+            }
+          }
         });
       }
       dispatch(rdxTotalSetUi(action));
@@ -311,7 +325,7 @@ export const useCheckBox = (
 
 export const useSetCheckbox = (id: string, key: string) => {
   const dispatch = useDispatch();
-  const { changeValue } = useChangeValue(key, (value?: boolean) => {
+  const { changeValue } = useChangeValue(id + "_" + key, (value?: boolean) => {
     dispatch(
       rdxSetUi({
         type: UiType.CHECK_BOX,

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { forwardRef, useCallback, useRef, useState } from "react";
 import styled, { css } from "styled-components";
 import { Theme } from "styles/theme";
 import { Size, WFrom } from "styles/styleds";
@@ -28,14 +28,14 @@ const SelectHidden = styled.select`
   white-space: nowrap !important;
 `;
 
-const Select2 = styled.span`
-  width: 100% !important;
+const Select2 = styled.span<{ width?: string }>`
+  /* width: 100% !important; */
   box-sizing: border-box;
   display: inline-block;
   margin: 0;
   position: relative;
   vertical-align: middle;
-  width: 89px;
+  width: ${props => (props.width ? props.width : "100%")};
 `;
 
 const Selection = styled.span``;
@@ -53,50 +53,75 @@ const Select2Value = styled.span<{
   active: boolean;
   selected: boolean;
   theme: Theme;
+  border?: string;
+  fSize?: string;
+  line?: string;
+  padLeft?: string;
+  padRight?: string;
 }>`
-  border: 1px solid
-    ${props =>
-      props.active
-        ? props.theme.colors.borderFocus
-        : props.theme.colors.borderPrimary};
+  border: ${props =>
+    props.border
+      ? props.border
+      : `1px solid ${
+          props.active
+            ? props.theme.colors.borderFocus
+            : props.theme.colors.borderPrimary
+        }`};
   display: block;
   border-radius: ${props => (props.active ? "4px 4px 0 0" : "4px")};
   width: 100%;
   height: 100%;
-  padding-right: 30px;
-  line-height: 33px;
+  padding-right: ${props => (props.padRight ? props.padRight : "30px")};
+  line-height: ${props => (props.line ? props.line : "33px")};
   color: ${props =>
     props.selected
       ? props.theme.colors.fontPrimary
       : props.theme.colors.fontDisabled};
-  padding-left: 8px;
+  padding-left: ${props => (props.padLeft ? props.padLeft : "8px")};
+  font-size: ${props => (props.fSize ? props.fSize : "")};
 `;
 
-const Select2Arrow = styled.span<{ active: boolean }>`
+const Select2Arrow = styled.div<{
+  active: boolean;
+  dropBackground?: string;
+  right?: string;
+  height?: string;
+  top?: string;
+  width?: string;
+  backPosition?: string;
+}>`
   position: absolute;
-  top: 1px;
-  right: 1px;
-  width: 30px;
-  height: 34px;
-  background: url("/images/icon/dropdown_focus.svg") no-repeat 2px center;
+  top: ${props => (props.top ? props.top : "1px")};
+  right: ${props => (props.right ? props.right : "1px")};
+  width: ${props => (props.width ? props.width : "30px")};
+  height: ${props => (props.height ? props.height : "34px")};
+  background: ${props =>
+      `url(${
+        props.dropBackground
+          ? props.dropBackground
+          : "/images/icon/dropdown_focus.svg"
+      })`}
+    no-repeat 2px center;
   ${props =>
     props.active
       ? css`
-          background-position: 7px center;
+          background-position: ${props.backPosition
+            ? props.backPosition
+            : "7px center"};
           transform: rotate(180deg);
         `
       : ""}
 `;
 
-const DropDownWapper = styled.span`
+const DropDownWapper = styled.span<{ width?: string; top?: string }>`
   display: block;
   height: auto;
   overflow-y: auto;
-  width: 100%;
+  width: ${props => (props.width ? props.width : "100%")};
   max-height: 200px;
   position: absolute;
   left: 0;
-  top: 36px;
+  top: ${props => (props.top ? props.top : "36px")};
   border-radius: 0 0 4px 4px;
   border: 1px solid var(--border-primary);
   border-top: 0;
@@ -180,217 +205,435 @@ const SelectSearch = styled.div`
 
 export interface ISelectBoxProps<T> {
   displayId?: string;
+  valueId?: string;
   selectType?: "select" | "id";
   selectId?: string;
   size?: Size;
   select?: string | number;
+  value?: string | number;
+  name?: string;
   placeholder?: string;
+  dropStyle?: boolean;
+  dropStyle2?: boolean;
   change?: (
     selected: number | undefined
   ) => Promise<void> | void | Promise<number> | number;
   changeId?: (
     selected: string | undefined
   ) => Promise<void> | void | Promise<string> | string;
+  onChange?: (selected: any) => Promise<void> | void | Promise<string> | string;
   disable?: boolean;
   search?: boolean;
   multiTitle?: string;
   data: Array<T>;
   isClear?: boolean;
+  defaultValue?: boolean;
 }
 
-function SelectBox<T>(props: ISelectBoxProps<T>): JSX.Element {
-  const size = props.size || Size.XMD;
-  const placeholder = props.placeholder || "선택";
-  const disable = props.disable || false;
-  const search = props.search || false;
-  const selectType = props.selectType || "select";
-  const [isActive, setActive] = useState(false);
+const SelectBox = forwardRef(
+  (props: ISelectBoxProps<any>, ref): JSX.Element => {
+    const size = props.size || Size.XMD;
+    const placeholder = props.placeholder || "선택";
+    const disable = props.disable || false;
+    const search = props.search || false;
+    const selectType = props.selectType || "select";
+    const [isActive, setActive] = useState(false);
+    const defaultValue = props.defaultValue || placeholder;
 
-  const [selected, setSelected] = useState<number | undefined>(
-    props.selectType === "select"
-      ? (props.select as number)
-      : props.select !== undefined
-      ? props.data.findIndex(
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          value => (value as any)[props.selectId as string] === props.select
-        ) !== -1
-        ? props.data.findIndex(
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            value => (value as any)[props.selectId as string] === props.select
-          )
-        : undefined
-      : props.select
-  );
+    const [selectedIdx, setSelectedIdx] = useState<number | undefined>(0);
 
-  const isClear = props.placeholder !== undefined;
-  const [clear, setClear] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
-  let searchReg = getSearchRegExp(searchValue);
-  const selectWrapperRef = useRef(null);
-  const selectSearchRef = useRef(null);
-  const toggleHandler = useCallback(() => {
-    if (!disable) {
-      const a = !isActive;
-      setActive(a);
-      setSearchValue("");
-      if (a) {
-        mouseUp(selectWrapperRef, setActive, selectSearchRef);
+    const isClear = props.placeholder !== undefined;
+    const [clear, setClear] = useState(false);
+    const [searchValue, setSearchValue] = useState("");
+    let searchReg = getSearchRegExp(searchValue);
+    const selectWrapperRef = useRef(null);
+    const selectSearchRef = useRef(null);
+    const toggleHandler = useCallback(() => {
+      if (!disable) {
+        const a = !isActive;
+        setActive(a);
+        setSearchValue("");
+        if (a) {
+          mouseUp(selectWrapperRef, setActive, selectSearchRef);
+        }
       }
-    }
-  }, [isActive, disable]);
-  const changeSelected = useCallback(
-    (idx: number) => {
-      setActive(false);
-      setSelected(idx);
-      if (props.isClear === false) {
+    }, [isActive, disable]);
+
+    const changeSelected = useCallback(
+      (idx: number) => {
+        setActive(false);
+        setSelectedIdx(idx);
+        if (props.isClear === false) {
+          setClear(false);
+        } else {
+          setClear(true);
+        }
+        switch (selectType) {
+          case "select":
+            if (props.change) {
+              props.change(idx);
+            }
+            break;
+          case "id":
+            if (props.onChange) {
+              if (!props.valueId) {
+                props.onChange(
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  {
+                    target: {
+                      name: props.name,
+                      value: (props.data[idx] as any) as string,
+                    },
+                  }
+                );
+              } else
+                props.onChange(
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  {
+                    target: {
+                      name: props.name,
+                      value: (props.data[idx] as any)[
+                        props.valueId as string
+                      ] as string,
+                    },
+                  }
+                );
+            } else {
+              if (props.changeId) {
+                props.changeId(
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  (props.data[idx] as any)[props.selectId as string] as string
+                );
+              }
+            }
+            break;
+        }
+      },
+      [isActive, props.change, props.changeId]
+    );
+    const clearHandler = useCallback(() => {
+      setSelectedIdx(undefined);
+      setClear(false);
+      if (props.changeId) {
+        props.changeId(undefined);
+      }
+      if (props.change) {
+        props.change(undefined);
+      }
+    }, [props.change, props.changeId]);
+
+    const searchHandler = useCallback((e: string) => {
+      setSearchValue(e);
+      searchReg = getSearchRegExp(e);
+    }, []);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const getText = (item: any) => {
+      switch (typeof item) {
+        case "object":
+          if (props.displayId !== undefined) {
+            return item[props.displayId];
+          } else {
+            return item.text;
+          }
+        default:
+          return item;
+      }
+    };
+
+    const getValue = (item: any) => {
+      switch (typeof item) {
+        case "object":
+          if (props.valueId !== undefined) {
+            return item[props.valueId];
+          } else {
+            return item.text;
+          }
+        default:
+          return item;
+      }
+    };
+
+    const selectedValue = () => {
+      console.log("selectedValue", selectedIdx);
+      if (selectedIdx === undefined) {
+        return placeholder;
+      } else {
+        return getText(props.data[selectedIdx]);
+      }
+    };
+
+    useEffect(() => {
+      if (
+        props.select === undefined &&
+        props.value === undefined &&
+        selectedIdx !== undefined
+      ) {
+        setSelectedIdx(undefined);
         setClear(false);
       } else {
-        setClear(true);
-      }
-      switch (selectType) {
-        case "select":
-          if (props.change) {
-            props.change(idx);
-          }
-          break;
-        case "id":
-          if (props.changeId) {
-            props.changeId(
+        let idx = undefined;
+        switch (selectType) {
+          case "select":
+            setSelectedIdx(props.select as number);
+            break;
+          case "id":
+            if (props.value) {
+              if (props.valueId) {
+                idx = props.data?.findIndex(
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  // @ts-ignore
+                  item => item[props.valueId] === props.value
+                );
+              } else
+                idx = props.data?.findIndex(
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  // @ts-ignore
+                  item => item === props.value
+                );
+            } else {
+              idx = props.data?.findIndex(
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                value =>
+                  (value as any)[props.selectId as string] === props.select
+              );
+            }
+            if (idx > -1) {
+              setSelectedIdx(idx);
+            } else {
+              setSelectedIdx(undefined);
+            }
+            break;
+          default:
+            props.data.findIndex(
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (props.data[idx] as any)[props.selectId as string] as string
+              value => (value as any)[props.selectId as string] === props.select
             );
-          }
-          break;
-      }
-    },
-    [isActive]
-  );
-  const clearHandler = useCallback(() => {
-    setSelected(undefined);
-    setClear(false);
-    if (props.changeId) {
-      props.changeId(undefined);
-    }
-    if (props.change) {
-      props.change(undefined);
-    }
-  }, []);
-  const searchHandler = useCallback((e: string) => {
-    setSearchValue(e);
-    searchReg = getSearchRegExp(e);
-  }, []);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const getText = (item: any) => {
-    switch (typeof item) {
-      case "object":
-        if (props.displayId !== undefined) {
-          return item[props.displayId];
-        } else {
-          return item.text;
+            // setSelected(props.select as Array<number>);
+            break;
         }
-      default:
-        return item;
-    }
-  };
-  const selectedValue = () => {
-    if (selected === undefined) {
-      return placeholder;
-    } else {
-      return getText(props.data[selected]);
-    }
-  };
-
-  useEffect(() => {
-    if (props.select === undefined && selected !== undefined) {
-      setSelected(undefined);
-      setClear(false);
-    } else {
-      let idx = undefined;
-
-      switch (selectType) {
-        case "select":
-          setSelected(props.select as number);
-          break;
-        case "id":
-          idx = props.data?.findIndex(
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            value => (value as any)[props.selectId as string] === props.select
-          );
-          // console.log(idx, props.data, props.select, props.selectId);
-          if (idx > -1) {
-            setSelected(idx);
-          } else {
-            setSelected(undefined);
-          }
-          break;
-        default:
-          props.data.findIndex(
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            value => (value as any)[props.selectId as string] === props.select
-          );
-          // setSelected(props.select as Array<number>);
-          break;
       }
-    }
-  }, [props.select, props.data]);
+    }, [props.select, props.data, props.value]);
 
-  return (
-    <SelectWrapper size={size} ref={selectWrapperRef}>
-      <SelectHidden>
-        {props.data?.map((item, idx) => (
-          <option key={idx} value={getText(item)}>
-            {getText(item)}
-          </option>
-        ))}
-      </SelectHidden>
-      <Select2>
-        <Selection>
-          <Select2Selection disable={disable} onClick={toggleHandler}>
-            {isClear ? clear ? <ClearIcon onClick={clearHandler} /> : "" : ""}
-            <Select2Value active={isActive} selected={selected !== undefined}>
-              {selectedValue()}
-            </Select2Value>
-            <Select2Arrow active={isActive}></Select2Arrow>
-          </Select2Selection>
-        </Selection>
-        {isActive ? (
-          <DropDownWapper>
-            {search ? (
-              <SelectSearch ref={selectSearchRef}>
-                <InputText
-                  type="text"
-                  change={searchHandler}
-                  value={searchValue}
-                  placeholder="검색어 입력"
-                />
-              </SelectSearch>
+    return (
+      <SelectWrapper size={size} ref={selectWrapperRef}>
+        <SelectHidden>
+          {props.data?.map((item, idx) => (
+            <option key={idx} value={getText(item)}>
+              {getText(item)}
+            </option>
+          ))}
+        </SelectHidden>
+        {props.dropStyle ? (
+          <Select2 width="50px">
+            <Selection>
+              <Select2Selection disable={disable} onClick={toggleHandler}>
+                {isClear ? (
+                  clear ? (
+                    <ClearIcon onClick={clearHandler} />
+                  ) : (
+                    ""
+                  )
+                ) : (
+                  ""
+                )}
+                <Select2Value
+                  border="0px"
+                  fSize="10px"
+                  padLeft="0px"
+                  padRight="0px"
+                  line="0px"
+                  active={isActive}
+                  selected={selectedIdx !== undefined}
+                >
+                  {selectedValue()}
+                  {/*{defaultValue}*/}
+                </Select2Value>
+                {props.dropStyle2 ? (
+                  <Select2Arrow
+                    style={{ marginLeft: "5px" }}
+                    dropBackground="/images/icon/dropdown_small.svg"
+                    right="0"
+                    height="5px"
+                    top="-3px"
+                    width="25px"
+                    backPosition="18px"
+                    active={isActive}
+                  ></Select2Arrow>
+                ) : (
+                  <Select2Arrow
+                    style={{ marginLeft: "5px" }}
+                    dropBackground="/images/icon/dropdown_small.svg"
+                    right="0"
+                    height="5px"
+                    top="-3px"
+                    width="31px"
+                    backPosition="24px"
+                    active={isActive}
+                  ></Select2Arrow>
+                )}
+              </Select2Selection>
+            </Selection>
+            {isActive ? (
+              props.dropStyle2 ? (
+                <DropDownWapper width="80px" top="13px">
+                  {search ? (
+                    <SelectSearch ref={selectSearchRef}>
+                      <InputText
+                        type="text"
+                        change={searchHandler}
+                        value={searchValue}
+                        placeholder="검색어 입력"
+                      />
+                    </SelectSearch>
+                  ) : (
+                    ""
+                  )}
+                  <OptionWrapper>
+                    {props.data?.map((item, idx) =>
+                      searchReg.test(getText(item)) ? (
+                        <OptionItem
+                          key={idx}
+                          value={getValue(item)}
+                          active={selectedIdx === idx}
+                          onClick={changeSelected.bind(null, idx)}
+                        >
+                          {getText(item)}
+                        </OptionItem>
+                      ) : (
+                        ""
+                      )
+                    )}
+                  </OptionWrapper>
+                </DropDownWapper>
+              ) : props.dropStyle ? (
+                <DropDownWapper width="60px" top="13px">
+                  {search ? (
+                    <SelectSearch ref={selectSearchRef}>
+                      <InputText
+                        type="text"
+                        change={searchHandler}
+                        value={searchValue}
+                        placeholder="검색어 입력"
+                      />
+                    </SelectSearch>
+                  ) : (
+                    ""
+                  )}
+                  <OptionWrapper>
+                    {props.data?.map((item, idx) =>
+                      searchReg.test(getText(item)) ? (
+                        <OptionItem
+                          key={idx}
+                          value={getText(item)}
+                          active={selectedIdx === idx}
+                          onClick={changeSelected.bind(null, idx)}
+                        >
+                          {getText(item)}
+                        </OptionItem>
+                      ) : (
+                        ""
+                      )
+                    )}
+                  </OptionWrapper>
+                </DropDownWapper>
+              ) : (
+                <DropDownWapper>
+                  {search ? (
+                    <SelectSearch ref={selectSearchRef}>
+                      <InputText
+                        type="text"
+                        change={searchHandler}
+                        value={searchValue}
+                        placeholder="검색어 입력"
+                      />
+                    </SelectSearch>
+                  ) : (
+                    ""
+                  )}
+                  <OptionWrapper>
+                    {props.data?.map((item, idx) =>
+                      searchReg.test(getText(item)) ? (
+                        <OptionItem
+                          key={idx}
+                          value={getText(item)}
+                          active={selectedIdx === idx}
+                          onClick={changeSelected.bind(null, idx)}
+                        >
+                          {getText(item)}
+                        </OptionItem>
+                      ) : (
+                        ""
+                      )
+                    )}
+                  </OptionWrapper>
+                </DropDownWapper>
+              )
             ) : (
               ""
             )}
-            <OptionWrapper>
-              {props.data?.map((item, idx) =>
-                searchReg.test(getText(item)) ? (
-                  <OptionItem
-                    key={idx}
-                    value={getText(item)}
-                    active={selected === idx}
-                    onClick={changeSelected.bind(null, idx)}
-                  >
-                    {getText(item)}
-                  </OptionItem>
+          </Select2>
+        ) : (
+          <Select2>
+            <Selection>
+              <Select2Selection disable={disable} onClick={toggleHandler}>
+                {isClear ? (
+                  clear ? (
+                    <ClearIcon onClick={clearHandler} />
+                  ) : (
+                    ""
+                  )
                 ) : (
                   ""
-                )
-              )}
-            </OptionWrapper>
-          </DropDownWapper>
-        ) : (
-          ""
+                )}
+                <Select2Value
+                  active={isActive}
+                  selected={selectedIdx !== undefined}
+                >
+                  {selectedValue()}
+                </Select2Value>
+                <Select2Arrow active={isActive}></Select2Arrow>
+              </Select2Selection>
+            </Selection>
+            {isActive ? (
+              <DropDownWapper>
+                {search ? (
+                  <SelectSearch ref={selectSearchRef}>
+                    <InputText
+                      type="text"
+                      change={searchHandler}
+                      value={searchValue}
+                      placeholder="검색어 입력"
+                    />
+                  </SelectSearch>
+                ) : (
+                  ""
+                )}
+                <OptionWrapper>
+                  {props.data?.map((item, idx) =>
+                    searchReg.test(getText(item)) ? (
+                      <OptionItem
+                        key={idx}
+                        value={getText(item)}
+                        active={selectedIdx === idx}
+                        onClick={changeSelected.bind(null, idx)}
+                      >
+                        {getText(item)}
+                      </OptionItem>
+                    ) : (
+                      ""
+                    )
+                  )}
+                </OptionWrapper>
+              </DropDownWapper>
+            ) : (
+              ""
+            )}
+          </Select2>
         )}
-      </Select2>
-    </SelectWrapper>
-  );
-}
+      </SelectWrapper>
+    );
+  }
+);
 export default React.memo(SelectBox);
 
 export interface IUiSelectBoxProps<T> {
@@ -403,10 +646,13 @@ export interface IUiSelectBoxProps<T> {
   disable?: boolean;
   search?: boolean;
   multiTitle?: string;
+  dropStyle?: boolean;
+  dropStyle2?: boolean;
   data: Array<T>;
   isClear?: boolean;
   valid?: IValid<string | number | undefined>;
   init?: string | number;
+  defaultValue?: boolean;
 }
 
 export function UiSelectBox<T>(props: IUiSelectBoxProps<T>): JSX.Element {

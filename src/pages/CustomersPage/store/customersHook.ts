@@ -56,7 +56,7 @@ const useCustomers = () => {
     return res?.code as number;
   };
 
-  return {
+  return ({
     fetchCustomers,
     fetchCustomerById,
     addCustomer,
@@ -65,7 +65,7 @@ const useCustomers = () => {
     isSuccess,
     data,
     customer,
-  } as unknown as IUseCustomersReturn;
+  } as unknown) as IUseCustomersReturn;
 };
 
 export default useCustomers;

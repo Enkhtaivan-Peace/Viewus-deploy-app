@@ -4,12 +4,10 @@ import Http, { IRes } from "commons/Http";
 import {
   ICustomer,
   IResAddCustomer,
-  IReqAddCustomer,
   IResEditCustomer,
   IResDeleteCustomer,
 } from "./customerVO";
 import { createAppThunk } from "store/common";
-// import { HttpR } from "../../../commons/Http";
 const name = "customer";
 export interface ICustomerState {
   data: ICustomer[];

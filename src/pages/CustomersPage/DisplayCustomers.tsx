@@ -24,7 +24,7 @@ const DisplayCustomers: FC<any> = () => {
         )}
       </Wrapper>
       <Position>
-        <LoadMoreButton text={"더보기"} />
+        {data?.length >= length && <LoadMoreButton text={"더보기"} />}
       </Position>
     </>
   );

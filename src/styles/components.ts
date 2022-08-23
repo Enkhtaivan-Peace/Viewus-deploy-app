@@ -28,6 +28,8 @@ export const Title = styled.h3<{
   size?: string;
   weight?: string;
   align?: string;
+  mgRight?: number;
+  mgLeft?: number;
 }>`
   ${TitleSize};
   ${FontWeight};
@@ -41,6 +43,14 @@ export const Title = styled.h3<{
       : props.mgBottom}px;
   font-family: ${props => props.theme.fontFamily.title};
   letter-spacing: 0.2px;
+  margin-right: ${props =>
+    props.mgRight === undefined
+      ? 0
+      : props.mgRight === 0
+      ? 0
+      : props.mgRight}px;
+  margin-left: ${props =>
+    props.mgLeft === undefined ? 0 : props.mgTop === 0 ? 0 : props.mgLeft}px;
 `;
 
 export const Text = styled.p<{
@@ -58,6 +68,8 @@ export const Text = styled.p<{
   ${TextSize};
   ${TextAlign}
   font-family: ${props => props.theme.fontFamily.title};
+  font-weight: ${props => (props.weight ? props.weight : "0")};
+  white-space: pre-line;
   color: ${props => {
     switch (props.color) {
       case "positive":
@@ -293,50 +305,12 @@ export const Input = styled.input<{
   inputSize?: string;
   padding?: string;
   borderR?: number;
+  pr?: number;
 }>`
-  ${props => {
-    switch (props.type) {
-      case "text":
-      case "number":
-      case "search":
-      case "password":
-      case "file":
-      case "email":
-      case "tel":
-        return css`
-          width: ${props.inputSize ? props.inputSize : "100%"};
-          //height: 36px;
-          padding: ${props.padding ? props.padding : "16px 10px"};
-          border: 1px solid var(--border-primary);
-          border-radius: ${props.borderR ? `${props.borderR}px` : "4px"};
-          color: var(--font-primary);
-          font-weight: 400;
-          font-size: ${props => props.theme.fontSize.default};
-          -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-
-          &:focus {
-            border-color: var(--border-focus);
-          }
-
-          &:-moz-read-only {
-            border-color: var(--primary);
-            background-color: var(--bg-form);
-            color: var(--font-primary);
-          }
-          &:read-only,
-          &:disabled,
-          &.is-disabled {
-            border-color: var(--border-hover);
-            background-color: var(--bg-table-head);
-            color: var(--font-disabled);
-            cursor: not-allowed;
-          }
-        `;
-      default:
-        return ``;
-    }
-  }}
+  width: -webkit-fill-available;
+  padding: 5px;
+  border: none;
+  border-radius: 4px;
 `;
 
 export const ListWrapper = styled.section`
@@ -469,12 +443,14 @@ export const Wrapper = styled.div<{
   column?: boolean;
   gap?: string;
   padding?: string;
+  margin?: string;
   grid?: boolean;
   col?: number;
   bg?: string;
   borderB?: string;
+  width?: string;
 }>`
-  width: 100%;
+  width: ${props => (props.width ? props.width : "100%")};
   display: ${props => (props.grid ? "grid" : "flex")};
   flex-wrap: ${props => props.grid && "wrap"};
   flex-basis: ${props => props.grid && "auto"};
@@ -483,12 +459,47 @@ export const Wrapper = styled.div<{
     props.grid && `repeat(${props.col ? props.col : "3"}, 1fr)`};
   gap: ${props => (props.gap ? props.gap : "0px")};
   padding: ${props => (props.padding ? props.padding : "0")};
+  margin: ${props => (props.margin ? props.margin : "0")};
   background: ${props => (props.bg ? props.bg : "transparent")};
   border-bottom: ${props => (props.borderB ? props.borderB : "none")};
 
   @media (max-width: 1430px) {
     grid-template-columns: repeat(2, 1fr);
   }
+  @media (max-width: 920px) {
+    width: 100%;
+  }
+`;
+
+export const Responsive = styled.div<{
+  column?: boolean;
+  mr?: boolean;
+  ml?: boolean;
+  width?: string;
+}>`
+  display: flex;
+  width: ${props => (props.width ? props.width : "100%")};
+  flex-direction: row;
+  flex-basis: auto;
+  padding: "0";
+  margin-right: ${props => (props.mr ? "10px" : "0")};
+  margin-left: ${props => (props.ml ? "10px" : "0")};
+
+  @media (max-width: 920px) {
+    flex-direction: column;
+    width: 100%;
+    color: green;
+  }
+`;
+
+export const WhiteLayer = styled.div<{
+  padding?: string;
+  width?: string;
+}>`
+  min-height: 100vh;
+  width: ${props => (props.width ? props.width : "100%")};
+  padding: ${props => (props.padding ? props.padding : "0")};
+  background-color: var(--primary);
 `;
 
 export const Position = styled.div<{
@@ -521,4 +532,58 @@ export const Item = styled.div<{
   border-radius: ${props => (props.borderRadius ? props.borderRadius : "0")};
   border: ${props => (props.border ? props.border : "0")};
   background: ${props => (props.bg ? props.bg : "transparent")};
+`;
+
+export const Border = styled.div<{
+  full?: boolean;
+  bottom?: boolean;
+  top?: boolean;
+  left?: boolean;
+  right?: boolean;
+  padding?: string;
+  margin?: string;
+  borderWidth?: number;
+}>`
+  border: ${props =>
+    props.full
+      ? `${props.borderWidth ? `${props.borderWidth}` : "1"}px solid #f6f6f6;`
+      : "none"};
+  border-bottom: ${props =>
+    props.bottom
+      ? `${props.borderWidth ? `${props.borderWidth}` : "1"}px solid #f6f6f6;`
+      : "none"};
+  border-top: ${props =>
+    props.top
+      ? `${props.borderWidth ? `${props.borderWidth}` : "1"}px solid #f6f6f6;`
+      : "none"};
+  border-left: ${props =>
+    props.left
+      ? `${props.borderWidth ? `${props.borderWidth}` : "1"}px solid #f6f6f6;`
+      : "none"};
+  border-right: ${props =>
+    props.right
+      ? `${props.borderWidth ? `${props.borderWidth}` : "1"}px solid #f6f6f6;`
+      : "none"};
+  padding: ${props => (props.padding ? props.padding : "0")};
+  margin: ${props => (props.margin ? props.margin : "0")};
+  width: -webkit-fill-available;
+  height: 5px; // ????
+  background: grey;
+`;
+export const IconBtn = styled.div<{
+  ml?: string;
+  mr?: string;
+  padding?: string;
+  width?: string;
+}>`
+  margin-left: ${props => (props.ml ? props.ml : "0")};
+  margin-right: ${props => (props.mr ? props.mr : "0")};
+  width: ${props => (props.width ? props.width : "0px")};
+  button {
+    margin: 0;
+    padding: ${props => (props.padding ? props.padding : "0")};
+    border: none;
+    outline: none;
+    background: none;
+  }
 `;

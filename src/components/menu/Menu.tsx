@@ -10,7 +10,7 @@ const Menu = () => {
     { text: "사용자 관리", href: "/customers" },
   ];
   return (
-    <Wrapper column>
+    <Wrapper column padding="10px 0">
       {menuItems.map((menu, idx) => (
         <MenuItem key={`menu-${idx}`} {...menu} />
       ))}

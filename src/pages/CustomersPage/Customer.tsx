@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react";
+import React, { FC } from "react";
 import { ButtonColor, ButtonSize, ButtonType } from "components/ComponentsType";
 import Button from "components/ui/Button";
 import { useDispatch } from "react-redux";
@@ -7,10 +7,15 @@ import { Item, Text, Wrapper } from "styles/components";
 import styled from "styled-components";
 import { rdxPopupOpen } from "commons/popup/store/popupR";
 import { AbsPopupType } from "commons/popup/AbsPopupType";
-import { ButtonState } from "commons/popup/store/absPopupVo";
+import {
+  ButtonState,
+  IPopupState,
+  PopupCallBackParam,
+} from "commons/popup/store/absPopupVo";
 import { ICustomer } from "./store/customerVO";
 import useCustomers from "./store/customersHook";
 import { usePageContext } from "../pageCtx/PageContext";
+import { useDeletePopup } from "../../components/popup/popupHook";
 
 const CustomerBtn = styled.div`
   display: flex;
@@ -28,30 +33,24 @@ const Customer: FC<ICustomer> = ({
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { deleteCustomer } = useCustomers();
+  const { openDeletePopup } = useDeletePopup();
   const { setShouldUpdate } = usePageContext();
-  const runDeleteCustomer = async () => {
-    const resCode = await deleteCustomer(id);
-    if (resCode === 200) {
-      setShouldUpdate!();
+
+  const runDeleteCustomer = async (state: PopupCallBackParam) => {
+    console.log("runDeleteCustomer", state);
+    if (state === ButtonState.OK) {
+      const resCode = await deleteCustomer(id);
+      if (resCode === 200) {
+        setShouldUpdate!();
+      }
     }
     return;
   };
+
   const handleDelete = () => {
-    dispatch(
-      rdxPopupOpen({
-        type: AbsPopupType.CONFIRM,
-        title: "[사용자 이름]",
-        data: "삭제 하시겠습니까?",
-        width: 400,
-        isClose: true,
-        buttons: [
-          { text: "취소", state: ButtonState.OK },
-          { text: "삭제", state: ButtonState.NO },
-        ],
-        callBack: runDeleteCustomer,
-      })
-    );
+    openDeletePopup("삭제 하시겠습니까?", `[${user_name}]`, runDeleteCustomer);
   };
+
   return (
     <Item
       padding="custom"

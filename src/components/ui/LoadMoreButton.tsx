@@ -4,6 +4,7 @@ import { Text } from "styles/components";
 import { usePageContext } from "../../pages/pageCtx/PageContext";
 interface ILoadMore {
   text: string;
+  ppsa?: boolean;
 }
 const OutlineBtn = styled.button`
   outline: none;
@@ -12,11 +13,15 @@ const OutlineBtn = styled.button`
   padding: 0;
   margin: 0;
 `;
-const LoadMoreButton: FC<ILoadMore> = ({ text }): JSX.Element => {
+const LoadMoreButton: FC<ILoadMore> = ({ text, ppsa }): JSX.Element => {
   const { page, length, setPage, setLength } = usePageContext();
   console.log(`page=${page} - length=${length}`);
   return (
-    <OutlineBtn onClick={() => setLength!(2)}>
+    <OutlineBtn
+      onClick={() => {
+        ppsa ? setLength!(10) : setLength!(2);
+      }}
+    >
       <Text
         align="center"
         size="xl"

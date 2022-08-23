@@ -6,6 +6,7 @@ import {
   ButtonColor,
   ButtonSize,
   ButtonIcon,
+  ButtonShape,
 } from "../ComponentsType";
 import SVG from "styles/svgIcon";
 
@@ -48,7 +49,8 @@ const BtnColor = (color?: ButtonColor) => {
       };
     case ButtonColor.DARK:
       return {
-        bg: theme.colors.btnDark,
+        bg: theme.colors.pinkishGrey,
+        color: theme.colors.btnDark,
         hover: theme.colors.btnDarkHover,
         disabled: theme.colors.btnDarkDisabled,
       };
@@ -106,6 +108,25 @@ const BtnColor = (color?: ButtonColor) => {
         hover: theme.colors.btnDark,
         disabled: theme.colors.btnDark,
       };
+    case ButtonColor.SUCCESS:
+      return {
+        bg: theme.colors.btnSuccess,
+        hover: theme.colors.btnSuccess,
+        disabled: theme.colors.btnSuccess,
+      };
+  }
+};
+
+const BtnShape = (shape?: ButtonShape) => {
+  switch (shape) {
+    case ButtonShape.Round:
+      return css`
+        border-radius: 100px;
+      `;
+    default:
+      return css`
+        border-radius: 2px;
+      `;
   }
 };
 
@@ -224,7 +245,7 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
         width: 70px;
         height: 23px;
         border-radius: 2px;
-        border: solid 1px #c6c6c6;
+        // border: solid 1px #c6c6c6;
         font-family: Inter;
         font-size: 8px;
         font-weight: 500;
@@ -232,8 +253,8 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
         font-style: normal;
         line-height: normal;
         text-align: center;
-        color: #363636;
-        background-color: #ffff;
+        // color: #363636;
+        // background-color: #ffff;
       `;
     case ButtonSize.CONTENT_1:
       return css`
@@ -269,6 +290,41 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
         text-align: center;
         color: #ffff;
       `;
+    case ButtonSize.CONTENT_PP:
+      return css`
+        width: 70px;
+        height: 20px;
+        /* padding: 4px 6px 5px; */
+        border-radius: 100px;
+        border: solid 0.5px #a7a7a7;
+        background-color: var(--white);
+        font-family: Inter;
+        font-size: 9px;
+        font-weight: 500;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+        color: #8d8d8d;
+      `;
+    case ButtonSize.PP_Add:
+      return css`
+        width: 100%;
+        height: 26px;
+        margin-top: 3px;
+        /* padding: 7px 307px; */
+        border-radius: 2px;
+        border: solid 0.5px #e9e9e9;
+        background-color: var(--white);
+        font-family: Inter;
+        font-size: 10px;
+        font-weight: 500;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+        color: #acacac;
+      `;
   }
 };
 
@@ -285,6 +341,21 @@ const BtnIconCommon = css<{ btnSize?: ButtonSize }>`
         return css`
           width: 12px;
           height: 12px;
+        `;
+      case ButtonSize.XSM:
+        return css`
+          width: 14px;
+          height: 14px;
+        `;
+      case ButtonSize.SM:
+        return css`
+          width: 15px;
+          height: 15px;
+        `;
+      case ButtonSize.CONTENT:
+        return css`
+          width: 70px;
+          height: 23px;
         `;
       default:
         return css`
@@ -319,7 +390,7 @@ const BtnIcon = (
   switch (iconName) {
     case ButtonIcon.DEL:
       return css`
-        background-image: url(${SVG.Delete(iconColor)});
+        background-image: url(${SVG.Delete()});
       `;
     case ButtonIcon.EXCEL:
       return css`
@@ -363,6 +434,14 @@ const BtnIcon = (
       return css`
         background-image: url(${SVG.Search(iconColor)});
       `;
+    case ButtonIcon.TV:
+      return css`
+        background-image: url(${SVG.TV(iconColor)});
+      `;
+    case ButtonIcon.SHARE:
+      return css`
+        background-image: url(${SVG.Share(disabled)});
+      `;
   }
 };
 
@@ -370,6 +449,7 @@ const ButtonComponent = styled.button<{
   kinds?: ButtonType;
   color?: ButtonColor;
   btnSize?: ButtonSize;
+  btnShape?: ButtonShape;
   thin?: boolean;
   ellipsis?: boolean;
   iconPosition?: "before" | "after" | "center";
@@ -405,7 +485,7 @@ const ButtonComponent = styled.button<{
         return css`
           border-color: ${BtnColor(props.color)?.bg};
           background-color: #fff;
-          color: ${BtnColor(props.color)?.bg};
+          color: ${BtnColor(props.color)?.color || BtnColor(props.color)?.bg};
 
           &:hover,
           &:focus {
@@ -424,6 +504,10 @@ const ButtonComponent = styled.button<{
 
   ${props => {
     return BtnSize(props.btnSize, props.thin, props.ellipsis);
+  }}
+
+  ${props => {
+    return BtnShape(props.btnShape);
   }}
 
   ${props => {
@@ -481,6 +565,7 @@ export interface IButtonProps
   text?: string;
   kinds?: ButtonType;
   btnSize?: ButtonSize;
+  btnShape?: ButtonShape;
   color?: ButtonColor;
   thin?: boolean;
   ellipsis?: boolean;
@@ -515,6 +600,7 @@ function Button(
     <ButtonComponent
       kinds={props.kinds ? props.kinds : ButtonType.NORMAL}
       btnSize={props.btnSize ? props.btnSize : ButtonSize.NORMAL}
+      btnShape={props.btnShape}
       color={props.color ? props.color : ButtonColor.DARK}
       thin={props.thin && props.thin}
       ellipsis={props.ellipsis && props.ellipsis}

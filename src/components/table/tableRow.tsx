@@ -3,7 +3,6 @@ interface TableRowProps {
   row: any;
 }
 function TableRow({ row }: TableRowProps): JSX.Element {
-  console.log("tableRow", row);
   return (
     <tr {...row.getRowProps()}>
       {row.cells.map((cell: any, cellId: number) => {

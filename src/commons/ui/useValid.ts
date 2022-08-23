@@ -76,23 +76,14 @@ export const useValid = <T>(
     validValue: state.ui.valid[id],
   }));
   const dispatch = useDispatch();
+  const change = useChangeValid();
   if (valid !== undefined) {
     useEffect(() => {
-      let bo: boolean | undefined;
-      if (valid?.type === ValidType.BOOLEAN) {
-        bo = undefined;
-      } else if (valid) {
-        bo = validInput(valid, init);
-      } else {
-        bo = true;
-      }
+      const action = change(id, valid, init);
       addInit(
         {
-          type: UiType.VALID,
-          key: id,
+          ...action,
           valid: valid,
-          display: bo !== undefined ? true : undefined,
-          value: bo === undefined ? false : bo,
         },
         () => {
           dispatch(rdxTotalSetUi(getInit()));
@@ -111,6 +102,39 @@ export const useValid = <T>(
   return { validValue: validValue ? validValue.display : true, changeValue };
 };
 
+export const useChangeValid = () => {
+  const valid = <T>(id: string, valid: IValid<T>, value?: T) => {
+    let bo;
+    if (valid && valid.type === ValidType.BOOLEAN) {
+      bo = Boolean(value);
+    } else if (valid) {
+      bo = validInput(valid, value);
+    } else {
+      bo = true;
+    }
+    // display boolean 체크
+    let dbo;
+    switch (typeof value) {
+      case "string":
+        dbo = value.length > 0 ? bo : true;
+        break;
+      case "boolean":
+        dbo = bo;
+        break;
+      default:
+        dbo = false;
+        break;
+    }
+    return {
+      type: UiType.VALID,
+      key: id,
+      display: dbo,
+      value: bo === undefined ? false : bo,
+    };
+  };
+  return valid;
+};
+
 /**
  * 기존 Validation 에 값만 바뀌었을 경우 처리되는 로직
  * @param id
@@ -125,39 +149,12 @@ export const useChangeValue = <T>(
     valid: state.ui.validP[id],
   }));
   const dispatch = useDispatch();
+  const change = useChangeValid();
   const changeValue = (value: T, keyName?: string) => {
     if (valid !== undefined) {
-      let bo;
-      // console.log(valid);
-      if (valid && valid.type === ValidType.BOOLEAN) {
-        bo = Boolean(value);
-      } else if (valid) {
-        bo = validInput(valid, value);
-      } else {
-        bo = true;
-      }
-      // display boolean 체크
-      let dbo;
-      switch (typeof value) {
-        case "string":
-          dbo = value.length > 0 ? bo : true;
-          break;
-        case "boolean":
-          dbo = bo;
-          break;
-        default:
-          dbo = false;
-          break;
-      }
       // console.log(dbo, bo);
-      dispatch(
-        rdxSetUi({
-          type: UiType.VALID,
-          key: id,
-          display: dbo,
-          value: bo === undefined ? false : bo,
-        })
-      );
+      const action = change(id, valid, value);
+      dispatch(rdxSetUi(action));
     }
     if (setValue) {
       setValue(value, keyName);
@@ -186,10 +183,12 @@ export const useTotalValid = (buttonComponent?: React.FC) => {
   const { valid, validP } = useSelector((state: ICommonsStore) => state.ui);
   const { alert } = useAbsAlert(buttonComponent);
   const isTotalDisabled = () => {
-    const idx = Object.values(valid).findIndex(item => item.value === false);
-    const bo = idx !== -1;
-    if (bo) {
-      const message = validP[Object.keys(valid)[idx]]?.message;
+    const keys = Object.keys(valid);
+    keys.sort();
+    const fkey = keys.find(key => valid[key].value === false);
+    const bo = fkey !== undefined;
+    if (fkey) {
+      const message = validP[fkey]?.message;
       if (message) {
         alert(message);
       } else {

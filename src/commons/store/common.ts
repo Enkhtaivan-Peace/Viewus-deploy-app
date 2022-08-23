@@ -75,7 +75,8 @@ export const useAbsApi = <State extends ICommonsStore>(
         case 409:
         case 460:
         case 500:
-          return res.payload as IRes<Returned>;
+          alert(res.payload.message);
+          return { ...res.payload, content: undefined } as IRes<Returned>;
         default:
           // navigates("/");
           alert("문제있음");

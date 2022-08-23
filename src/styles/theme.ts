@@ -39,11 +39,12 @@ const fonts = {
 };
 
 const colors = {
-  bodyBackground: "#ffffff",
+  bodyBackground: "#f6f6f6",
   // төсөлдөө зориулж шинээр тодорхойлсон өнгөнүүд -эхлэл
-  primary: "transparent",
+  primary: "#fff",
   secondary: "#363636",
-  default: "#939393",
+  default: "#f6f6f6;",
+  pinkishGrey: "#c6c6c6;",
   success: "#2dc38d",
   successExtra: " #29baa9",
   info: "#00b5dd",
@@ -57,12 +58,12 @@ const colors = {
   wait: "#f6a609",
   waitLight: "#fff0d9",
   dealsHightLight: "#ff0000",
-  fontPrimary: "#25282b",
+  fontPrimary: "#363636",
   fontContrast: "#f6a609",
   fontGrey: "#515355",
   fontDisabled: "#a8a9aa",
 
-  borderPrimary: "#d3d4d5",
+  borderPrimary: "#ccc",
   borderFocus: "#3e3f40",
   borderDark: "#a8a9aa",
   borderDisabled: "#f4f4f4",
@@ -80,6 +81,7 @@ const colors = {
   btnRed: "#cd1133",
   btnGreen: "#A2D1C0",
   btnBlue: "#1ea3c0",
+  btnSuccess: "#2dc38d",
 };
 
 const hoverColors = {

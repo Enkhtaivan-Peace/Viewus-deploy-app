@@ -1,17 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTable, Column } from "react-table";
 import { useNavigate } from "react-router-dom";
 import { data } from "pages/PpSaPage/dummyData";
 import Button from "components/ui/Button";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
-import { Position } from "styles/components";
-
+import { Position, Text } from "styles/components";
+import { useSelector } from "react-redux";
+import { State } from "store";
+import { useDeletePopup } from "components/popup/popupHook";
+import usePPsa from "pages/PpSaPage/store/ppsaHook";
+import {
+  ButtonState,
+  PopupCallBackParam,
+} from "commons/popup/store/absPopupVo";
 const useTableInstance = () => {
+  const { openDeletePopup } = useDeletePopup();
+  const { deletePPsa } = usePPsa();
   const navigate = useNavigate();
-  const tableData = React.useMemo(() => {
-    return data;
-  }, []);
-
+  const { pplist } = useSelector((state: State) => state.ppsaReducer);
+  const handleDelete = (id: number, name: string) => {
+    const runDelete = async (state: PopupCallBackParam) => {
+      if (state === ButtonState.OK) {
+        const resCode = await deletePPsa(id);
+        if (resCode === 200) {
+          console.log(resCode);
+        }
+      }
+    };
+    openDeletePopup("삭제 하시겠습니까?", name, runDelete);
+  };
   const columns: Column<object>[] = React.useMemo(
     () => [
       {
@@ -28,28 +45,38 @@ const useTableInstance = () => {
       },
       {
         Header: "등록일",
-        accessor: "regDate",
+        accessor: "created_at",
+        Cell: row => <Text align="center">{row.cell.value.slice(0, 10)}</Text>,
       },
       {
         Header: "콘텐츠 크롤링",
-        accessor: "content",
+        accessor: "scrap_time",
+        Cell: row => (
+          <Text align="center">
+            {row.cell.value > 9
+              ? row.cell.value + `분`
+              : row.cell.value + `시간`}
+          </Text>
+        ),
       },
       {
         Header: "관리",
         // accessor: "id",
         disableSortBy: true,
-        Cell: props => {
-          const dataId = +props.cell.row.id + 1;
+        Cell: row => {
           return (
             <Position yAxis="space-evenly">
               <Button
+                disabled
                 kinds={ButtonType.NORMAL}
                 btnSize={ButtonSize.CUSTCARD}
                 color={ButtonColor.WHITE}
                 thin={false}
                 ellipsis={true}
                 text="삭제"
-                onClick={() => console.log("delete")}
+                onClick={() =>
+                  handleDelete(row.row.values.id, row.row.values.name)
+                }
               />
               <Button
                 kinds={ButtonType.BORDER}
@@ -57,8 +84,17 @@ const useTableInstance = () => {
                 color={ButtonColor.CUSTOMER}
                 thin={true}
                 ellipsis={false}
-                text="등록하기"
-                onClick={() => navigate(`/pp/${dataId}/edit`)}
+                text="수정"
+                onClick={() =>
+                  navigate(`/pp/${row.row.values.id}/edit`, {
+                    state: {
+                      id: row.row.values.id,
+                      name: row.row.values.name,
+                      domain: row.row.values.domain,
+                      scrap_time: row.row.values.scrap_time,
+                    },
+                  })
+                }
               />
             </Position>
           );
@@ -68,7 +104,8 @@ const useTableInstance = () => {
     []
   );
   const { getTableProps, getTableBodyProps, headerGroups, prepareRow, rows } =
-    useTable({ columns, data: tableData });
+    useTable({ columns, data: pplist || [] });
+
   return { getTableProps, getTableBodyProps, headerGroups, prepareRow, rows };
 };
 

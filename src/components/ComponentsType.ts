@@ -25,6 +25,12 @@ export enum ButtonColor {
   CONTENT_1 = "content_1",
   CONTENT_2 = "content_2",
   SEARCH = "search",
+  SUCCESS = "success",
+}
+
+export enum ButtonShape {
+  Round = "round",
+  Squircle = "squircle",
 }
 
 export enum ButtonSize {
@@ -42,6 +48,8 @@ export enum ButtonSize {
   CONTENT_1 = "content_1",
   CONTENT_2 = "content_2",
   SEARCH = "search",
+  CONTENT_PP = "CONTENT_PP",
+  PP_Add = "PP_Add",
 }
 
 export enum ButtonIcon {
@@ -56,6 +64,8 @@ export enum ButtonIcon {
   DOWNARROW = "DownArrow",
   UPARROW = "UpArrow",
   SEARCH = "Search",
+  TV = "TV",
+  SHARE = "Share",
 }
 
 export enum CommmonSVGType {

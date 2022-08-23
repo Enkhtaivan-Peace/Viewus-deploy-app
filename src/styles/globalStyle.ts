@@ -6,9 +6,9 @@ export const GlobalStyle = createGlobalStyle<{ theme: Theme }>`
 ${ResetStyle};
 :root {
   --background-body: ${props => props.theme.colors.bodyBackground};
-
+  
   --primary: ${props => props.theme.colors.primary};
-
+  --default: ${props => props.theme.colors.default};
   --positive: ${props => props.theme.colors.positive};
   --positive-light: ${props => props.theme.colors.successLight};
   --request: ${props => props.theme.colors.positive};
@@ -46,10 +46,13 @@ ${ResetStyle};
   
   --font-family-title: ${props => props.theme.fontFamily.bold};
   --font-family-normal: ${props => props.theme.fontFamily.normal};
+  --font-family-light: ${props => props.theme.fontFamily.light};
+  
 
   --font-size-sm: ${props => props.theme.fontSize.text.sm}
   --font-size-md: ${props => props.theme.fontSize.text.md}
   --font-size-lg: ${props => props.theme.fontSize.text.lg}
+  --font-size-default: ${props => props.theme.fontSize.default}
 }
 
 
@@ -60,15 +63,14 @@ html {
 body {
   position: relative;
   height: 100%;
-  background-color: ${props => props.theme.colors.bodyBackground};
-  font-family: ${props => props.theme.fontFamily.normal};
-  font-size: ${props => props.theme.fontSize.default};
-  font-weight: ${props => props.theme.fontWeight.regular};
+  background-color: var(--background-body);
+  font-family: var(--font-family-normal);
+  font-size: var(--font-size-default);
   line-height: 1.5;
 }
 
 .active-menu{
-  background-color:  #f6f6f6;
+  background-color:  var(--default);
 }
 
 .wrapper {

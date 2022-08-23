@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { InputProps } from "../type";
 import { Input, Text, Position, Item } from "styles/components";
-import Select from "./Select";
+import SelectBox from "components/ui/SelectBox";
 
 const MainInputWrapper = styled.div`
   position: relative;
@@ -26,14 +26,20 @@ const Field = ({
   login,
   edit,
   defaultValue,
+  ...rest
 }: InputProps) => {
   const checkInputRender = (inputType: string) => {
     if (inputType === "select")
       return (
-        <Select
-          defaultValue={defaultValue}
+        <SelectBox
+          selectType={"id"}
+          data={selectOption || []}
+          placeholder={edit ? defaultValue : ""}
+          value={edit ? defaultValue : ""}
+          select={edit ? defaultValue : ""}
+          {...rest}
           {...register(name)}
-          selectOption={selectOption}
+          // onChange={setValue}
         />
       );
     return (
@@ -47,7 +53,6 @@ const Field = ({
       />
     );
   };
-  // console.log("errors", errors);
   return (
     <Position yAxis="flex-start" style={{ position: "relative" }}>
       <Item

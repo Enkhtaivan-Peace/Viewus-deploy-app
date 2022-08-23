@@ -1,18 +1,16 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { State } from "store";
 import { useApi } from "store/common";
-import { apiPlogin } from "./authR";
-import { Grade, IResLogin } from "./authVo";
-import { useLocal } from "commons/storage/storageHook";
+import { apiGUserInfo, apiPlogin, rdxSetLogin } from "./authR";
+import { removeLocal, useLocal } from "../../../commons/storage/storageHook";
+import { useNavigate } from "react-router-dom";
+import { LocalName } from "../../../store/storageVo";
+import { IGetUserInfo } from "./authVo";
 
-export interface IUseAuthReturn {
+export interface IUseAuthReturn extends IGetUserInfo {
   isLogin: boolean;
-  name?: string;
-  grade?: Grade;
-  company_id?: number;
-  login: (id: string, pwd: string) => Promise<boolean>;
-  getToken: (route?: boolean) => Promise<void>;
-  errorMessage?: string;
+  login: (id: string, pwd: string) => Promise<number>;
+  getUserInfo: () => Promise<number>;
 }
 
 /**
@@ -20,40 +18,75 @@ export interface IUseAuthReturn {
  * @returns {id, uname, login, logout} as IUseLoginReturn;
  */
 const useAuth = (): IUseAuthReturn => {
+  const navigate = useNavigate();
   // 화면상에 표시될 값 설정
-  const { isLogin, name, grade, company_id } = useSelector(
+  const { isLogin, user_name, email, created_at, updated_at } = useSelector(
     (state: State) => state.auth
   );
-  // const { on, off } = useLoading();
   const { apiResult } = useApi();
-  // const { set } = useLocal();
+  const { set } = useLocal();
 
   /**
    * 로그인 Hook : apiPlogin 를 호출해서 pending, fulfilled, rejected 가 실행되게 처리
    */
-  const login = async (email: string, password: string): Promise<any> => {
-    // on();
+  const login = async (email: string, password: string): Promise<number> => {
     const res = await apiResult(apiPlogin, {
       email,
       password,
     });
-    const token = (res as IResLogin)?.token as string;
-
-    if (token) {
-      // set("token", token);
-      return true;
+    console.log("res", res);
+    if (res) {
+      switch (res.code) {
+        case 200:
+          const resultCode = await getUserInfo();
+          if (resultCode === 200) navigate("/content"); //temporary solution until token verification
+          return res.code;
+        default:
+          return res.code;
+      }
+    } else {
+      return 999;
     }
-    return false;
-    // off();
+  };
+
+  const getUserInfo = async (): Promise<number> => {
+    const res = await apiResult(apiGUserInfo);
+    if (res) {
+      switch (res.code) {
+        case 200:
+          return res.code;
+        case 401:
+          navigate("/login");
+          return res.code;
+        default:
+          navigate("/login");
+          return res.code;
+      }
+    } else {
+      return 999;
+    }
   };
 
   return {
     isLogin,
-    name,
-    grade,
-    company_id,
+    user_name,
+    email,
+    updated_at,
+    created_at,
     login,
+    getUserInfo,
   } as IUseAuthReturn;
 };
+
+export function useLogout() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const logout = () => {
+    dispatch(rdxSetLogin(false));
+    removeLocal(LocalName.TOKEN);
+    navigate("/login");
+  };
+  return { logout };
+}
 
 export default useAuth;

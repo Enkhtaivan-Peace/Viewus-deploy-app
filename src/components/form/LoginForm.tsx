@@ -24,11 +24,8 @@ const LoginForm: FC<FormProps> = ({
   register,
   handleSubmit,
   onSubmit,
-  isSuccess,
+  loginErr,
 }) => {
-  const popup = useSelector((state: any) => state.popups.popup?.alert?.data);
-  console.log("popup", popup);
-
   return (
     <FormMain onSubmit={handleSubmit(onSubmit)}>
       <Wrapper>
@@ -54,16 +51,14 @@ const LoginForm: FC<FormProps> = ({
             <Position>
               <Relative>
                 <Error>
-                  {Object.values(errors)?.length > 0 &&
+                  {(Object.values(errors)?.length > 0 || loginErr) &&
                     "이메일 또는 비밀번호를 다시 확인 해주세요."}
                 </Error>
-                <Error>{popup}</Error>
                 <Button
                   type="submit"
                   text="로그인"
                   btnSize={ButtonSize.LOGIN}
                   color={ButtonColor.LOGIN}
-                  // onClick={submitHandler}
                 />
               </Relative>
             </Position>

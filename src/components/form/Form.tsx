@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect } from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { FormProps, IFormValues } from "./type";
 import useLayout from "components/layouts/hooks/useLayout";
 import {
@@ -15,7 +15,9 @@ const Form: FC<FormProps> = ({
   edit,
   defaultValue,
   onSubmit,
+  title,
   children,
+  loginErr,
 }) => {
   const { pageName } = useLayout();
   const checkFormValidationRule = useCallback(
@@ -43,9 +45,6 @@ const Form: FC<FormProps> = ({
     reset,
     formState: { errors },
   } = useForm<IFormValues>(validationRule);
-  // const onSubmit: SubmitHandler<IFormValues> = data => console.log(data);
-
-  // console.log(watch("name"));
   useEffect(() => {
     reset(defaultValue);
   }, [defaultValue]);
@@ -58,6 +57,7 @@ const Form: FC<FormProps> = ({
         handleSubmit={handleSubmit}
         onSubmit={onSubmit}
         errors={errors}
+        loginErr={loginErr}
       />
     );
   }
@@ -68,9 +68,10 @@ const Form: FC<FormProps> = ({
       handleSubmit={handleSubmit}
       onSubmit={onSubmit}
       setValue={setValue}
+      title={title}
       errors={errors}
       edit={edit}
-      // defaultValue={defaultValue}
+      defaultValue={defaultValue}
     />
   );
 };

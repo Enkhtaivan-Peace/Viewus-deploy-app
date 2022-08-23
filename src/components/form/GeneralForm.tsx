@@ -7,6 +7,7 @@ import Button from "components/ui/Button";
 import { useNavigate } from "react-router-dom";
 import { FormProps } from "./type";
 const GeneralForm: FC<FormProps> = ({
+  title,
   edit,
   fields,
   errors,
@@ -18,6 +19,7 @@ const GeneralForm: FC<FormProps> = ({
   defaultValue,
 }) => {
   const navigate = useNavigate();
+
   return (
     <FormMain onSubmit={handleSubmit(onSubmit)}>
       <Wrapper
@@ -26,7 +28,7 @@ const GeneralForm: FC<FormProps> = ({
       >
         <Position yAxis="space-between" width="100%">
           <Title size="lg" weight="medium">
-            사용자 등록
+            {title}
           </Title>
           <Buttons>
             <Button
@@ -64,7 +66,7 @@ const GeneralForm: FC<FormProps> = ({
                   errors={errors}
                   watch={watch}
                   edit={edit}
-                  // defaultValue={defaultValue && defaultValue[field?.name]}
+                  defaultValue={defaultValue && defaultValue[field?.name]}
                 />
               </Item>
             );

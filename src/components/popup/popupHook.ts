@@ -1,5 +1,8 @@
 import { rdxPopupOpen } from "commons/popup/store/popupR";
-import { ButtonState } from "commons/popup/store/absPopupVo";
+import {
+  ButtonState,
+  PopupCallBackParam,
+} from "commons/popup/store/absPopupVo";
 import { ButtonColor, ButtonSize } from "components/ComponentsType";
 import { useDispatch } from "react-redux";
 import { PopupType } from "./PopupType";
@@ -88,17 +91,20 @@ export function useDeletePopup() {
   const openDeletePopup = async (
     data?: string,
     title?: string,
-    callBack?: () => void
+    callBack?: (state: PopupCallBackParam) => void
   ) => {
     dispatch(
       rdxPopupOpen({
         width: 540,
         type: PopupType.DELETEPOPUP,
-        title: title,
-        data: data,
+        title,
+        data,
         isClose: true,
-        callBack: callBack,
-        buttons: [{ ...commonButton, text: "확인", state: ButtonState.OK }],
+        callBack,
+        buttons: [
+          { ...commonButton, text: "취소", state: ButtonState.NO },
+          { ...commonButton, text: "삭제", state: ButtonState.OK },
+        ],
       })
     );
   };

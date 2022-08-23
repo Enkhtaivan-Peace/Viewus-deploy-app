@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import styled, { css } from "styled-components";
 import { Theme } from "styles/theme";
 
+export enum CheckBoxType {
+  Round = "round",
+  Squircle = "squircle",
+}
 const CheckSvg = (color: string): string => {
   color = color.indexOf("#") === -1 ? color : color.substring(1, color.length);
   return `"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Crect width='14.5' height='14.5' x='.75' y='.75' fill='%23ffffff' stroke='%23${color}' stroke-width='1.5' rx='1.25'/%3E%3C/svg%3E"`;
@@ -12,8 +16,17 @@ const CheckdSvg = (color: string): string => {
   return `"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23${color}' rx='2'/%3E%3Cpath fill='%23ffffff' d='M6.167 12.683L2 8.517l1.175-1.175 2.992 2.983L12.492 4l1.175 1.183-7.5 7.5z'/%3E%3C/svg%3E"`;
 };
 
+const CheckRoundSvg = (): string => {
+  return "/images/icon/icon_check_round.svg";
+};
+
+const CheckedRoundSvg = (): string => {
+  return "/images/icon/icon_checked_round.svg";
+};
+
 const InputCheckBoxItem = styled.label<{
   onlyBox?: boolean;
+  type?: CheckBoxType.Round | CheckBoxType.Squircle;
   theme: Theme;
 }>`
   display: block;
@@ -32,35 +45,57 @@ const InputCheckBoxItem = styled.label<{
     background-repeat: no-repeat;
 
     ${props =>
-      `background-image: url(${CheckSvg(props.theme.colors.borderPrimary)})`};
+      `background-image: url(${
+        props.type === CheckBoxType.Round
+          ? CheckRoundSvg()
+          : CheckSvg(props.theme.colors.borderPrimary)
+      })`};
     vertical-align: middle;
   }
 
   &:hover {
     input + i {
       ${props =>
-        `background-image: url(${CheckSvg(props.theme.colors.borderHover)})`};
+        `background-image: url(${
+          props.type === CheckBoxType.Round
+            ? CheckRoundSvg()
+            : CheckSvg(props.theme.colors.borderHover)
+        })`};
     }
     input:checked + i {
       ${props =>
-        `background-image: url(${CheckdSvg(props.theme.colors.borderFocus)})`};
+        `background-image: url(${
+          props.type === CheckBoxType.Round
+            ? CheckedRoundSvg()
+            : CheckdSvg(props.theme.colors.borderFocus)
+        })`};
     }
   }
   input {
     display: none;
     &:checked + i {
       ${props =>
-        `background-image: url(${CheckdSvg(props.theme.colors.borderFocus)})`};
+        `background-image: url(${
+          props.type === CheckBoxType.Round
+            ? CheckedRoundSvg()
+            : CheckdSvg(props.theme.colors.borderFocus)
+        })`};
     }
     &:disabled + i {
       ${props =>
-        `background-image: url(${CheckSvg(props.theme.colors.borderPrimary)})`};
+        `background-image: url(${
+          props.type === CheckBoxType.Round
+            ? CheckedRoundSvg()
+            : CheckSvg(props.theme.colors.borderPrimary)
+        })`};
     }
     &:checked:disabled + i {
       ${props =>
-        `background-image: url(${CheckdSvg(
-          props.theme.colors.borderPrimary
-        )})`};
+        `background-image: url(${
+          props.type === CheckBoxType.Round
+            ? CheckedRoundSvg()
+            : CheckdSvg(props.theme.colors.borderPrimary)
+        })`};
     }
   }
 
@@ -88,6 +123,7 @@ interface ICheckBoxProps {
   text?: string;
   onlyBox?: boolean;
   value?: boolean;
+  type?: CheckBoxType.Round | CheckBoxType.Squircle;
   change?: (value: boolean, id?: string) => void;
   disabled?: boolean;
 }
@@ -104,8 +140,10 @@ function CheckBox(props: ICheckBoxProps): JSX.Element {
   useEffect(() => {
     setValue(props.value ? true : false);
   }, [props.value]);
+
+  console.log("checkbox", value);
   return (
-    <InputCheckBoxItem onlyBox={props.onlyBox}>
+    <InputCheckBoxItem type={props.type} onlyBox={props.onlyBox}>
       <input
         type="checkbox"
         name={props.name}

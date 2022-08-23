@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import { Text } from "styles/components";
+import { Text, Title } from "styles/components";
 import { FontFamilyKIND, Size } from "styles/styleds";
 interface TypoProps {
   text: string;
@@ -7,6 +7,7 @@ interface TypoProps {
   font?: string;
   color?: string;
   size?: string;
+  weight?: string;
 }
 
 export const CusText: FC<TypoProps> = ({

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styled, { css } from "styled-components";
 import { commonSVG } from "styles/svgIcon";
 import { AbsPopupType } from "../AbsPopupType";
@@ -71,7 +71,7 @@ const bodyStyle = () => {
   `;
 };
 
-const MsgBody = styled.div<{ type: AbsPopupType | string }>`
+const MsgBody = styled.div<{ type: AbsPopupType | string; maxHeight?: number }>`
   ${bodyStyle};
 
   ${props => {
@@ -98,6 +98,15 @@ const MsgBody = styled.div<{ type: AbsPopupType | string }>`
         `;
     }
   }}
+
+  ${props => {
+    if (props.maxHeight) {
+      return css`
+        max-height: ${props.maxHeight + "px"};
+        overflow-y: auto;
+      `;
+    }
+  }}
 `;
 
 const MsgFooter = styled.div<{ type: AbsPopupType | string }>`
@@ -118,6 +127,17 @@ const MsgFooter = styled.div<{ type: AbsPopupType | string }>`
 
 function AbsPopupTitle(props: { type: AbsPopupType | string }) {
   const { title, isClose, close } = useAbsPopupTitle(props.type);
+  const keyEvent = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      close(ButtonState.NO);
+    }
+  };
+  useEffect(() => {
+    window.addEventListener("keydown", keyEvent);
+    return () => {
+      window.removeEventListener("keydown", keyEvent);
+    };
+  });
   return (
     <>
       {title !== undefined ? (
@@ -172,12 +192,17 @@ export interface IAbsPopupProps {
 }
 
 function AbsPopup(props: IAbsPopupProps) {
-  const { width, ButtonWrapper } = useAbsPopupData(props.type);
+  const { width, ButtonWrapper, maxHeight } = useAbsPopupData(props.type);
   return (
     <>
       <MsgWrapper width={width ? width : 440}>
         <AbsPopupTitle type={props.type} />
-        <MsgBody type={props.type}>{props.children}</MsgBody>
+        <MsgBody
+          type={props.type}
+          maxHeight={maxHeight ? maxHeight : undefined}
+        >
+          {props.children}
+        </MsgBody>
         {ButtonWrapper !== undefined ? (
           <ButtonWrapper />
         ) : (

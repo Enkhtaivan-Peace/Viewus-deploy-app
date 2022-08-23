@@ -1,26 +1,24 @@
 import React, { FC } from "react";
 import Menu from "components/menu/Menu";
-import { Item, Position, Wrapper } from "styles/components";
+import { Item, Wrapper, WhiteLayer } from "styles/components";
 import SidebarHeader from "./SidebarHeader";
 import styled from "styled-components";
-const SibebarHeaderWrapper = styled.div`
-  width: 100%;
-  padding: 28px 0;
-  border-bottom: 1px solid #e0e0e0;
+const SideContainer = styled.div`
+  width: 200px;
+  min-height: 100vh;
+  margin: 10px 0 0 0;
 `;
 const Sidebar: FC = (): JSX.Element => {
   return (
-    <Item width="200px" bg="#fff">
-      <Wrapper column>
-        <SibebarHeaderWrapper>
+    <SideContainer>
+      <WhiteLayer>
+        <Wrapper column>
           <SidebarHeader />
-        </SibebarHeaderWrapper>
-        <Item>
           <Menu />
-        </Item>
-      </Wrapper>
-    </Item>
+        </Wrapper>
+      </WhiteLayer>
+    </SideContainer>
   );
 };
 
-export default Sidebar;
+export default React.memo(Sidebar);

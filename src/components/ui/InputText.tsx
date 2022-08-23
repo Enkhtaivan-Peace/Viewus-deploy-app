@@ -136,6 +136,7 @@ interface IUiProps extends React.InputHTMLAttributes<HTMLInputElement> {
 
 export function UiInputText(props: IUiProps): JSX.Element {
   const { inputTextValue, changeValue } = useInputText(props.id, props.valid);
+
   return (
     <InputText
       id={props.id}

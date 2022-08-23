@@ -10,6 +10,7 @@ export interface FormProps {
   fields: Array<FormFieldType>;
   children?: JSX.Element;
   defaultValue?: any;
+  title?: string;
   login?: boolean;
   edit?: boolean;
   register?: any;
@@ -18,7 +19,7 @@ export interface FormProps {
   watch?: any;
   handleSubmit?: any;
   onSubmit?: any;
-  isSuccess?: boolean;
+  loginErr?: boolean;
 }
 export interface IFormValues {
   name?: string;
