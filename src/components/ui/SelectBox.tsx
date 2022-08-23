@@ -282,7 +282,7 @@ const SelectBox = forwardRef(
                   {
                     target: {
                       name: props.name,
-                      value: (props.data[idx] as any) as string,
+                      value: props.data[idx] as any as string,
                     },
                   }
                 );
@@ -380,16 +380,9 @@ const SelectBox = forwardRef(
             if (props.value) {
               if (props.valueId) {
                 idx = props.data?.findIndex(
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  // @ts-ignore
-                  item => item[props.valueId] === props.value
+                  item => item[props.valueId!] === props.value
                 );
-              } else
-                idx = props.data?.findIndex(
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  // @ts-ignore
-                  item => item === props.value
-                );
+              } else idx = props.data?.findIndex(item => item === props.value);
             } else {
               idx = props.data?.findIndex(
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
