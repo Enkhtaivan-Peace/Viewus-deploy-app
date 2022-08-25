@@ -29,8 +29,12 @@ const ListNumber = styled.div`
 const OneItem = styled.div`
   cursor: pointer;
   font-family: var(--font-family-light);
+  border-bottom: 1px solid var(--default);
   &:hover {
     background: #f6f6f6;
+  }
+  &:last-child {
+    border-bottom: none;
   }
 `;
 const PpItem: FC<IPpItem> = ({
@@ -43,15 +47,16 @@ const PpItem: FC<IPpItem> = ({
   listType,
   handleChecked,
 }) => {
-  const { clickPpsa, openSlotLayout, closeSlotLayout, clickedPpId } =
-    useContent();
-  const handleClick = async (id: number, listType: string) => {
-    if (listType === ListType.SWITCHED) {
-      return;
+  const { clickPpsa, importPPToSlot } = useContent();
+
+  const handleClick = () => {
+    switch (listType) {
+      case ListType.NORMAL:
+        clickPpsa(id);
+        break;
+      case ListType.SINGLECLICKED:
+        importPPToSlot(id);
     }
-    clickActiveId(id);
-    await clickPpsa(id);
-    await openSlotLayout();
   };
   const classNames = (activeId: number, listType: string): string => {
     if (listType === ListType.SWITCHED) {
@@ -85,11 +90,8 @@ const PpItem: FC<IPpItem> = ({
     );
   };
   return (
-    <OneItem
-      onClick={() => handleClick(id, listType)}
-      className={classNames(activeId, listType)}
-    >
-      <Item padding="sm">
+    <OneItem onClick={handleClick} className={classNames(activeId, listType)}>
+      <Item padding="xs">
         <Position yAxis="space-between">
           <Position gap="40px">
             <ListNumber>{listId}</ListNumber>

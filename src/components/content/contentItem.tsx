@@ -1,13 +1,11 @@
+/* eslint-disable @typescript-eslint/no-empty-function */
 import React, { FC, useMemo } from "react";
-import styled, { css } from "styled-components";
-import { IResSlotContentList } from "../../pages/ContentPage/store/contentVo";
+import styled from "styled-components";
 import {
-  ButtonGroup,
-  IconBtn,
-  Position,
-  Text,
-  Wrapper,
-} from "styles/components";
+  IResSlotContentList,
+  SortDirection,
+} from "../../pages/ContentPage/store/contentVo";
+import { IconBtn, Position, Text } from "styles/components";
 import moment from "moment";
 import {
   ButtonColor,
@@ -19,11 +17,11 @@ import Button from "../ui/Button";
 import CheckBox, { CheckBoxType } from "../ui/CheckBox";
 import SortButton from "../ui/SortButton";
 import SVG from "../../styles/svgIcon";
-
+import useContent from "pages/ContentPage/store/contentHook";
 const Item = styled.div`
   position: relative;
   height: 60px;
-  width: 587px;
+  width: 100%;
   margin: 0 0 0px;
   padding: 5px 20px 5px 11px;
   border-radius: 1px;
@@ -69,8 +67,7 @@ const TextEllipsis = styled.p`
   font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--fontPrimary));
-  
+  color: var(--fontPrimary);
   font-stretch: normal;
   font-style: normal;
   line-height: normal;
@@ -94,28 +91,35 @@ interface IContentItemProps extends IResSlotContentList {
 
 const ContentItem: FC<IContentItemProps> = ({
   index,
-  id,
   thumbnail,
   title,
   content_date,
   pp_id,
+  content_id,
   state,
   use_flag,
 }) => {
+  const { shareContent, deleteContent, changeContentSort } = useContent();
   const formattedDate = useMemo(
     () => (content_date ? moment(content_date).format("YYYY-MM-DD") : ""),
     [content_date]
   );
 
-  const shareItem = () => {};
+  const shareItem = () => {
+    shareContent(content_id);
+  };
 
-  const deleteItem = () => {};
+  const deleteItem = () => {
+    deleteContent(content_id);
+  };
 
-  const moveForward = () => {};
+  const moveForward = () => {
+    changeContentSort(content_id, SortDirection.up);
+  };
 
-  const moveBackward = () => {};
-
-  const changeCheck = () => {};
+  const moveBackward = () => {
+    changeContentSort(content_id, SortDirection.down);
+  };
 
   return (
     <Item>
@@ -160,7 +164,7 @@ const ContentItem: FC<IContentItemProps> = ({
       )}
       {state === ContentType.Edit && (
         <Position>
-          <IconBtn width={"56px"}>
+          <IconBtn width={"46px"}>
             <Button
               kinds={ButtonType.NORMAL}
               iconPosition="center"

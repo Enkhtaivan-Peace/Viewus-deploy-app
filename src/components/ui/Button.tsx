@@ -54,6 +54,13 @@ const BtnColor = (color?: ButtonColor) => {
         hover: theme.colors.btnDarkHover,
         disabled: theme.colors.btnDarkDisabled,
       };
+    case ButtonColor.BLACK:
+      return {
+        bg: theme.colors.btnBlack,
+        color: theme.colors.btnBlack,
+        hover: theme.colors.btnDarkHover,
+        disabled: theme.colors.btnDarkDisabled,
+      };
     case ButtonColor.NEGATIVE:
       return {
         bg: theme.colors.btnNegative,

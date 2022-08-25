@@ -3,7 +3,9 @@ import React from "react";
 import { Title } from "styles/components";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
 import { ButtonBody, DividerPpName, HeaderTitleBox } from "../style";
+import useContent from "../store/contentHook";
 const Panel1Header = (props: any) => {
+  const { showPPToP2 } = useContent();
   return (
     <>
       <HeaderTitleBox>
@@ -19,6 +21,7 @@ const Panel1Header = (props: any) => {
           <Button
             text="가져오기"
             thin
+            onClick={showPPToP2}
             kinds={ButtonType.BORDER}
             btnSize={ButtonSize.CONTENT}
             color={ButtonColor.DARK}

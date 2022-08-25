@@ -44,7 +44,7 @@ export const BestContentBox = styled.div`
   align-items: center;
   padding: 10px 12px 10px 9px;
 `;
-export const PpSlotBody = styled.div`
+export const PpSlotBody1 = styled.div`
   padding: 7px 5px 0 5px;
   margin-right: 10px;
   width: 100%;
@@ -186,4 +186,23 @@ export const PpSelect = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+`;
+export const OneAirEditBody = styled.div``;
+export const TagBody = styled.div`
+  display: flex;
+  align-items: center;
+`;
+export const OneAirTagBody = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 3px 2px;
+`;
+export const Tag_1 = styled.div`
+  width: 50px;
+  height: 23px;
+  padding: 5px 16px 6px 17px;
+  border-radius: 1px;
+  border: solid 1px #dbdbdb;
+  background-color: var(--white);
 `;

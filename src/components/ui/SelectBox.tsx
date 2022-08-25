@@ -282,7 +282,7 @@ const SelectBox = forwardRef(
                   {
                     target: {
                       name: props.name,
-                      value: props.data[idx] as any as string,
+                      value: props.data[idx] as any,
                     },
                   }
                 );
@@ -354,11 +354,10 @@ const SelectBox = forwardRef(
     };
 
     const selectedValue = () => {
-      console.log("selectedValue", selectedIdx);
       if (selectedIdx === undefined) {
         return placeholder;
       } else {
-        return getText(props.data[selectedIdx]);
+        return getText(props.data && props.data[selectedIdx]);
       }
     };
 
@@ -385,7 +384,6 @@ const SelectBox = forwardRef(
               } else idx = props.data?.findIndex(item => item === props.value);
             } else {
               idx = props.data?.findIndex(
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 value =>
                   (value as any)[props.selectId as string] === props.select
               );
@@ -439,7 +437,7 @@ const SelectBox = forwardRef(
                   selected={selectedIdx !== undefined}
                 >
                   {selectedValue()}
-                  {/*{defaultValue}*/}
+                  {/* {defaultValue} */}
                 </Select2Value>
                 {props.dropStyle2 ? (
                   <Select2Arrow
@@ -634,6 +632,7 @@ export interface IUiSelectBoxProps<T> {
   displayId?: string;
   selectType?: "select" | "id";
   selectId?: string;
+  select?: string | number;
   size?: Size;
   placeholder?: string;
   disable?: boolean;

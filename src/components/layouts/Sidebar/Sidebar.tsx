@@ -6,7 +6,7 @@ import styled from "styled-components";
 const SideContainer = styled.div`
   width: 200px;
   min-height: 100vh;
-  margin: 10px 0 0 0;
+  margin: 5px 0 0 0;
 `;
 const Sidebar: FC = (): JSX.Element => {
   return (

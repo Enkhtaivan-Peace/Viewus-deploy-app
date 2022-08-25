@@ -15,7 +15,7 @@ interface IPPlist {
 
 const PpList: FC<IPPlist> = ({ type, title }): JSX.Element => {
   return (
-    <Wrapper column padding="10px 0 20px">
+    <Wrapper heightFull column padding="5px">
       <PpHeader title={title} listType={type} />
       <DisplayPpList listType={type} />
     </Wrapper>

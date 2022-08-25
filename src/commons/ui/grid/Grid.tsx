@@ -460,33 +460,42 @@ function Grid<Data, Setting extends IGridSetting<Data>[], not>(
               <>
                 <tr>
                   {props.setting?.map((item, idx) => {
-                    switch (item.header) {
-                      case "checkbox":
-                        if (item.isAllCheck) {
-                          return (
-                            <th key={idx} scope="col">
-                              {/* <CheckBox
+                    if (item.headerElement === undefined) {
+                      switch (item.header) {
+                        case "checkbox":
+                          if (item.isAllCheck) {
+                            return (
+                              <th key={idx} scope="col">
+                                {/* <CheckBox
                           onlyBox
                           name="grideCheckbox"
                           change={checkboxChange}
                         /> */}
-                            </th>
-                          );
-                        } else {
+                              </th>
+                            );
+                          } else {
+                            return (
+                              <th key={idx} scope="col">
+                                선택
+                              </th>
+                            );
+                          }
+                        default:
                           return (
-                            <th key={idx} scope="col">
-                              선택
-                            </th>
+                            <th
+                              key={idx}
+                              scope="col"
+                              dangerouslySetInnerHTML={{ __html: item.header }}
+                            />
                           );
-                        }
-                      default:
-                        return (
-                          <th
-                            key={idx}
-                            scope="col"
-                            dangerouslySetInnerHTML={{ __html: item.header }}
-                          />
-                        );
+                      }
+                    } else {
+                      const Component = item.headerElement;
+                      return (
+                        <th key={idx} scope="col">
+                          <Component />
+                        </th>
+                      );
                     }
                   })}
                 </tr>

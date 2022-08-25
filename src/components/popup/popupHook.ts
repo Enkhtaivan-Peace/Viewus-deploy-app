@@ -76,7 +76,7 @@ export function useGridPopup() {
         type: PopupType.GRID,
         title: title,
         data,
-        // isClose: true,
+        isClose: true,
         callBack: callBack,
         buttons: [{ ...commonButton, text: "확인", state: ButtonState.OK }],
       })

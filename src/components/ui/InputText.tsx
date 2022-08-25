@@ -14,6 +14,7 @@ interface IProps extends React.InputHTMLAttributes<HTMLInputElement> {
   refTarget?: RefObject<HTMLInputElement>;
   change?: (value: string, id?: string) => void;
   next?: (value: string) => void;
+  small?: boolean;
 }
 
 // TODO: InputText type에 text 디폴트로 설정 필요
@@ -55,7 +56,6 @@ function InputText(props: IProps): JSX.Element {
       }
     }
   }, [props.value]);
-
   return (
     <Input
       ref={props.refTarget}
@@ -72,6 +72,7 @@ function InputText(props: IProps): JSX.Element {
       inputSize={props.inputSize}
       maxLength={props.maxLength}
       onWheel={e => e.currentTarget.blur()}
+      small={props.small}
     />
   );
 }

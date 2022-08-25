@@ -80,7 +80,16 @@ const usePPsa = (): IPPsaReturn => {
       domain,
       scrap_time,
     });
-    return res?.code as number;
+    if (res) {
+      switch (res.code) {
+        case 200:
+          return res.code;
+        default:
+          return res.code;
+      }
+    } else {
+      return 999;
+    }
   };
   const deletePPsa = async (id: number) => {
     const res = await apiResult(apiDeletePpsa);

@@ -1,24 +1,21 @@
-import React, { FC } from "react";
-import { CusText } from "components/ui/typography";
-import Button from "components/ui/Button";
-import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
-import styled from "styled-components";
-import { Position } from "styles/components";
+import React, { FC, useMemo } from "react";
 import { ListType } from "./PpList";
 import SearchInput, { SearchType } from "components/searchInput/SearchInput";
 import usePPsa from "pages/PpSaPage/store/ppsaHook";
 import { SearchKind } from "pages/PpSaPage/store/ppsaVo";
+import PanelHeader from "../Panel2/PanelHeader";
+import useContent from "../store/contentHook";
+import { usePageContext } from "../../pageCtx/PageContext";
 
-const PpAddHeader = styled.div`
-  padding: 0 0 10px 0;
-`;
 interface IPpHeader {
   title?: string;
   listType: string;
 }
 const PpHeader: FC<IPpHeader> = ({ title, listType }): JSX.Element => {
   const { runSearch } = usePPsa();
-  const checkSearchKind = (listType: string): string => {
+  const { clearPanel2, switchedListToPPList } = useContent();
+
+  const checkSearchKind = useMemo(() => {
     if (listType === SearchKind.SWITCHED) {
       return SearchKind.SWITCHED;
     }
@@ -26,33 +23,24 @@ const PpHeader: FC<IPpHeader> = ({ title, listType }): JSX.Element => {
       return SearchKind.SINGLECLICKED;
     }
     return SearchKind.NORMAL;
+  }, [listType]);
+
+  const handleImportPP = () => {
+    console.log("avoid prettier err");
   };
-  if (listType === ListType.SWITCHED) {
+
+  if (listType === ListType.SWITCHED || listType === ListType.SINGLECLICKED) {
     return (
       <>
-        <PpAddHeader>
-          <Position yAxis="space-between">
-            <CusText text={title!} />
-            <Position gap="5px">
-              <Button
-                text="Хаах"
-                thin
-                kinds={ButtonType.BORDER}
-                btnSize={ButtonSize.CONTENT}
-                color={ButtonColor.DARK}
-              />
-              <Button
-                text="Хадгалах"
-                thin
-                kinds={ButtonType.BORDER}
-                btnSize={ButtonSize.CONTENT}
-                color={ButtonColor.DARK}
-              />
-            </Position>
-          </Position>
-        </PpAddHeader>
+        <PanelHeader
+          title={title!}
+          buttons={[
+            { text: "닫기", onClick: clearPanel2 },
+            { text: "적용하기", onClick: switchedListToPPList },
+          ]}
+        />
         <SearchInput
-          searchKind={checkSearchKind(listType)}
+          searchKind={checkSearchKind}
           shape={SearchType.Round}
           onSubmit={runSearch}
         />

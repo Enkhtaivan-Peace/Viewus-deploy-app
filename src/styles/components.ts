@@ -306,9 +306,11 @@ export const Input = styled.input<{
   padding?: string;
   borderR?: number;
   pr?: number;
+  small?: boolean;
 }>`
   width: -webkit-fill-available;
-  padding: 5px;
+  height: ${(props => props.small && "20px") || "auto"};
+  padding: ${props => (props.small ? "0 10px" : "5px")};
   border: none;
   border-radius: 4px;
 `;
@@ -449,12 +451,17 @@ export const Wrapper = styled.div<{
   bg?: string;
   borderB?: string;
   width?: string;
+  minWidth?: string;
+  heightFull?: boolean;
 }>`
-  width: ${props => (props.width ? props.width : "100%")};
   display: ${props => (props.grid ? "grid" : "flex")};
+  position: relative;
   flex-wrap: ${props => props.grid && "wrap"};
   flex-basis: ${props => props.grid && "auto"};
   flex-direction: ${props => (!props.grid && props.column ? "column" : "row")};
+  width: ${props => (props.width ? props.width : "100%")};
+  min-width: ${props => (props.minWidth ? props.minWidth : props.width)};
+  height: ${props => (props.heightFull ? "100%" : "auto")};
   grid-template-columns: ${props =>
     props.grid && `repeat(${props.col ? props.col : "3"}, 1fr)`};
   gap: ${props => (props.gap ? props.gap : "0px")};
@@ -482,8 +489,8 @@ export const Responsive = styled.div<{
   flex-direction: row;
   flex-basis: auto;
   padding: "0";
-  margin-right: ${props => (props.mr ? "10px" : "0")};
-  margin-left: ${props => (props.ml ? "10px" : "0")};
+  margin-right: ${props => (props.mr ? "5px" : "0")};
+  margin-left: ${props => (props.ml ? "5px" : "0")};
 
   @media (max-width: 920px) {
     flex-direction: column;
@@ -496,6 +503,7 @@ export const WhiteLayer = styled.div<{
   padding?: string;
   width?: string;
 }>`
+  height: 100%;
   min-height: 100vh;
   width: ${props => (props.width ? props.width : "100%")};
   padding: ${props => (props.padding ? props.padding : "0")};
@@ -508,6 +516,7 @@ export const Position = styled.div<{
   width?: string;
   gap?: string;
   margin?: string;
+  heightFull?: boolean;
 }>`
   display: flex;
   justify-content: ${props => (props.yAxis ? props.yAxis : "center")};
@@ -515,6 +524,7 @@ export const Position = styled.div<{
   width: ${props => (props.width ? props.width : "auto")};
   gap: ${props => (props.gap ? props.gap : "0px")};
   margin: ${props => (props.margin ? props.margin : "0")};
+  height: ${props => (props.heightFull ? "100%" : "auto")};
 `;
 
 export const Item = styled.div<{
@@ -575,10 +585,13 @@ export const IconBtn = styled.div<{
   mr?: string;
   padding?: string;
   width?: string;
+  small?: boolean;
 }>`
+  width: ${props => (props.width ? props.width : "0px")};
   margin-left: ${props => (props.ml ? props.ml : "0")};
   margin-right: ${props => (props.mr ? props.mr : "0")};
-  width: ${props => (props.width ? props.width : "0px")};
+  margin-bottom: ${props => (props.small ? "-4" : "0")}px;
+  cursor: pointer;
   button {
     margin: 0;
     padding: ${props => (props.padding ? props.padding : "0")};

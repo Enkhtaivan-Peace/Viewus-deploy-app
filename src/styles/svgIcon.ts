@@ -1,7 +1,7 @@
 import { ButtonIcon, CommmonSVGType } from "../components/ComponentsType";
 
 const Delete = (): string => {
-  return "/images/icon/icon_delete_filled.svg";
+  return "/images/icon/icon_delete.svg";
 };
 
 const Plus = (color?: string): string => {

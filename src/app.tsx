@@ -16,10 +16,10 @@ function RootApp(): JSX.Element {
   return (
     <ThemeProvider theme={{ ...theme }}>
       <GlobalStyle />
-      <Popup />
-      <LoadingView />
-      <Layer />
       <BrowserRouter>
+        <Popup />
+        <LoadingView />
+        <Layer />
         <PageProvider>
           <MainRouters />
         </PageProvider>

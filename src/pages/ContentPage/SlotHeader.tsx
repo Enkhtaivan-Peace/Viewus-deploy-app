@@ -1,30 +1,43 @@
 import React from "react";
-import Button from "components/ui/Button";
-import { CusText } from "components/ui/typography";
+import Button, { IButtonProps } from "components/ui/Button";
 import styled from "styled-components";
-import { Position } from "styles/components";
+import { Position, Text, Title } from "styles/components";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
+import { ButtonBody, HeaderTitleBox } from "./style";
 const HeaderWrapper = styled.div`
   width: 100%;
   height: auto;
   padding: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 5px;
   background: #fff;
 `;
-const SlotHeader = () => {
+
+interface SlotHeaderProps {
+  title: string;
+  buttons?: IButtonProps[];
+}
+const SlotHeader = ({ title, buttons }: SlotHeaderProps) => {
   return (
     <HeaderWrapper>
       <Position xAxis="center" yAxis="space-between">
-        <CusText text="SlotManagement" />
-        <Button
-          type="submit"
-          kinds={ButtonType.NORMAL}
-          btnSize={ButtonSize.CUSTOMER}
-          color={ButtonColor.CONTENT_2}
-          thin={true}
-          ellipsis={false}
-          text="등록하기"
-        />
+        <Title size="md" weight="700px">
+          {title}
+        </Title>
+
+        {buttons && (
+          <ButtonBody>
+            {buttons.map((button, idx) => (
+              <Button
+                key={"slot-hbtn" + idx}
+                thin
+                kinds={ButtonType.BORDER}
+                btnSize={ButtonSize.CONTENT}
+                color={ButtonColor.BLACK}
+                {...button}
+              />
+            ))}
+          </ButtonBody>
+        )}
       </Position>
     </HeaderWrapper>
   );

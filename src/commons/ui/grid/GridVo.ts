@@ -52,6 +52,7 @@ export function subkeySplit<T>(data: T, subkey: SKeyData<T> | SubKey<T>) {
 
 export interface IGridSetting<Data> {
   header: string;
+  headerElement?: React.FC<any>;
   id: Array<PropData<Data>>;
   display?: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -31,7 +31,7 @@ interface ISwitch {
   name?: string;
   id?: string;
   value?: boolean;
-  change?: () => void;
+  change?: (boolean: boolean) => void;
   disabled?: boolean;
 }
 const Switch = (props: ISwitch) => {
@@ -48,7 +48,7 @@ const Switch = (props: ISwitch) => {
         setValue(checked);
 
         if (props.change) {
-          props.change();
+          props.change(checked);
         }
       }}
       name={props.name}

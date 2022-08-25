@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import SearchInput, { SearchType } from "components/searchInput/SearchInput";
-import { ButtonGroup, Position, Title, Wrapper } from "styles/components";
+import { Wrapper } from "styles/components";
 import useContent from "../store/contentHook";
 import ContentItem, {
   ContentType,
@@ -13,11 +13,12 @@ import {
 } from "../../../components/ComponentsType";
 import Button from "../../../components/ui/Button";
 import List from "../../../components/ui/List";
-import { UiSelectBox } from "../../../components/ui/SelectBox";
-import PanelHeader from "../Panel2/PanelHeader";
-import { Divider, PpSlotBody } from "../style";
+import SelectBox from "../../../components/ui/SelectBox";
 import styled from "styled-components";
+import usePPsa from "../../PpSaPage/store/ppsaHook";
+import PanelHeader from "../Panel2/PanelHeader";
 import { SearchKind } from "pages/PpSaPage/store/ppsaVo";
+import { PpSlotBody1 } from "../style";
 
 const SearchWrapper = styled.div`
   display: flex;
@@ -26,78 +27,77 @@ const SearchWrapper = styled.div`
   justify-content: space-between;
 `;
 
-interface ContentListProps {
-  slot_id?: number | string;
-  slot_name?: number | string;
-}
+const ContentList = () => {
+  const { searchContentList, selectedSlot, allContentList } = useContent();
+  const searchTextRef = useRef<string>();
+  const ppIDRef = useRef<string>();
+  const { pplist, fetchPPsa } = usePPsa();
 
-const ContentList = ({ slot_id, slot_name }: ContentListProps) => {
-  const { slotContentList, getSlotContentList, searchSlotContentList } =
-    useContent();
-  const [type, setType] = useState<ContentType.View | ContentType.Share>(
-    ContentType.View
-  );
+  const searchContents = useCallback(async () => {
+    const res = await searchContentList(
+      selectedSlot?.slot_id,
+      searchTextRef.current,
+      ppIDRef.current
+    );
+  }, [selectedSlot]);
 
   useEffect(() => {
-    getSlotContentList(301);
-  }, []);
+    searchContents();
+    fetchPPsa(`page=0&length=30`);
+  }, [searchContents]);
 
-  const searchContents = (searchText?: string) => {
-    searchSlotContentList(301, searchText);
+  const onSearchText = (searchText?: string) => {
+    console.log("onSearchText", searchText);
+    searchTextRef.current = searchText;
+    searchContents();
   };
 
-  const close = () => {};
-
-  const edit = () => {
-    setType(ContentType.Share);
+  const onSelectPP = (e: any) => {
+    console.log("onSelectPP", e);
+    ppIDRef.current = e.target.value;
+    searchContents();
   };
 
   return (
-    <PpSlotBody>
-      {type === ContentType.View ? (
-        <PanelHeader
-          title={`${slot_name} 유통 목록`}
-          buttons={[
-            { text: "닫기", onClick: close },
-            { text: "편집하기", onClick: edit },
-          ]}
+    <PpSlotBody1>
+      <PanelHeader>
+        <SelectBox
+          // dropStyle2
+          dropStyle
+          data={pplist}
+          valueId={"id"}
+          displayId={"name"}
+          selectType={"id"}
+          placeholder={"전체 콘텐츠 목록"}
+          onChange={onSelectPP}
         />
-      ) : (
-        <>
-          <UiSelectBox
-            dropStyle2
-            dropStyle
-            data={["1시간", "2시간", "3시간"]}
-            id={""}
+      </PanelHeader>
+      <SearchWrapper>
+        <Wrapper width="80%">
+          <SearchInput
+            searchKind={SearchKind.NORMAL}
+            placeholder={"콘텐츠 검색"}
+            shape={SearchType.Round}
+            onSubmit={onSearchText}
+            small
           />
-          <Divider />
-          <SearchWrapper>
-            <Wrapper width="80%">
-              <SearchInput
-                searchKind={SearchKind.NORMAL}
-                placeholder={"콘텐츠 검색"}
-                shape={SearchType.Round}
-                onSubmit={searchContents}
-              />
-            </Wrapper>
-            <Button
-              kinds={ButtonType.NORMAL}
-              btnSize={ButtonSize.CONTENT}
-              btnShape={ButtonShape.Round}
-              color={ButtonColor.SUCCESS}
-              text="동기화"
-              onClick={edit}
-            />
-          </SearchWrapper>
-        </>
-      )}
+        </Wrapper>
+        <Button
+          kinds={ButtonType.NORMAL}
+          btnSize={ButtonSize.CONTENT}
+          btnShape={ButtonShape.Round}
+          color={ButtonColor.SUCCESS}
+          text="동기화"
+          onClick={searchContents}
+        />
+      </SearchWrapper>
       <Wrapper column padding="10px 0 20px">
-        {slotContentList && slotContentList?.length > 0 ? (
-          slotContentList?.map((item, idx: number) => (
+        {allContentList && allContentList?.length > 0 ? (
+          allContentList?.map((item, idx: number) => (
             <ContentItem
               key={"content" + idx}
               index={idx + 1}
-              state={type}
+              state={ContentType.Share}
               {...item}
             />
           ))
@@ -105,7 +105,7 @@ const ContentList = ({ slot_id, slot_name }: ContentListProps) => {
           <List />
         )}
       </Wrapper>
-    </PpSlotBody>
+    </PpSlotBody1>
   );
 };
 

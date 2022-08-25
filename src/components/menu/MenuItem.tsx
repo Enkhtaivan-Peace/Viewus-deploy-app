@@ -16,7 +16,7 @@ const MenuItem: FC<MenuItemProps> = props => {
       to={href}
       className={({ isActive }) => (isActive ? "active-menu" : "")}
     >
-      <Item padding="md">
+      <Item padding="xs">
         <Position>
           <CusText text={text} />
         </Position>

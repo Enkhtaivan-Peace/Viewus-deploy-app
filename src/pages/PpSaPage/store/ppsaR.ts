@@ -9,7 +9,6 @@ import {
   IResPPsa,
   IResPPsaAdd,
   IDeletePPsa,
-  ISearchPpsa,
   SearchKind,
 } from "./ppsaVo";
 const name = "ppsa";

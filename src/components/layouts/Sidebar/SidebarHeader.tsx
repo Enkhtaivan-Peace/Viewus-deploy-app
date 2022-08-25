@@ -21,7 +21,7 @@ const SibebarHeaderWrapper = styled.div`
 const SidebarHeader: FC = (): JSX.Element => {
   const { user_name } = useAuth();
   return (
-    <Wrapper padding="0px 10px">
+    <Wrapper width={"200px"} padding="0px 10px">
       <SibebarHeaderWrapper>
         <Centered>
           <CusText text="콘텐츠 AD 관리" font={FontFamilyKIND.BOLD} size="xl" />

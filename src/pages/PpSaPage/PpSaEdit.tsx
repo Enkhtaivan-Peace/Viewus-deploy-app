@@ -22,7 +22,7 @@ const PpSaEdit = () => {
     const { id } = location.state as IPpsaEdit;
     console.log(id, name, domain, scrap_time);
     const resultCode = await editedPPsa(id, name, domain, scrap_time);
-    if (resultCode) {
+    if (resultCode === 200) {
       navigate(-1);
     }
   };

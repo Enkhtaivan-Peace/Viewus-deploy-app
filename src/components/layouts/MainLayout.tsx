@@ -11,9 +11,10 @@ const AppWrapper = styled.div`
 `;
 const PageWrapper = styled.div`
   width: 100%;
+  /* overflow-y: scroll; */
   height: inherit;
-  margin: 10px 0 0 0;
-  padding: 0px 10px;
+  margin: 5px 0 0 0;
+  padding-left: 5px;
 `;
 
 const MainLayout: FC<MainLayoutProps> = ({ children }) => {

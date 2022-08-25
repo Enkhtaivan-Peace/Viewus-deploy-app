@@ -48,15 +48,14 @@ export const useGridCheckBoxValue = () => {
 
   const dispatch = useDispatch();
 
-  const gridCheckBox: IUiAction[] = Object.keys(totalValue).map(item => {
-    return {
-      type: UiType.GRID_CHECKBOX,
-      key: item,
-      value: false,
-    };
-  });
-
-  const initializeValue = () => {
+  const setTotalGridValue = (flag: boolean) => {
+    const gridCheckBox: IUiAction[] = Object.keys(totalValue).map(item => {
+      return {
+        type: UiType.GRID_CHECKBOX,
+        key: item,
+        value: flag,
+      };
+    });
     dispatch(rdxTotalSetUi(gridCheckBox));
   };
 
@@ -67,5 +66,5 @@ export const useGridCheckBoxValue = () => {
       setDisableFlag(true);
     }
   }, [totalValue]);
-  return { totalValue, checkValues, initializeValue, disableFlag };
+  return { totalValue, checkValues, setTotalGridValue, disableFlag };
 };

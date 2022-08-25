@@ -10,7 +10,7 @@ export interface SortButtonProps {
 const SortWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  width: 56px;
+  width: 14px;
 `;
 
 const SortUp = styled.div`
@@ -27,7 +27,10 @@ const SortDown = styled.div`
   background: url("/images/icon/icon_below.svg") no-repeat;
 `;
 
-const SortButton = ({ onSortAsc, onSortDesc }: SortButtonProps) => {
+const SortButton = ({
+  onSortAsc,
+  onSortDesc,
+}: SortButtonProps): JSX.Element => {
   return (
     <SortWrapper>
       <IconBtn>

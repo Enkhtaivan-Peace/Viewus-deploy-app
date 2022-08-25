@@ -26,11 +26,11 @@ const PpIndex = (): JSX.Element => {
   }, [inputTextValue]);
 
   return (
-    <Responsive width="30%" mr>
-      <Wrapper column padding="0px 5px 0">
+    <Responsive width="40%" mr>
+      <Wrapper column>
         <WhiteLayer>
-          <Wrapper padding="10px 0px">
-            <CusText text="Pp list" font="bold" />
+          <Wrapper padding="10px">
+            <CusText text="PP 목록" font="bold" />
           </Wrapper>
           <SearchWrapper>
             <SearchInput

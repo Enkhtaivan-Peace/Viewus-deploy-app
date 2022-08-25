@@ -85,7 +85,7 @@ const InputCheckBoxItem = styled.label<{
       ${props =>
         `background-image: url(${
           props.type === CheckBoxType.Round
-            ? CheckedRoundSvg()
+            ? CheckRoundSvg()
             : CheckSvg(props.theme.colors.borderPrimary)
         })`};
     }
@@ -141,7 +141,6 @@ function CheckBox(props: ICheckBoxProps): JSX.Element {
     setValue(props.value ? true : false);
   }, [props.value]);
 
-  console.log("checkbox", value);
   return (
     <InputCheckBoxItem type={props.type} onlyBox={props.onlyBox}>
       <input
@@ -158,4 +157,4 @@ function CheckBox(props: ICheckBoxProps): JSX.Element {
   );
 }
 
-export default React.memo(CheckBox);
+export default CheckBox;

@@ -16,6 +16,7 @@ export enum ButtonType {
 export enum ButtonColor {
   PRIMARY = "primary",
   DARK = "dark",
+  BLACK = "black",
   NEGATIVE = "negative",
   WARNING = "warning",
   POSITIVE = "positive",
