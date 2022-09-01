@@ -3,8 +3,9 @@ import Http, { IRes } from "commons/Http";
 
 import {
   ICustomer,
-  IResAddCustomer,
-  IResEditCustomer,
+  IResCustomer,
+  IReqAddCustomer,
+  IReqEditCustomer,
   IResDeleteCustomer,
 } from "./customerVO";
 import { createAppThunk } from "store/common";
@@ -14,11 +15,10 @@ export interface ICustomerState {
   customer: ICustomer;
   isSuccess: boolean;
 }
-export const apiFetchCustomers = createAppThunk<ICustomer, any>(
+export const apiFetchCustomers = createAppThunk<ICustomer[], string>(
   `${name}/apiCustomerList`,
   async (params, thunkApi) => {
-    const res = await Http.get(`/user/list?${params}`, params);
-    console.log("redux res", res.data.content);
+    const res = await Http.get(`/user/list?${params}`, { params });
     thunkApi.dispatch(
       rdxFetchCustomers({
         value: res.data.content as ICustomer[],
@@ -27,10 +27,10 @@ export const apiFetchCustomers = createAppThunk<ICustomer, any>(
     return res.data;
   }
 );
-export const apiFetchCustomerById = createAppThunk<ICustomer, any>(
+export const apiFetchCustomerById = createAppThunk<ICustomer, number>(
   `${name}/apiFetchCustomerById`,
   async (params, thunkApi) => {
-    const res = await Http.get(`/user/${params}`, params);
+    const res = await Http.get(`/user/${params}`);
     thunkApi.dispatch(
       rdxFetchCustomerById({
         value: res.data.content,
@@ -39,10 +39,10 @@ export const apiFetchCustomerById = createAppThunk<ICustomer, any>(
     return res.data;
   }
 );
-export const apiAddCustomer = createAppThunk<IResAddCustomer, any>(
+export const apiAddCustomer = createAppThunk<IResCustomer, IReqAddCustomer>(
   `${name}/apiAddCustomer`,
   async (params, thunkApi) => {
-    const res = await Http.post<IRes<IResAddCustomer>>(`/user`, params);
+    const res = await Http.post<IRes<IResCustomer>>(`/user`, params);
     thunkApi.dispatch(
       rdxAddCustomer({
         value: res.data.content as any,
@@ -51,10 +51,10 @@ export const apiAddCustomer = createAppThunk<IResAddCustomer, any>(
     return res.data;
   }
 );
-export const apiEditCustomer = createAppThunk<IResEditCustomer, any>(
+export const apiEditCustomer = createAppThunk<IResCustomer, IReqEditCustomer>(
   `${name}/apiEditCustomer`,
   async (params, thunkApi) => {
-    const res = await Http.put<IRes<IResEditCustomer>>(`/user/`, params);
+    const res = await Http.put<IRes<IResCustomer>>(`/user/`, params);
     thunkApi.dispatch(
       rdxEditCustomer({
         value: res.data as any,
@@ -63,13 +63,10 @@ export const apiEditCustomer = createAppThunk<IResEditCustomer, any>(
     return res.data;
   }
 );
-export const apiDeleteCustomer = createAppThunk<IResDeleteCustomer, any>(
+export const apiDeleteCustomer = createAppThunk<IResCustomer, number>(
   `${name}/apiDeleteCustomer`,
   async (params, thunkApi) => {
-    const res = await Http.delete<IRes<IResDeleteCustomer>>(
-      `/user/${params}`,
-      params
-    );
+    const res = await Http.delete<IRes<IResCustomer>>(`/user/${params}`);
     thunkApi.dispatch(
       rdxDeleteCustomer({
         value: res.data as any,

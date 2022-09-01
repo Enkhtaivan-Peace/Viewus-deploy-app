@@ -4,27 +4,29 @@ import Customer from "pages/CustomersPage/Customer";
 import LoadMoreButton from "../../components/ui/LoadMoreButton";
 import useCustomers from "./store/customersHook";
 import { usePageContext } from "../pageCtx/PageContext";
+import ErrorView from "pages/ContentPage/ErrorView";
 const DisplayCustomers: FC<any> = () => {
   const { fetchCustomers, data } = useCustomers();
-  const { page, length, shouldUpdate } = usePageContext();
-  console.log("data", data);
+  const { page, length, customerLength, shouldUpdate } = usePageContext();
   useEffect(() => {
-    let url = `page=${page}&length=${length}`;
+    let url = `page=${page}&length=${customerLength}`;
     fetchCustomers(url);
   }, [page, length, shouldUpdate]);
   return (
     <>
-      <Wrapper grid padding="20px 0 0 0" gap="20px 10px">
-        {data?.length > 0 ? (
-          data?.map((customer: any, idx: number) => (
+      {data?.length > 0 ? (
+        <Wrapper grid padding="20px 0 0 0" gap="20px 10px">
+          {data?.map((customer: any, idx: number) => (
             <Customer key={idx} {...customer} />
-          ))
-        ) : (
-          <div>no records</div>
+          ))}
+        </Wrapper>
+      ) : (
+        <ErrorView />
+      )}
+      <Position margin="26px 0 17px">
+        {data?.length >= customerLength! && (
+          <LoadMoreButton text={"더보기"} perFetch={3} />
         )}
-      </Wrapper>
-      <Position>
-        {data?.length >= length && <LoadMoreButton text={"더보기"} />}
       </Position>
     </>
   );

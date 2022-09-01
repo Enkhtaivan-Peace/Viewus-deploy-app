@@ -13,8 +13,8 @@ type SKeyData<T> = Extract<KeyData<T>, string>;
  * @returns 필요한 타입만 쏙쏙 짜잔!
  */
 export function getObjType<K, T>(obj: T, key: SKeyData<T>, value: string) {
-  if (((subkeySplit(obj, key) as unknown) as string) === value) {
-    return (obj as never) as K;
+  if ((subkeySplit(obj, key) as unknown as string) === value) {
+    return obj as never as K;
   } else {
     return obj as never;
   }
@@ -33,7 +33,7 @@ export function subkeySplit<T>(data: T, subkey: SKeyData<T>) {
 export function getObjPickData<T, K>(obj: T, key: SKeyData<T>) {
   if (obj === undefined || obj === null) return obj as never;
   if (Object.prototype.hasOwnProperty.call(obj, key)) {
-    return (obj[key] as unknown) as K;
+    return obj[key] as unknown as K;
   } else {
     return obj as never;
   }

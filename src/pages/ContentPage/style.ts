@@ -1,5 +1,13 @@
 import styled from "styled-components";
 
+export const SelectBoxBody = styled.div`
+  margin-left: 30px;
+`;
+export const TextSelectBody = styled.div`
+  display: flex;
+  align-items: center;
+  position: absolute;
+`;
 export const HeaderBox = styled.div`
   margin: 0 0 3px;
 `;
@@ -48,8 +56,9 @@ export const PpSlotBody1 = styled.div`
   padding: 7px 5px 0 5px;
   margin-right: 10px;
   width: 100%;
-  min-height: 100vh;
+  height: calc(100vh - 80px);
   background: var(--primary);
+  overflow: auto;
 `;
 export const BestContentCenter = styled.div`
   display: flex;
@@ -100,6 +109,7 @@ export const TagText = styled.div`
   line-height: normal;
   text-align: center;
   color: #fff;
+  white-space: nowrap;
 `;
 export const TagContent = styled.div`
   display: flex;
@@ -134,6 +144,7 @@ export const PpContentDel = styled.div`
   align-items: center;
   justify-content: space-between;
   /* margin-left: 214px; */
+  position: relative;
 `;
 export const PPDelButton = styled.div`
   /* position: absolute;
@@ -172,11 +183,6 @@ export const PPDel = styled.div`
   align-items: center;
   justify-content: space-between;
 `;
-export const PPListIcon = styled.div`
-  width: 12px;
-  height: 12px;
-  background-image: url("/images/icon/icon_list.svg");
-`;
 export const SwitchTop = styled.div`
   /* margin-top: 40px; */
   margin-bottom: 5px;
@@ -199,8 +205,7 @@ export const OneAirTagBody = styled.div`
   margin: 4px 0 3px 2px;
 `;
 export const Tag_1 = styled.div`
-  width: 50px;
-  height: 23px;
+  margin-right: 10px;
   padding: 5px 16px 6px 17px;
   border-radius: 1px;
   border: solid 1px #dbdbdb;

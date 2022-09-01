@@ -1,10 +1,13 @@
+import { CardTextSize } from "components/ComponentsType";
+import useLayout from "components/layouts/hooks/useLayout";
 import React, { FC, useState, useEffect } from "react";
 import styled from "styled-components";
 import { Text } from "styles/components";
 import { usePageContext } from "../../pages/pageCtx/PageContext";
+import { CusText } from "./typography";
 interface ILoadMore {
   text: string;
-  ppsa?: boolean;
+  perFetch: number;
 }
 const OutlineBtn = styled.button`
   outline: none;
@@ -13,25 +16,18 @@ const OutlineBtn = styled.button`
   padding: 0;
   margin: 0;
 `;
-const LoadMoreButton: FC<ILoadMore> = ({ text, ppsa }): JSX.Element => {
-  const { page, length, setPage, setLength } = usePageContext();
-  console.log(`page=${page} - length=${length}`);
+const LoadMoreButton: FC<ILoadMore> = ({ text, perFetch }): JSX.Element => {
+  const { setLength, setCustomerLength } = usePageContext();
+  const { pagenameUrl } = useLayout();
+  const handleClick = (): void => {
+    if (pagenameUrl === "customers") {
+      setCustomerLength!(+perFetch!);
+    }
+    setLength!(+perFetch!);
+  };
   return (
-    <OutlineBtn
-      onClick={() => {
-        ppsa ? setLength!(10) : setLength!(2);
-      }}
-    >
-      <Text
-        align="center"
-        size="xl"
-        weight="medium"
-        color="#b4b4b4"
-        mgTop={20}
-        mgBottom={17}
-      >
-        {text}
-      </Text>
+    <OutlineBtn onClick={handleClick}>
+      <CusText text={text} color="#b4b4b4" size={CardTextSize.XL} />
     </OutlineBtn>
   );
 };

@@ -67,6 +67,7 @@ export enum ButtonIcon {
   SEARCH = "Search",
   TV = "TV",
   SHARE = "Share",
+  LIST = "List",
 }
 
 export enum CommmonSVGType {
@@ -88,6 +89,8 @@ export enum CardTextBoxColor {
 }
 
 export enum CardTextSize {
+  XXL = "xxl",
+  XL = "xl",
   LG = "lg",
   MD = "md",
   NORMAL = "normal",
@@ -117,4 +120,18 @@ export enum InputType {
   SUBMIT = "submit",
   FILE = "file",
   TEL = "tel",
+}
+
+export enum FontFamilyKIND {
+  LIGHT = "light",
+  NORMAL = "normal",
+  BOLD = "bold",
+  EXTRABOLD = "extrabold",
+}
+
+export enum ListType {
+  NORMAL = "normal",
+  SWITCHED = "switched",
+  SINGLECLICKED = "singleClicked",
+  CONTENTLIST = "contentList",
 }

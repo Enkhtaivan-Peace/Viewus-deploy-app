@@ -1,8 +1,8 @@
-import React, { useMemo, useEffect } from "react";
+import React, { useEffect } from "react";
 import Tablebody from "./tablebody";
 import Tablehead from "./tablehead";
 import useTableInstance from "./useTableInstance";
-import { Position, TableContainer, Text, Wrapper } from "styles/components";
+import { Position, TableContainer, Wrapper } from "styles/components";
 import { DirectionType } from "components/ComponentsType";
 import LoadMoreButton from "components/ui/LoadMoreButton";
 import { usePageContext } from "pages/pageCtx/PageContext";
@@ -17,23 +17,25 @@ function Table(): JSX.Element {
     fetchPPsa(url);
   }, [page, length, shouldUpdate]);
   return (
-    <TableContainer direction={DirectionType.ROW}>
-      <table {...getTableProps}>
-        <Tablehead headerGroups={headerGroups} />
-        <Tablebody
-          getTableBodyProps={getTableBodyProps}
-          prepareRow={prepareRow}
-          rows={rows}
-        />
-      </table>
+    <div>
+      <TableContainer direction={DirectionType.ROW}>
+        <table {...getTableProps}>
+          <Tablehead headerGroups={headerGroups} />
+          <Tablebody
+            getTableBodyProps={getTableBodyProps}
+            prepareRow={prepareRow}
+            rows={rows}
+          />
+        </table>
+      </TableContainer>
       <Wrapper padding="17px">
-        <Position width="100%" xAxis="center">
+        <Position widthFull xAxis="center">
           {rows.length >= length && (
-            <LoadMoreButton ppsa text="더보기"></LoadMoreButton>
+            <LoadMoreButton text="더보기" perFetch={10} />
           )}
         </Position>
       </Wrapper>
-    </TableContainer>
+    </div>
   );
 }
 

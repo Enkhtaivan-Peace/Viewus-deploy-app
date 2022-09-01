@@ -16,7 +16,6 @@ const GridPopup = (): JSX.Element => {
   //   footerMsg?: { text: string; color?: string };
   // }>(PopupType.GRID);
   const { popupDo } = usePopupData<string>(PopupType.GRID);
-
   return (
     <AbsPopup type={PopupType.GRID}>
       {/* {popupDo?.data &&

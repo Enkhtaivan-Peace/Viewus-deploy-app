@@ -1,11 +1,11 @@
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import { usePageContext } from "pages/pageCtx/PageContext";
 import { IResPPsa } from "pages/PpSaPage/store/ppsaVo";
 import PpItem from "./PpItem";
-import { ListType } from "./PpList";
+import { ListType } from "components/ComponentsType";
 import usePPsa from "pages/PpSaPage/store/ppsaHook";
 import ErrorView from "../ErrorView";
-import { Item, Wrapper } from "styles/components";
+import { PanelContainer } from "styles/components";
 
 interface IRenderDataList {
   data: any;
@@ -30,7 +30,7 @@ const RenderDataList: FC<IRenderDataList> = ({
       />
     ))
   ) : (
-    <ErrorView mt={-60} />
+    <ErrorView first text="등록된 정보가 없습니다." />
   );
 };
 
@@ -38,8 +38,7 @@ interface IDisplayPpList {
   listType: string;
 }
 const DisplayPpList: FC<IDisplayPpList> = ({ listType }): JSX.Element => {
-  const { pplist, ppSwitchedList } = usePPsa();
-
+  const { ppSwitchedList, pplist } = usePPsa();
   const renderSwitchedList = (data: any): JSX.Element => {
     return data?.length === 0 ? (
       <RenderDataList data={pplist} listType={listType} />
@@ -51,11 +50,11 @@ const DisplayPpList: FC<IDisplayPpList> = ({ listType }): JSX.Element => {
     return <RenderDataList data={data} listType={listType} />;
   };
   return (
-    <div style={{ height: "inherit" }}>
+    <PanelContainer first>
       {listType === ListType.SWITCHED
         ? renderSwitchedList(ppSwitchedList)
         : renderNormalList(pplist)}
-    </div>
+    </PanelContainer>
   );
 };
 

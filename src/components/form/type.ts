@@ -19,7 +19,9 @@ export interface FormProps {
   watch?: any;
   handleSubmit?: any;
   onSubmit?: any;
+
   loginErr?: boolean;
+  backUrl?: string;
 }
 export interface IFormValues {
   name?: string;

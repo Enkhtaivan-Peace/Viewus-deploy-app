@@ -10,15 +10,15 @@ export interface IReqAddCustomer {
   email: string;
   password: string;
 }
-export interface IResAddCustomer {
+export interface IResCustomer {
   code: number;
   message: string;
 }
-export interface IResEditCustomer {
+export interface IReqEditCustomer {
   id?: number;
-  user_name?: string;
-  email?: string;
-  password?: string;
+  user_name: string;
+  email: string;
+  password: string;
 }
 export interface IResDeleteCustomer {
   id: number;

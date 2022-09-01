@@ -179,9 +179,12 @@ export const useValidValue = (id: string) => {
  * 등록된 전체 Validation 체크
  * @returns
  */
-export const useTotalValid = (buttonComponent?: React.FC) => {
+export const useTotalValid = (
+  buttonComponent?: React.FC,
+  width?: number | string
+) => {
   const { valid, validP } = useSelector((state: ICommonsStore) => state.ui);
-  const { alert } = useAbsAlert(buttonComponent);
+  const { alert } = useAbsAlert(buttonComponent, width);
   const isTotalDisabled = () => {
     const keys = Object.keys(valid);
     keys.sort();

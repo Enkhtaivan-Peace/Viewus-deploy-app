@@ -150,7 +150,7 @@ function AbsPopupTitle(props: { type: AbsPopupType | string }) {
       {isClose && (
         <button
           className="close"
-          onClick={close.bind(null, ButtonState.NO)}
+          onClick={close.bind(null, ButtonState.NO, undefined)}
         ></button>
       )}
     </>
@@ -193,6 +193,7 @@ export interface IAbsPopupProps {
 
 function AbsPopup(props: IAbsPopupProps) {
   const { width, ButtonWrapper, maxHeight } = useAbsPopupData(props.type);
+
   return (
     <>
       <MsgWrapper width={width ? width : 440}>

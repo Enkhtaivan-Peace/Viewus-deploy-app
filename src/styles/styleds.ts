@@ -1,5 +1,5 @@
 import { css } from "styled-components";
-
+import { SearchType } from "components/searchInput/SearchInput";
 /**
  * 상속시킬 스타일(css) 정의 파일
  */
@@ -169,6 +169,72 @@ export const Padding = css<{
   }};
 `;
 
+export const InputPadding = css<{
+  styleType?: string;
+}>`
+  padding: ${props => {
+    switch (props.styleType) {
+      case "normal":
+        return "6px";
+      case "switched":
+        return "8px 12px";
+      case "singleClicked":
+        return "8px 12px";
+      case "login":
+        return "16px 12px";
+      case "contentList":
+        return "8px 12px";
+      default:
+        return "10px";
+    }
+  }};
+`;
+
+export const InputFontSize = css<{
+  styleType?: string;
+}>`
+  font-size: ${props => {
+    switch (props.styleType) {
+      case "login":
+        return "14px";
+      case "switched":
+        return "8px";
+      case "contentList":
+        return "8px";
+      default:
+        return "14px";
+    }
+  }};
+`;
+export const InputBorder = css<{
+  styleType?: string;
+}>`
+  border: ${props => {
+    switch (props.styleType) {
+      case "login":
+        return "1px solid #E0E0E0";
+      case "contentList":
+        return "1px solid #E0E0E0";
+      default:
+        return "1px solid #E0E0E0";
+    }
+  }};
+`;
+export const InputBorderRadius = css<{
+  styleType?: string;
+}>`
+  border-radius: ${props => {
+    switch (props.styleType) {
+      case "switched":
+        return `100px`;
+      case "contentList":
+        return "100px";
+      default:
+        return `3px`;
+    }
+  }};
+`;
+
 export enum Size {
   XS = "xs",
   XSM = "xsm",
@@ -179,13 +245,6 @@ export enum Size {
   LG = "lg",
   XL = "xl",
   XXL = "xxl",
-}
-
-export enum FontFamilyKIND {
-  LIGHT = "light",
-  NORMAL = "normal",
-  BOLD = "bold",
-  EXTRABOLD = "extrabold",
 }
 
 // form 관련 넓이

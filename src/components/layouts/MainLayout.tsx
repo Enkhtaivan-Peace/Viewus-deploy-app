@@ -10,11 +10,11 @@ const AppWrapper = styled.div`
   background-color: var(--default);
 `;
 const PageWrapper = styled.div`
+  /* width: calc(100% - 220px); */
   width: 100%;
-  /* overflow-y: scroll; */
   height: inherit;
   margin: 5px 0 0 0;
-  padding-left: 5px;
+  padding-left: 205px;
 `;
 
 const MainLayout: FC<MainLayoutProps> = ({ children }) => {
@@ -22,7 +22,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
     <AppWrapper>
       <Wrapper column>
         <Header />
-        <Wrapper>
+        <Wrapper width="100%" style={{ marginTop: "42px", zIndex: "0" }}>
           <Sidebar />
           <PageWrapper>{children}</PageWrapper>
         </Wrapper>
@@ -31,4 +31,4 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   );
 };
 
-export default MainLayout;
+export default React.memo(MainLayout);

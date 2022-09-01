@@ -367,11 +367,11 @@ function GridRow<Data>(props: IGridRow<Data>) {
   );
 }
 
-export interface IGridProps<Data, Setting, not> {
+export interface IGridProps<Data, Setting, Not> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   container?: StyledComponent<any, any>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  not?: React.FC<not>;
+  not?: React.FC<Not>;
   setting?: Setting;
   rowId?: keyof Data;
   data?: Array<Data>;
@@ -386,12 +386,14 @@ export interface IGridProps<Data, Setting, not> {
   };
   headerFixed?: { type: boolean; height: number };
   textWrap?: boolean;
-  emptyMsg?: not;
+  emptyMsg?: Not;
 }
 
-function Grid<Data, Setting extends IGridSetting<Data>[], not>(
-  props: IGridProps<Data, Setting, not>
-) {
+function Grid<
+  Data,
+  Setting extends IGridSetting<Data>[],
+  Not extends { text?: string; message?: string }
+>(props: IGridProps<Data, Setting, Not>) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const change = (position: IGridPosition, value?: any) => {
     if (props.change) {

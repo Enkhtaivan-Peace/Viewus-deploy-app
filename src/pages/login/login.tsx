@@ -29,14 +29,15 @@ export const ImgAD = styled.div`
   align-items: center;
   margin-bottom: 6.18rem;
 `;
-let id = "";
-let password = "";
+
 function Login(): JSX.Element {
-  const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const { login } = useAuth();
   const navigate = useNavigate();
   const [loginErr, setLoginErr] = useState<boolean>(false);
+
   const setValue = (e: IUseChangeParam) => {
+    let id = "";
+    let password = "";
     switch (e.id) {
       case "id":
         id = e.value || "";
@@ -48,9 +49,7 @@ function Login(): JSX.Element {
   };
   const submitHandler = useCallback(async (data: any) => {
     const { email, password } = data;
-    console.log(data);
     const resultCode = await login(email, password);
-    console.log("resultcode:", resultCode);
     if (resultCode === 200 || resultCode === 204) {
       navigate("/content");
     } else {
@@ -89,7 +88,12 @@ function Login(): JSX.Element {
     <AdminContent>
       <AdContent>
         <ImgAD>
-          <img src="./images/admin_login.png" />
+          <img
+            width="496"
+            height="112"
+            src="./images/admin_login.png"
+            alt="login image"
+          />
           <Add>AD</Add>
         </ImgAD>
         <Form

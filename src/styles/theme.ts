@@ -62,6 +62,7 @@ const colors = {
   fontContrast: "#f6a609",
   fontGrey: "#515355",
   fontDisabled: "#a8a9aa",
+  error: "#FF0000",
 
   borderPrimary: "#ccc",
   borderFocus: "#3e3f40",

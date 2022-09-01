@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { State } from "store";
 import { useApi } from "store/common";
 import { apiGUserInfo, apiPlogin, rdxSetLogin } from "./authR";
-import { removeLocal, useLocal } from "../../../commons/storage/storageHook";
+import { removeLocal } from "../../../commons/storage/storageHook";
 import { useNavigate } from "react-router-dom";
 import { LocalName } from "../../../store/storageVo";
 import { IGetUserInfo } from "./authVo";
@@ -24,7 +24,6 @@ const useAuth = (): IUseAuthReturn => {
     (state: State) => state.auth
   );
   const { apiResult } = useApi();
-  const { set } = useLocal();
 
   /**
    * 로그인 Hook : apiPlogin 를 호출해서 pending, fulfilled, rejected 가 실행되게 처리
@@ -34,7 +33,6 @@ const useAuth = (): IUseAuthReturn => {
       email,
       password,
     });
-    console.log("res", res);
     if (res) {
       switch (res.code) {
         case 200:

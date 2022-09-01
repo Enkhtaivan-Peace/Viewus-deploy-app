@@ -1,12 +1,19 @@
 import React, { FC } from "react";
-import { Item, Wrapper, Position, Title } from "styles/components";
-import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
-import FormRow from "./FormRow";
-import { Buttons, FormMain } from "./style";
-import Button from "components/ui/Button";
 import { useNavigate } from "react-router-dom";
+import Button from "components/ui/Button";
+import FormRow from "./FormRow";
+import { CusText } from "components/ui/typography";
 import { FormProps } from "./type";
+import {
+  ButtonType,
+  ButtonSize,
+  ButtonColor,
+  FontFamilyKIND,
+} from "components/ComponentsType";
+import { Buttons, FormMain } from "./style";
+import { Item, Wrapper, Position } from "styles/components";
 const GeneralForm: FC<FormProps> = ({
+  backUrl,
   title,
   edit,
   fields,
@@ -19,26 +26,20 @@ const GeneralForm: FC<FormProps> = ({
   defaultValue,
 }) => {
   const navigate = useNavigate();
-
   return (
     <FormMain onSubmit={handleSubmit(onSubmit)}>
-      <Wrapper
-        padding="40px 52px 12px 45px"
-        style={{ borderBottom: "1px solid #e0e0e0" }}
-      >
-        <Position yAxis="space-between" width="100%">
-          <Title size="lg" weight="medium">
-            {title}
-          </Title>
+      <Wrapper padding="34px 45px 12px" borderB>
+        <Position yAxis="space-between" widthFull>
+          <CusText text={title!} size="xl" font={FontFamilyKIND.BOLD} />
           <Buttons>
             <Button
-              kinds={ButtonType.NORMAL}
-              btnSize={ButtonSize.CONTENT}
-              color={ButtonColor.WHITE}
+              kinds={ButtonType.BORDER}
+              btnSize={ButtonSize.CUSTOMER}
+              color={ButtonColor.DARK}
               thin={true}
               ellipsis={false}
               text="취소"
-              onClick={() => navigate(-1)}
+              onClick={() => navigate(`${backUrl}`)}
             />
             <Button
               type="submit"

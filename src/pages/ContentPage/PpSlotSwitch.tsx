@@ -1,8 +1,15 @@
-import React, { useEffect } from "react";
-import { ButtonColor, ButtonSize } from "components/ComponentsType";
+import { FormEvent, FunctionComponent, useEffect, useMemo } from "react";
+import {
+  ButtonColor,
+  ButtonIcon,
+  ButtonSize,
+  ButtonType,
+} from "components/ComponentsType";
 import Button from "components/ui/Button";
 import { Item, Text } from "styles/components";
-import SelectBox, { UiSelectBox } from "components/ui/SelectBox";
+import SelectBox from "components/ui/SelectBox";
+import { IconBtn } from "styles/components";
+import type { IFetchSlotSettings, IBindedPPs } from "./store/contentVo";
 import {
   Tag,
   TagText,
@@ -12,41 +19,67 @@ import {
   TagTo,
   TagToText,
   PPSlotDelButton,
-  PPListIcon,
   PpContentDel,
+  SelectBoxBody,
+  TextSelectBody,
 } from "./style";
 import useContent from "./store/contentHook";
 import { slotTimeSelectOption } from "./slotFields";
-const PpSlotSwitch = (props: any) => {
+
+const Sum = (data: any) => {
+  let plus = 0;
+  data.map((dat: any) => {
+    plus += dat.slot_pp_count;
+  });
+  return plus;
+};
+export interface PpSlotSwitchProps {
+  slot: IFetchSlotSettings;
+}
+
+const PpSlotSwitch: FunctionComponent<PpSlotSwitchProps> = ({ slot }) => {
   const {
-    deletePP,
+    deleteSlotBindedPP,
     refreshTimeChange,
     countChange,
     slotPpCountChange,
     showPPSwitchToP2,
     showSlotContents,
-    addPPToSlot,
+    changeValueIsRed,
+    isRed,
   } = useContent();
 
-  const handleChangeTime = (e: any, id: any) => {
-    refreshTimeChange(id, e.target.value);
-  };
-  const handleChangeCount = (e: any, id: any) => {
-    countChange(id, e.target.value);
-  };
+  const countError = useMemo(
+    () => Sum(slot.binded_pps) > slot.slot_count,
+    [slot]
+  );
 
-  const handleAddPP = () => {
-    addPPToSlot(props.elment);
-    console.log(props);
+  const handleChangeTime = (e: FormEvent, id: number) => {
+    refreshTimeChange(id, +(e.target as HTMLInputElement).value);
+  };
+  const handleChangeCount = (e: FormEvent, id: number) => {
+    countChange(id, +(e.target as HTMLInputElement).value);
   };
 
   const handleShowContent = () => {
-    showSlotContents(props.elment);
+    showSlotContents(slot);
   };
-
-  const handleChangePpCount = (e: any, id: any, pp_id: any) => {
-    slotPpCountChange(id, pp_id, e.target.value);
+  // const Plus = useMemo(() => Sum(props.data), [props.data]);
+  const handleChangePpCount = (e: FormEvent, id: number, pp_id: number) => {
+    slotPpCountChange(id, pp_id, +(e.target as HTMLInputElement).value);
   };
+  const checkerFunction = useMemo(() => {
+    let checker = true;
+    slot.binded_pps.map(el => {
+      if (el.bind_id) {
+        checker = false;
+      }
+    });
+    return checker;
+  }, [slot]);
+  useEffect(() => {
+    changeValueIsRed(countError);
+  }, [countError]);
   return (
     <Item>
       <TagTitleContaner>
@@ -55,21 +88,21 @@ const PpSlotSwitch = (props: any) => {
             <Tag>
               <TagText>필터</TagText>
             </Tag>
-            <Text color="#363636" mgLeft={11} size="sm">
+            <Text truncate color="#363636" mgLeft={11} size="sm">
               콘텐츠 전체 노출수량
             </Text>
-            <div style={{ marginLeft: "30px" }}>
+            <SelectBoxBody>
               <SelectBox
                 selectType="id"
                 dropStyle
-                value={props.elment.slot_count}
-                onChange={e => handleChangeCount(e, props.elment.slot_id)}
+                value={slot.slot_count === 0 ? "선택" : slot.slot_count}
+                onChange={e => handleChangeCount(e, slot.slot_id)}
                 data={[4, 6, 8, 10, 12]}
                 // select={findIndex([4, 6, 8, 10, 12], props.elment.slot_count)}
               />
-            </div>
+            </SelectBoxBody>
           </TagContent>
-          <Text mgLeft={30} mgRight={39} color="#363636" size="sm">
+          <Text truncate mgLeft={102} mgRight={39} color="#363636" size="sm">
             라이프 사이클
           </Text>
           <SelectBox
@@ -79,19 +112,24 @@ const PpSlotSwitch = (props: any) => {
             displayId={"label"}
             valueId={"value"}
             data={slotTimeSelectOption}
-            onChange={e => handleChangeTime(e, props.elment.slot_id)}
-            value={props.elment.refresh_time}
+            onChange={e => handleChangeTime(e, slot.slot_id)}
+            value={slot.refresh_time}
           />
         </PpContentDel>
-        <button
-          style={{ background: "#fff", border: "0px" }}
-          onClick={handleShowContent}
-        >
-          <PPListIcon />
-        </button>
+        <IconBtn mr="13px">
+          <Button
+            kinds={ButtonType.BORDER}
+            iconPosition="center"
+            color={ButtonColor.WHITE}
+            iconName={ButtonIcon.LIST}
+            onClick={handleShowContent}
+            disabled={checkerFunction}
+            btnSize={ButtonSize.XS}
+          />
+        </IconBtn>
       </TagTitleContaner>
-      {props.data ? (
-        (props.data || []).map((el: any, idx: number) => {
+      {slot.binded_pps ? (
+        slot.binded_pps.map((el: IBindedPPs, idx: number) => {
           if (el.bind_crud === "delete") {
             return <div key={`deleted-${idx}`}></div>;
           } else {
@@ -106,30 +144,53 @@ const PpSlotSwitch = (props: any) => {
                       {el.pp_name}
                     </Text>
                   </TagContent>
-                  <Text mgLeft={254} mgRight={35} color="#363636" size="sm">
-                    콘텐츠 노출 수량
-                  </Text>
-                  <SelectBox
-                    dropStyle
-                    data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
-                    selectType="id"
-                    onChange={e =>
-                      handleChangePpCount(e, props.elment.slot_id, el.pp_id)
-                    }
-                    value={el.slot_pp_count}
-                  />
+                  <TextSelectBody>
+                    <Text
+                      truncate
+                      mgLeft={314}
+                      mgRight={40}
+                      color="#363636"
+                      size="sm"
+                    >
+                      콘텐츠 노출 수량
+                    </Text>
+                    <div style={countError ? { color: "#FF0000" } : {}}>
+                      <SelectBox
+                        dropStyle
+                        error={countError}
+                        data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+                        selectType="id"
+                        onChange={e => {
+                          handleChangePpCount(e, slot.slot_id, el.pp_id);
+                        }}
+                        value={el.slot_pp_count}
+                      />
+                    </div>
+                  </TextSelectBody>
                 </PpContentDel>
-                <button
-                  style={{
-                    background: "#fff",
-                    border: "0px",
-                  }}
-                  onClick={() => {
-                    deletePP(props.elment.slot_id, el.pp_id);
-                  }}
-                >
-                  <PPSlotDelButton />
-                </button>
+                <IconBtn mr="11px">
+                  <Button
+                    kinds={ButtonType.BORDER}
+                    iconPosition="center"
+                    color={ButtonColor.WHITE}
+                    iconName={ButtonIcon.DEL}
+                    onClick={() => {
+                      deleteSlotBindedPP(slot.slot_id, el.pp_id);
+                    }}
+                    btnSize={ButtonSize.XS}
+                  />
+                </IconBtn>
+                {/* <PPSlotDelButton>
+                  <button
+                    style={{
+                      background: "#fff",
+                      border: "0px",
+                    }}
+                    onClick={() => {
+                      deleteSlotBindedPP(slot.slot_id, el.pp_id);
+                    }}
+                  ></button>
+                </PPSlotDelButton> */}
               </PPTagContaner>
             );
           }
@@ -141,9 +202,7 @@ const PpSlotSwitch = (props: any) => {
         text="+ PP사 추가하기"
         btnSize={ButtonSize.PP_Add}
         color={ButtonColor.WHITE}
-        onClick={() =>
-          showPPSwitchToP2(props.elment.binded_pps, props.elment.slot_id)
-        }
+        onClick={() => showPPSwitchToP2(slot.binded_pps, slot.slot_id)}
       />
     </Item>
   );

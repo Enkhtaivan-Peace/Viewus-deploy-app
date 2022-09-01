@@ -25,7 +25,6 @@ function TabList(props: {
   }, [clickedTabId]);
 
   const checkIsActive = () => {
-    console.log("checkIsActive function rendered ...");
     let className = "";
     if (props.id === clickedTabId) className = "is-active";
     return className;

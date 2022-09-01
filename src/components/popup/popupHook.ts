@@ -68,7 +68,7 @@ export function useGridPopup() {
   const GridPopup = async <T>(
     data?: T,
     title?: string,
-    callBack?: () => void
+    callBack?: (state: PopupCallBackParam) => void
   ) => {
     dispatch(
       rdxPopupOpen({

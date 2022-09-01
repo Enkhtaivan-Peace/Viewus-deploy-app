@@ -4,11 +4,11 @@ import { State } from "store";
 import { useApi } from "store/common";
 import {
   rdxClickPp,
-  apiFetchContent,
+  apiFetchSlotSettings,
   apiGSlotContentList,
   apiSearchSlotContentList,
   rdxToggleSwitch,
-  rdxDelete,
+  rdxDeleteSlotBindedPp,
   rdxRefreshTimeChange,
   rdxCountChange,
   rdxSlotPpCountChange,
@@ -22,43 +22,43 @@ import {
   rdxShareContent,
   rdxClearContentEditState,
   IContentState,
-  apiSaveSlotContent,
+  apiSaveSlotSettings,
   apiSlotCopy,
   rdxSwitchedList,
-  rdxSortSlotContent,
   rdxDeleteContent,
   rdxChangeContentSort,
   apiPostSlotContentList,
   rdxSwitchedListToPPlist,
+  apiImportContentSlot,
+  rdxImportSlotSettings,
+  rdxIsRedChange,
 } from "./contentR";
 import {
-  IResSlotContentList,
+  IResSlotContent,
   ISlotContentSearch,
-  IFetchContentSlot,
-  ISwitchBindPP,
+  IFetchSlotSettings,
   IBindedPPs,
-  ISortedSlotContentList,
   SortDirection,
   IReqPostSlotContent,
+  ICopyContentSlot,
 } from "./contentVo";
 
 export interface IUseContentReturn extends IContentState {
   clickPpsa: (id: number) => Promise<void>;
-  fetchSlotContent: (id: number) => Promise<number>;
+  fetchSlotSettings: (pp_id: number) => Promise<number>;
   getSlotContentList: (slot_id?: string | number) => Promise<number>;
   toggleSwitch: (id: number) => Promise<void>;
-  deletePP: (id1: number, id2: number) => Promise<void>;
+  deleteSlotBindedPP: (id1: number, id2: number) => Promise<void>;
   searchContentList: (
     slot_id?: string | number,
     keyword?: string,
     pp_id?: string
-  ) => Promise<IResSlotContentList[]>;
-  saveSlotContent: (data: IFetchContentSlot) => Promise<void>;
-  sortSlotContent: (data: ISortedSlotContentList[]) => Promise<void>;
+  ) => Promise<IResSlotContent[]>;
+  saveSlotSettings: (data: IFetchSlotSettings[]) => Promise<number>;
   saveSlotContentList: (data: IReqPostSlotContent) => Promise<number>;
   refreshTimeChange: (id: number, time: number) => Promise<void>;
   countChange: (id: number, count: number) => Promise<void>;
-  switchChange: (event: boolean, data: ISwitchBindPP) => Promise<void>;
+  switchChange: (event: boolean, data: IBindedPPs) => Promise<void>;
   slotPpCountChange: (
     id: number,
     pp_id: number,
@@ -71,12 +71,16 @@ export interface IUseContentReturn extends IContentState {
   clearContentEditState: () => Promise<void>;
   showPPSwitchToP2: (data: IBindedPPs[], id: number) => Promise<void>;
   showPPToP2: () => Promise<void>;
-  showSlotContents: (slot: IFetchContentSlot) => Promise<void>;
+  showSlotContents: (slot: IFetchSlotSettings) => Promise<void>;
   shareContent: (id: number) => Promise<void>;
-  copyContentSlot: (data: string) => Promise<void>;
+  copyContentSlot: (data: string) => Promise<ICopyContentSlot>;
   deleteContent: (id: number) => Promise<void>;
   changeContentSort: (id: number, direction: SortDirection) => Promise<void>;
   switchedListToPPList: () => Promise<void>;
+  importContentSlot: (id: number) => Promise<number>;
+  idSwitchChange: () => Promise<void>;
+  getSlotContent: (id: number) => Array<IBindedPPs>;
+  changeValueIsRed: (val: boolean) => Promise<void>;
 }
 
 const useContent = () => {
@@ -90,6 +94,10 @@ const useContent = () => {
     importedPP,
     addedPPList,
     allContentList,
+    slotSettings,
+    switchedList,
+    slot_id,
+    isRed,
   } = useSelector((state: State) => state.content);
 
   const getSlotContentList = async (
@@ -107,7 +115,7 @@ const useContent = () => {
     slot_id: string | number,
     keyword?: string,
     pp_id?: string
-  ): Promise<IResSlotContentList[]> => {
+  ): Promise<IResSlotContent[]> => {
     const param: ISlotContentSearch = { slot_id };
     if (keyword) param.keyword = keyword;
     if (pp_id) param.pp_id = pp_id;
@@ -131,6 +139,7 @@ const useContent = () => {
   };
   const copyContentSlot = async (data: string) => {
     const resCode = await apiResult(apiSlotCopy, data);
+    return resCode?.content;
   };
 
   const deleteContent = (id: number) => {
@@ -157,7 +166,7 @@ const useContent = () => {
     dispatch(rdxClearContentEditState());
   };
 
-  const showSlotContents = (slot: IFetchContentSlot) => {
+  const showSlotContents = (slot: IFetchSlotSettings) => {
     dispatch(rdxShowSlotContents(slot));
   };
 
@@ -165,18 +174,23 @@ const useContent = () => {
     dispatch(rdxClickPp({ value: id }));
   };
 
-  const fetchSlotContent = async (id: number) => {
-    const resCode = await apiResult(apiFetchContent, id);
+  const fetchSlotSettings = async (id: number) => {
+    const resCode = await apiResult(apiFetchSlotSettings, id);
     return resCode?.code as number;
   };
   const toggleSwitch = async (id: number) => {
     dispatch(rdxToggleSwitch({ value: id }));
   };
-  const deletePP = async (id1: number, id2: number) => {
-    dispatch(rdxDelete({ slot_id: id1, pp_id: id2 }));
+  const deleteSlotBindedPP = async (id1: number, id2: number) => {
+    dispatch(rdxDeleteSlotBindedPp({ slot_id: id1, pp_id: id2 }));
   };
-  const saveSlotContent = async (data: IFetchContentSlot) => {
-    const resCode = await apiResult(apiSaveSlotContent, data);
+  const saveSlotSettings = async (data: IFetchSlotSettings[]) => {
+    const res = await apiResult(apiSaveSlotSettings, data);
+    if (res) {
+      return res.code;
+    } else {
+      return 999;
+    }
   };
   const saveSlotContentList = async (
     data: IReqPostSlotContent
@@ -211,14 +225,25 @@ const useContent = () => {
       })
     );
   };
-  const sortSlotContent = async (data: ISortedSlotContentList[]) => {
-    dispatch(rdxSortSlotContent({ data }));
-  };
-  const switchChange = async (event: boolean, data: ISwitchBindPP) => {
+  const switchChange = async (event: boolean, data: IBindedPPs) => {
     dispatch(rdxSwitchedList({ event: event, data: data }));
   };
   const switchedListToPPList = async () => {
     dispatch(rdxSwitchedListToPPlist());
+  };
+  const importContentSlot = async (id: number) => {
+    const res = apiResult(apiImportContentSlot, id);
+  };
+  const idSwitchChange = async () => {
+    dispatch(rdxImportSlotSettings());
+  };
+
+  const getSlotContent = (id: number): Array<IBindedPPs> => {
+    const bindedList = slotSettings.find(el => el.slot_id === id);
+    return bindedList ? bindedList.binded_pps : [];
+  };
+  const changeValueIsRed = (val: boolean) => {
+    dispatch(rdxIsRedChange({ value: val }));
   };
   return {
     allContentList,
@@ -226,23 +251,24 @@ const useContent = () => {
     addedPPList,
     importedPP,
     clickedPpId,
-    fetchSlotContent,
+    slotSettings,
+    slotContentList,
+    panelState,
+    selectedSlot,
+    fetchSlotSettings,
     getSlotContentList,
     searchContentList,
-    slotContentList,
+    getSlotContent,
     toggleSwitch,
-    deletePP,
-    saveSlotContent,
-    sortSlotContent,
+    deleteSlotBindedPP,
+    saveSlotSettings,
     refreshTimeChange,
     countChange,
     slotPpCountChange,
-    panelState,
     addPPToSlot,
     showSlotContents,
     editSlotContents,
     clearPanel2,
-    selectedSlot,
     importPPToSlot,
     showPPToP2,
     copyContentSlot,
@@ -254,6 +280,12 @@ const useContent = () => {
     changeContentSort,
     saveSlotContentList,
     switchedListToPPList,
+    importContentSlot,
+    idSwitchChange,
+    switchedList,
+    slot_id,
+    isRed,
+    changeValueIsRed,
   } as unknown as IUseContentReturn;
 };
 export default useContent;

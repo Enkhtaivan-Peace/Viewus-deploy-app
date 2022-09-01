@@ -1,5 +1,5 @@
 import React from "react";
-import { Wrapper, WhiteLayer } from "styles/components";
+import { Wrapper, WhiteLayer, PanelContainer } from "styles/components";
 import { PanelState } from "../store/contentVo";
 import OnairContentList from "../slotContent/onairContentList";
 import { ContentType } from "../../../components/content/contentItem";
@@ -12,13 +12,13 @@ const Panel1 = () => {
   const renderPanel1 = (panelState: string) => {
     if (panelState === PanelState.editContents)
       return <OnairContentList type={ContentType.Edit} />;
-    if (panelState === ContentType.Edit) return <PpSlotBody />;
+    if (panelState) return <PpSlotBody />;
     return <ErrorView />;
   };
   return (
-    <Wrapper style={{ height: "100%" }} column>
+    <PanelContainer mr>
       <WhiteLayer>{renderPanel1(panelState!)}</WhiteLayer>
-    </Wrapper>
+    </PanelContainer>
   );
 };
 

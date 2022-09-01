@@ -2,12 +2,13 @@ import React, { FC, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 interface IUseLayoutReturn {
   pageName: string;
+  pagenameUrl: string;
   checkPageName: (pathname: string) => string;
 }
 const useLayout = (): IUseLayoutReturn => {
   const { pathname } = useLocation();
   const pageName: string = pathname.split("/")[1];
-
+  const pagenameUrl: string = pageName;
   const checkPageName = useCallback(
     (pathname: string): string => {
       let pageName!: string;
@@ -28,7 +29,7 @@ const useLayout = (): IUseLayoutReturn => {
     },
     [pathname]
   );
-  return { pageName, checkPageName };
+  return { pagenameUrl, pageName, checkPageName };
 };
 
 export default useLayout;

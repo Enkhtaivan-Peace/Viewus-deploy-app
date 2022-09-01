@@ -4,6 +4,7 @@ import { Field } from "./parts";
 import { IFormValues } from "./type";
 import { FormField, FieldWrapper } from "./style";
 import { Text } from "styles/components";
+import { CusText } from "components/ui/typography";
 const FormRow: FC<any> = props => {
   const {
     inputType,

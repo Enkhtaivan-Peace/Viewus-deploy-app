@@ -126,7 +126,7 @@ export const useInputText = (
       {
         type: UiType.INPUT_TEXT,
         key: id,
-        value: init ? init : "",
+        value: init ? init : inputTextValue ? inputTextValue : "",
       },
       () => {
         dispatch(rdxTotalSetUi(getInit()));
@@ -149,7 +149,7 @@ export const useInputText = (
         callBack(value);
       }
     },
-    init ? init : ""
+    init ? init : inputTextValue ? inputTextValue : ""
   );
   return { inputTextValue, changeValue };
 };
@@ -197,7 +197,12 @@ export const useSelectBox = (
       {
         type: UiType.SELECT_BOX,
         key: id,
-        value: init,
+        value:
+          init !== undefined
+            ? init
+            : selectValue !== undefined
+            ? selectValue
+            : undefined,
       },
       () => {
         dispatch(rdxTotalSetUi(getInit()));
@@ -219,7 +224,12 @@ export const useSelectBox = (
       if (callBack) {
         callBack(value, keyName);
       }
-    }
+    },
+    init !== undefined
+      ? init
+      : selectValue !== undefined
+      ? selectValue
+      : undefined
   );
   return { selectValue, changeValue };
 };
@@ -289,7 +299,10 @@ export const useCheckBox = (
           key: id,
           value: { key: key, value: data! },
         });
-        if (cFalse.length === 0) {
+        if (
+          cFalse.length === 0 &&
+          Object.keys(checkValue).indexOf("isAll") !== -1
+        ) {
           action.push({
             type: UiType.CHECK_BOX,
             key: id,

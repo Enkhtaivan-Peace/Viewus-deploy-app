@@ -1,19 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import Table from "components/table/table";
 import Button from "components/ui/Button";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
-import { Position, Title, Wrapper, WhiteLayer } from "styles/components";
+import { Position, Wrapper, WhiteLayer } from "styles/components";
+import { CusText } from "components/ui/typography";
+import { FontFamilyKIND } from "components/ComponentsType";
 function PpSaPage(): JSX.Element {
   const navigate = useNavigate();
   return (
     <WhiteLayer>
       <Wrapper column padding="10px">
-        <Wrapper padding="40px 52px 12px 45px" borderB="1px solid #e0e0e0">
-          <Position yAxis="space-between" width="100%">
-            <Title size="lg" weight="medium">
-              사용자 등록
-            </Title>
+        <Wrapper padding="30px 45px 15px" borderB>
+          <Position yAxis="space-between" widthFull>
+            <CusText text="PP사 관리" size="xl" font={FontFamilyKIND.BOLD} />
             <Button
               kinds={ButtonType.NORMAL}
               btnSize={ButtonSize.CUSTOMER}
@@ -21,6 +21,7 @@ function PpSaPage(): JSX.Element {
               thin={true}
               ellipsis={false}
               text="등록하기"
+              disabled
               onClick={() => navigate("/pp/create")}
             />
           </Position>

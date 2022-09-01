@@ -6,7 +6,7 @@ import styled, { css } from "styled-components";
 const CheckedText = styled.span`
   position: absolute;
   margin-left: 13px;
-  margin-top: 5px;
+  margin-top: 6px;
   font-size: 8px;
   font-weight: 500;
   font-stretch: normal;
@@ -18,7 +18,7 @@ const CheckedText = styled.span`
 const UncheckedText = styled.span`
   position: absolute;
   margin-left: 2px;
-  margin-top: 5px;
+  margin-top: 7px;
   font-size: 8px;
   font-weight: 500;
   font-stretch: normal;

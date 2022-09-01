@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTable, Column } from "react-table";
 import { useNavigate } from "react-router-dom";
-import { data } from "pages/PpSaPage/dummyData";
 import Button from "components/ui/Button";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
 import { Position, Text } from "styles/components";
@@ -21,10 +20,7 @@ const useTableInstance = () => {
   const handleDelete = (id: number, name: string) => {
     const runDelete = async (state: PopupCallBackParam) => {
       if (state === ButtonState.OK) {
-        const resCode = await deletePPsa(id);
-        if (resCode === 200) {
-          console.log(resCode);
-        }
+        await deletePPsa(id);
       }
     };
     openDeletePopup("삭제 하시겠습니까?", name, runDelete);
@@ -53,9 +49,9 @@ const useTableInstance = () => {
         accessor: "scrap_time",
         Cell: row => (
           <Text align="center">
-            {row.cell.value > 9
-              ? row.cell.value + `분`
-              : row.cell.value + `시간`}
+            {row.cell.value > 30
+              ? row.cell.value / 60 + `시간`
+              : row.cell.value + `분`}
           </Text>
         ),
       },

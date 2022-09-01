@@ -27,6 +27,7 @@ export const PassRepeatText = styled.span`
 export const Buttons = styled.div`
   button:first-child {
     margin-right: 10px;
+    color: black;
   }
 `;
 export const FieldWrapper = styled.div`

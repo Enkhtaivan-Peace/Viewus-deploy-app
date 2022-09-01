@@ -8,12 +8,7 @@ import {
   apiFetchCustomers,
   apiFetchCustomerById,
 } from "./customersR";
-import {
-  ICustomer,
-  IReqAddCustomer,
-  IResAddCustomer,
-  IResEditCustomer,
-} from "./customerVO";
+import { ICustomer, IReqAddCustomer, IReqEditCustomer } from "./customerVO";
 
 export interface IUseCustomersReturn {
   isSuccess: boolean;
@@ -21,8 +16,8 @@ export interface IUseCustomersReturn {
   customer: ICustomer;
   fetchCustomers: (url: string) => Promise<number>;
   fetchCustomerById: (id: number) => Promise<number>;
-  addCustomer: (addedCustomer: IResAddCustomer) => Promise<number>;
-  editCustomer: (editedCustomer: IResEditCustomer) => Promise<number>;
+  addCustomer: (addedCustomer: IReqAddCustomer) => Promise<number>;
+  editCustomer: (editedCustomer: IReqEditCustomer) => Promise<number>;
   deleteCustomer: (id: number) => Promise<number>;
 }
 const useCustomers = () => {
@@ -46,7 +41,7 @@ const useCustomers = () => {
     return res?.code as number;
   };
 
-  const editCustomer = async (data: IResEditCustomer): Promise<number> => {
+  const editCustomer = async (data: IReqEditCustomer): Promise<number> => {
     const res = await apiResult(apiEditCustomer, data);
     return res?.code as number;
   };

@@ -12,6 +12,7 @@ const Error = styled.div`
   bottom: -25px;
   left: 0;
   color: red;
+  white-space: nowrap;
 `;
 
 const Field = ({
@@ -32,6 +33,7 @@ const Field = ({
     if (inputType === "select")
       return (
         <SelectBox
+          listDropStyle
           selectType={"id"}
           data={selectOption || []}
           placeholder={edit ? defaultValue : ""}
@@ -48,7 +50,7 @@ const Field = ({
         type={inputType}
         borderR={login ? 2 : 3}
         inputSize={login ? "300px" : "400px"}
-        padding={login ? "16px 12px" : "16px 10px"}
+        styleType={login ? "login" : ""}
         // defaultValue={edit ? defaultValue : ""}
       />
     );

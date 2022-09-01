@@ -5,7 +5,7 @@ import PpSlot from "./PpSlot";
 
 const ContentPage = () => {
   return (
-    <Wrapper>
+    <Wrapper heightScreen overflow="hidden">
       <Responsive>
         <PpList />
         <PpSlot />

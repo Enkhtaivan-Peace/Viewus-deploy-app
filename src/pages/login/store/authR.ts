@@ -24,9 +24,7 @@ export interface IAuth extends IGetUserInfo {
 export const apiPlogin = createAppThunk<IResLogin, ILoginFetch>(
   `${name}/apiPlogin`,
   async (params, thunkApi) => {
-    console.log("apiPlogin", params);
     const res = await Http.post<IRes<IResLogin>>(`/login`, params);
-    console.log("apiPlogin", res);
     removeLocal(LocalName.TOKEN);
     if (res.data.content) {
       setLocal(LocalName.TOKEN, res.data.content as string);

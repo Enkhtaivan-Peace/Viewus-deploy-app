@@ -1,25 +1,26 @@
 import React, { FC } from "react";
-import { IResPPsa } from "pages/PpSaPage/store/ppsaVo";
 import { Wrapper } from "styles/components";
 import PpHeader from "./PpHeader";
 import DisplayPpList from "./DisplayPpList";
-export enum ListType {
-  NORMAL = "normal",
-  SWITCHED = "switched",
-  SINGLECLICKED = "singleClicked",
-}
+import useContent from "../store/contentHook";
+
 interface IPPlist {
   type: string;
   title?: string;
 }
 
 const PpList: FC<IPPlist> = ({ type, title }): JSX.Element => {
+  const { idSwitchChange, clearPanel2 } = useContent();
+  const handler = async () => {
+    idSwitchChange();
+    clearPanel2();
+  };
   return (
-    <Wrapper heightFull column padding="5px">
-      <PpHeader title={title} listType={type} />
+    <Wrapper heightScreen overflow="auto" minus={86} column padding="5px">
+      <PpHeader handlerFunction={handler} title={title} listType={type} />
       <DisplayPpList listType={type} />
     </Wrapper>
   );
 };
 
-export default PpList;
+export default React.memo(PpList);

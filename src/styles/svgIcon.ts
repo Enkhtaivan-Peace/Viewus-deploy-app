@@ -55,6 +55,10 @@ const Search = (color?: string): string => {
 const TV = (color?: string): string => {
   return "/images/icon/icon_pc.svg";
 };
+const List = (disabled?: boolean): string => {
+  if (disabled) return "/images/icon/ico_list_disable.png";
+  return "/images/icon/ico_list_normal.png";
+};
 
 const Share = (disabled?: boolean): string => {
   if (disabled) return "/images/icon/icon_share_disabled.svg";
@@ -73,6 +77,7 @@ const SVG = {
   [ButtonIcon.SEARCH]: Search,
   [ButtonIcon.TV]: TV,
   [ButtonIcon.SHARE]: Share,
+  [ButtonIcon.LIST]: List,
 };
 
 export const commonSVG = {

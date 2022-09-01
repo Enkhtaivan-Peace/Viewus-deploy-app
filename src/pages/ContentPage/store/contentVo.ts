@@ -3,7 +3,7 @@ export enum SortDirection {
   down = 1,
 }
 
-export interface IFetchContentSlot {
+export interface IFetchSlotSettings {
   slot_id: number;
   slot_type: string;
   slot_count: number;
@@ -32,14 +32,6 @@ export interface ICopyBindedPps {
   slot_pp_count: number;
 }
 
-export interface ISwitchBindPP {
-  pp_id: number;
-  pp_name?: string;
-  bind_crud?: string;
-  slot_pp_count?: number;
-  bind_id?: number;
-}
-
 export interface IResSaveSlotContent {
   code: number;
   message: string;
@@ -50,10 +42,10 @@ export interface IResSaveSlotContent {
  */
 export interface IReqPostSlotContent {
   slot_id: number;
-  will_modify_contents: IResSlotContentList[];
+  will_modify_contents: IResSlotContent[];
 }
 
-export type IResSlotContentList = {
+export type IResSlotContent = {
   title: string;
   thumbnail: string;
   link: string;
@@ -68,6 +60,7 @@ export type IResSlotContentList = {
   pp_id: number;
   slot_pp_count: number;
   use_flag: boolean;
+  pp_name: string;
 };
 export type ISlotContentFetch = {
   slot_id: string | number;
@@ -84,17 +77,4 @@ export enum PanelState {
   importPP = "importPP",
   contents = "contents",
   editContents = "editContents",
-}
-
-export interface ISortedSlotContentList {
-  slot_id: number;
-  pp_id: number;
-  slot_pp_id: number;
-  content_id: number;
-  title: string;
-  link: string;
-  thumbnail: string;
-  excerpt: string;
-  content_date: string;
-  sort: number;
 }

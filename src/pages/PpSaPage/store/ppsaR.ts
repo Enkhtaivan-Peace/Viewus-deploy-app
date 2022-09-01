@@ -73,7 +73,7 @@ export const apiSearchPpsa = createAppThunk<IResPPsa, any>(
   async (params, thunkapi) => {
     console.log("search params: ", params);
     const res = await Http.get<IRes<IResPPsa>>(
-      `/pp/search?keyword=${params.name}&page=0&length=10`,
+      `/pp/search?keyword=${params.name}&page=0&length=30`,
       params.name
     );
     thunkapi.dispatch(

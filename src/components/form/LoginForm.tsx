@@ -29,7 +29,7 @@ const LoginForm: FC<FormProps> = ({
   return (
     <FormMain onSubmit={handleSubmit(onSubmit)}>
       <Wrapper>
-        <Position width="100%">
+        <Position widthFull>
           <Wrapper column>
             {fields?.length > 0 &&
               fields.map(

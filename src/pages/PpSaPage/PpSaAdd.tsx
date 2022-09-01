@@ -1,5 +1,4 @@
 import React from "react";
-import SelectBox from "components/ui/SelectBox";
 import Form from "components/form/Form";
 import { formFields } from "./ppSaFormFields";
 import usePPsa from "./store/ppsaHook";
@@ -9,7 +8,7 @@ const PpSaAdd = () => {
   const addPPsa = async (data: any) => {
     const { name, domain, scrap_time } = data;
     try {
-      const resultCode = await addedPPsa(name, domain, scrap_time);
+      await addedPPsa(name, domain, scrap_time);
     } catch (err) {
       console.log("aldaa");
     }
@@ -21,4 +20,4 @@ const PpSaAdd = () => {
   );
 };
 
-export default PpSaAdd;
+export default React.memo(PpSaAdd);

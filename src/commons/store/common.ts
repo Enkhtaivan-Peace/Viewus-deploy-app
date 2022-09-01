@@ -52,11 +52,12 @@ export const createThunk = <
 };
 
 export const useAbsApi = <State extends ICommonsStore>(
-  buttonComponent?: React.FC
+  buttonComponent?: React.FC,
+  width?: number | string
 ) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const dispatch = useDispatch<any>();
-  const { alert } = useAbsAlert(buttonComponent);
+  const { alert } = useAbsAlert(buttonComponent, width);
   // const navigates = useNavigate();
   const apiResult = async <Returned, ThunkArg>(
     thunk: AsyncThunk<IRes<Returned>, ThunkArg, AsyncThunkConfig<State>>,
@@ -64,26 +65,25 @@ export const useAbsApi = <State extends ICommonsStore>(
   ): Promise<IRes<Returned> | undefined> => {
     const res = await dispatch(thunk(param as ThunkArg));
     if (thunk.fulfilled.match(res)) {
-      switch (res.payload.code) {
-        case 200:
-        case 201:
-        case 204:
+      switch (statePayloadCode(res.payload.code)) {
+        case "success":
+        case "success-none":
           return res.payload as IRes<Returned>;
-        case 400:
-        case 404:
-        case 405:
-        case 409:
-        case 460:
-        case 500:
+        case "fail":
           alert(res.payload.message);
           return { ...res.payload, content: undefined } as IRes<Returned>;
+        case "error":
         default:
-          // navigates("/");
-          alert("문제있음");
-          return res.payload as IRes<Returned>;
+          alert(
+            "문제있음 >> " +
+              res.payload.apiLink +
+              " <br/> " +
+              res.payload.message
+          );
+          return { ...res.payload, content: undefined } as IRes<Returned>;
       }
     } else if (thunk.rejected.match(res)) {
-      // alert(JSON.stringify(res));
+      alert(JSON.stringify(res));
       alert("통신실패<br/>" + res.type);
       console.log("api thunk error", res);
       throw new Error(res.error.message);
@@ -94,4 +94,40 @@ export const useAbsApi = <State extends ICommonsStore>(
 
 export function useSelectorEq<STATE, T>(fn: (state: STATE) => T): T {
   return useSelector(fn, shallowEqual);
+}
+
+export function isPayloadCode(code: number) {
+  switch (code) {
+    case 200:
+    case 201:
+    case 204:
+      return true;
+    case 400:
+    case 404:
+    case 405:
+    case 409:
+    case 460:
+    case 500:
+    default:
+      return false;
+  }
+}
+
+export function statePayloadCode(code: number) {
+  switch (code) {
+    case 200:
+    case 201:
+      return "success";
+    case 204:
+      return "success-none";
+    case 400:
+    case 404:
+    case 405:
+    case 409:
+    case 460:
+    case 500:
+      return "fail";
+    default:
+      return "error";
+  }
 }

@@ -29,9 +29,6 @@ export interface IResEditPPsa {
 export interface IDeletePPsa {
   id?: number;
 }
-export interface ISearchPpsa {
-  name: string;
-}
 
 export enum SearchKind {
   NORMAL = "normal",

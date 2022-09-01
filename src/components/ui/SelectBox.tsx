@@ -40,17 +40,24 @@ const Select2 = styled.span<{ width?: string }>`
 
 const Selection = styled.span``;
 
-const Select2Selection = styled.span<{ disable: boolean; theme: Theme }>`
+const Select2Selection = styled.span<{
+  disable: boolean;
+  theme: Theme;
+  align?: string;
+}>`
   background-color: ${props =>
     props.disable ? props.theme.colors.bgFrom : "#fff"};
+  align-items: ${props => (props.align ? props.align : "center")};
   margin-left: 0;
-  display: block;
+  display: flex;
+  width: max-content;
   cursor: pointer;
   box-sizing: border-box;
 `;
 
 const Select2Value = styled.span<{
   active: boolean;
+  error?: boolean;
   selected: boolean;
   theme: Theme;
   border?: string;
@@ -58,23 +65,27 @@ const Select2Value = styled.span<{
   line?: string;
   padLeft?: string;
   padRight?: string;
+  width?: string;
+  height?: string;
 }>`
   border: ${props =>
     props.border
       ? props.border
-      : `1px solid ${
+      : `${
           props.active
             ? props.theme.colors.borderFocus
             : props.theme.colors.borderPrimary
         }`};
   display: block;
-  border-radius: ${props => (props.active ? "4px 4px 0 0" : "4px")};
-  width: 100%;
-  height: 100%;
+  border-radius: ${props => (props.active ? "4px 4px 0 0" : "0px")};
+  width: ${props => (props.width ? props.width : "100%")};
+  height: ${props => (props.height ? props.height : "100%")};
   padding-right: ${props => (props.padRight ? props.padRight : "30px")};
   line-height: ${props => (props.line ? props.line : "33px")};
   color: ${props =>
-    props.selected
+    props.error
+      ? props.theme.colors.error
+      : props.selected
       ? props.theme.colors.fontPrimary
       : props.theme.colors.fontDisabled};
   padding-left: ${props => (props.padLeft ? props.padLeft : "8px")};
@@ -90,7 +101,6 @@ const Select2Arrow = styled.div<{
   width?: string;
   backPosition?: string;
 }>`
-  position: absolute;
   top: ${props => (props.top ? props.top : "1px")};
   right: ${props => (props.right ? props.right : "1px")};
   width: ${props => (props.width ? props.width : "30px")};
@@ -99,7 +109,7 @@ const Select2Arrow = styled.div<{
       `url(${
         props.dropBackground
           ? props.dropBackground
-          : "/images/icon/dropdown_focus.svg"
+          : "/images/icon/dropdown_small.svg"
       })`}
     no-repeat 2px center;
   ${props =>
@@ -107,7 +117,7 @@ const Select2Arrow = styled.div<{
       ? css`
           background-position: ${props.backPosition
             ? props.backPosition
-            : "7px center"};
+            : "12px center"};
           transform: rotate(180deg);
         `
       : ""}
@@ -215,6 +225,8 @@ export interface ISelectBoxProps<T> {
   placeholder?: string;
   dropStyle?: boolean;
   dropStyle2?: boolean;
+  listDropStyle?: boolean;
+  error?: boolean;
   change?: (
     selected: number | undefined
   ) => Promise<void> | void | Promise<number> | number;
@@ -232,7 +244,7 @@ export interface ISelectBoxProps<T> {
 
 const SelectBox = forwardRef(
   (props: ISelectBoxProps<any>, ref): JSX.Element => {
-    const size = props.size || Size.XMD;
+    const size = props.size || Size.XS;
     const placeholder = props.placeholder || "선택";
     const disable = props.disable || false;
     const search = props.search || false;
@@ -428,137 +440,86 @@ const SelectBox = forwardRef(
                   ""
                 )}
                 <Select2Value
+                  style={
+                    props.listDropStyle
+                      ? { fontSize: "12px" }
+                      : { fontSize: "10px" }
+                  }
                   border="0px"
-                  fSize="10px"
                   padLeft="0px"
                   padRight="0px"
                   line="0px"
+                  width="auto"
+                  height="0"
                   active={isActive}
+                  error={props.error}
                   selected={selectedIdx !== undefined}
                 >
                   {selectedValue()}
-                  {/* {defaultValue} */}
                 </Select2Value>
-                {props.dropStyle2 ? (
-                  <Select2Arrow
-                    style={{ marginLeft: "5px" }}
-                    dropBackground="/images/icon/dropdown_small.svg"
-                    right="0"
-                    height="5px"
-                    top="-3px"
-                    width="25px"
-                    backPosition="18px"
-                    active={isActive}
-                  ></Select2Arrow>
-                ) : (
-                  <Select2Arrow
-                    style={{ marginLeft: "5px" }}
-                    dropBackground="/images/icon/dropdown_small.svg"
-                    right="0"
-                    height="5px"
-                    top="-3px"
-                    width="31px"
-                    backPosition="24px"
-                    active={isActive}
-                  ></Select2Arrow>
-                )}
+                <Select2Arrow
+                  style={
+                    props.dropStyle2
+                      ? {
+                          backgroundPosition: "7px",
+                          width: "21px",
+                        }
+                      : {
+                          backgroundPosition: "10px",
+                          width: "25px",
+                        }
+                  }
+                  dropBackground="/images/icon/dropdown_small.svg"
+                  right="0"
+                  height="5px"
+                  backPosition="0px"
+                  width="0px"
+                  top="-3px"
+                  active={isActive}
+                ></Select2Arrow>
               </Select2Selection>
             </Selection>
             {isActive ? (
-              props.dropStyle2 ? (
-                <DropDownWapper width="80px" top="13px">
-                  {search ? (
-                    <SelectSearch ref={selectSearchRef}>
-                      <InputText
-                        type="text"
-                        change={searchHandler}
-                        value={searchValue}
-                        placeholder="검색어 입력"
-                      />
-                    </SelectSearch>
-                  ) : (
-                    ""
+              <DropDownWapper
+                style={
+                  props.dropStyle2
+                    ? { width: "85px" }
+                    : props.listDropStyle
+                    ? { width: "140px" }
+                    : {}
+                }
+                width="60px"
+                top="13px"
+              >
+                {search ? (
+                  <SelectSearch ref={selectSearchRef}>
+                    <InputText
+                      type="text"
+                      change={searchHandler}
+                      value={searchValue}
+                      placeholder="검색어 입력"
+                    />
+                  </SelectSearch>
+                ) : (
+                  ""
+                )}
+                <OptionWrapper>
+                  {props.data?.map((item, idx) =>
+                    searchReg.test(getText(item)) ? (
+                      <OptionItem
+                        key={idx}
+                        value={getText(item)}
+                        active={selectedIdx === idx}
+                        onClick={changeSelected.bind(null, idx)}
+                      >
+                        {getText(item)}
+                      </OptionItem>
+                    ) : (
+                      ""
+                    )
                   )}
-                  <OptionWrapper>
-                    {props.data?.map((item, idx) =>
-                      searchReg.test(getText(item)) ? (
-                        <OptionItem
-                          key={idx}
-                          value={getValue(item)}
-                          active={selectedIdx === idx}
-                          onClick={changeSelected.bind(null, idx)}
-                        >
-                          {getText(item)}
-                        </OptionItem>
-                      ) : (
-                        ""
-                      )
-                    )}
-                  </OptionWrapper>
-                </DropDownWapper>
-              ) : props.dropStyle ? (
-                <DropDownWapper width="60px" top="13px">
-                  {search ? (
-                    <SelectSearch ref={selectSearchRef}>
-                      <InputText
-                        type="text"
-                        change={searchHandler}
-                        value={searchValue}
-                        placeholder="검색어 입력"
-                      />
-                    </SelectSearch>
-                  ) : (
-                    ""
-                  )}
-                  <OptionWrapper>
-                    {props.data?.map((item, idx) =>
-                      searchReg.test(getText(item)) ? (
-                        <OptionItem
-                          key={idx}
-                          value={getText(item)}
-                          active={selectedIdx === idx}
-                          onClick={changeSelected.bind(null, idx)}
-                        >
-                          {getText(item)}
-                        </OptionItem>
-                      ) : (
-                        ""
-                      )
-                    )}
-                  </OptionWrapper>
-                </DropDownWapper>
-              ) : (
-                <DropDownWapper>
-                  {search ? (
-                    <SelectSearch ref={selectSearchRef}>
-                      <InputText
-                        type="text"
-                        change={searchHandler}
-                        value={searchValue}
-                        placeholder="검색어 입력"
-                      />
-                    </SelectSearch>
-                  ) : (
-                    ""
-                  )}
-                  <OptionWrapper>
-                    {props.data?.map((item, idx) =>
-                      searchReg.test(getText(item)) ? (
-                        <OptionItem
-                          key={idx}
-                          value={getText(item)}
-                          active={selectedIdx === idx}
-                          onClick={changeSelected.bind(null, idx)}
-                        >
-                          {getText(item)}
-                        </OptionItem>
-                      ) : (
-                        ""
-                      )
-                    )}
-                  </OptionWrapper>
-                </DropDownWapper>
-              )
+                </OptionWrapper>
+              </DropDownWapper>
             ) : (
               ""
             )}
@@ -586,7 +547,9 @@ const SelectBox = forwardRef(
               </Select2Selection>
             </Selection>
             {isActive ? (
-              <DropDownWapper>
+              <DropDownWapper
+                style={props.listDropStyle ? { width: "100px" } : {}}
+              >
                 {search ? (
                   <SelectSearch ref={selectSearchRef}>
                     <InputText
@@ -657,8 +620,8 @@ export function UiSelectBox<T>(props: IUiSelectBoxProps<T>): JSX.Element {
     <SelectBox
       {...props}
       select={selectValue}
-      change={changeValue}
-      changeId={changeValue}
+      change={changeValue as (value?: number, keyname?: string) => void}
+      changeId={changeValue as (value?: string, keyname?: string) => void}
     />
   );
 }

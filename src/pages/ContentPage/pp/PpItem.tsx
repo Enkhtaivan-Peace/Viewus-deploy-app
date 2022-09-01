@@ -1,16 +1,15 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import { CusText } from "components/ui/typography";
-import { IconBtn, Item, Position, Wrapper } from "styles/components";
+import { IconBtn, Item, Position } from "styles/components";
 import styled from "styled-components";
 import Button from "components/ui/Button";
 import {
   ButtonType,
   ButtonIcon,
-  ButtonColor,
   ButtonSize,
+  ListType,
 } from "components/ComponentsType";
 import useContent from "../store/contentHook";
-import { ListType } from "./PpList";
 import Switch from "components/ui/switch/switch";
 interface IPpItem {
   listId: number;
@@ -37,6 +36,11 @@ const OneItem = styled.div`
     border-bottom: none;
   }
 `;
+const BindedCountAndText = styled.div`
+  width: 20px;
+  display: flex;
+  justify-content: flex-end;
+`;
 const PpItem: FC<IPpItem> = ({
   listId,
   id,
@@ -47,15 +51,17 @@ const PpItem: FC<IPpItem> = ({
   listType,
   handleChecked,
 }) => {
-  const { clickPpsa, importPPToSlot } = useContent();
+  const { clickPpsa, importContentSlot } = useContent();
 
   const handleClick = () => {
     switch (listType) {
       case ListType.NORMAL:
         clickPpsa(id);
+        clickActiveId(id);
         break;
       case ListType.SINGLECLICKED:
-        importPPToSlot(id);
+        importContentSlot(id);
+        clickActiveId(id);
     }
   };
   const classNames = (activeId: number, listType: string): string => {
@@ -85,7 +91,9 @@ const PpItem: FC<IPpItem> = ({
             btnSize={ButtonSize.XS}
           />
         </IconBtn>
-        <CusText text={binded_pp_count + ""} />
+        <BindedCountAndText>
+          <CusText text={binded_pp_count === 0 ? "-" : binded_pp_count + ""} />
+        </BindedCountAndText>
       </>
     );
   };

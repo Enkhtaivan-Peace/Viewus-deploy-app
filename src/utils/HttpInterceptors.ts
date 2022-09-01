@@ -5,7 +5,6 @@ import { getLocal } from "../commons/storage/storageHook";
 Http.interceptors.request.use(
   async axiosconfig => {
     const token = await getLocal(LocalName.TOKEN);
-    console.log("Httpinterceptors", token);
     if (axiosconfig.headers && !!token) {
       axiosconfig.headers.Authorization = token;
     }

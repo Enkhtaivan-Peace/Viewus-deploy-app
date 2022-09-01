@@ -1,20 +1,30 @@
 import useInput, { IUseChangeParam, IUseInput } from "commons/hook/useInput";
 import { useInputText } from "commons/ui/useUihook";
 import { IValid, useValid } from "commons/ui/useValid";
-import React, { RefObject, useEffect, useMemo, useState } from "react";
+import React, {
+  FormEvent,
+  RefObject,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { Input } from "styles/components";
+import { useSelector } from "react-redux";
 
 interface IProps extends React.InputHTMLAttributes<HTMLInputElement> {
   id?: string;
   type?: string;
   placeholder?: string;
-  value?: string;
+  value?: string | undefined;
   inputSize?: string;
   target?: RefObject<HTMLInputElement>;
   refTarget?: RefObject<HTMLInputElement>;
   change?: (value: string, id?: string) => void;
   next?: (value: string) => void;
-  small?: boolean;
+  styleType?: string;
+  shape?: string;
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  onInput?: React.ChangeEventHandler<HTMLInputElement>;
 }
 
 // TODO: InputText type에 text 디폴트로 설정 필요
@@ -65,14 +75,16 @@ function InputText(props: IProps): JSX.Element {
       placeholder={inputobj.placeholder}
       value={inputobj.value}
       onChange={inputobj.onChange}
-      onBlur={inputobj.onBlur}
+      onBlur={props.onBlur ? props.onBlur : inputobj.onBlur}
       className={props.className}
       onKeyPress={inputobj.onKeyPress}
       readOnly={props.readOnly}
       inputSize={props.inputSize}
       maxLength={props.maxLength}
       onWheel={e => e.currentTarget.blur()}
-      small={props.small}
+      styleType={props.styleType}
+      shape={props.shape}
+      onInput={props.onInput}
     />
   );
 }
@@ -121,6 +133,7 @@ export function ValidInputText(props: IValidProps): JSX.Element {
       className={props.className}
       change={changeValue}
       value={props.value}
+      onChange={props.onChange}
     />
   );
 }
@@ -133,11 +146,13 @@ interface IUiProps extends React.InputHTMLAttributes<HTMLInputElement> {
   refTarget?: RefObject<HTMLInputElement>;
   inputSize?: string;
   valid: IValid<string>;
+  onBlur?: (event: FormEvent) => boolean;
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  onInput?: (e: FormEvent) => void;
 }
 
 export function UiInputText(props: IUiProps): JSX.Element {
   const { inputTextValue, changeValue } = useInputText(props.id, props.valid);
-
   return (
     <InputText
       id={props.id}
@@ -151,7 +166,10 @@ export function UiInputText(props: IUiProps): JSX.Element {
       maxLength={props.maxLength}
       className={props.className}
       change={changeValue}
-      value={inputTextValue ? inputTextValue : ""}
+      value={inputTextValue ? inputTextValue : undefined}
+      onBlur={props.onBlur}
+      onChange={props.onChange}
+      onInput={props.onInput}
     />
   );
 }

@@ -5,6 +5,8 @@ import Button from "components/ui/Button";
 import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
 import { Wrapper, Title, Position, WhiteLayer } from "styles/components";
 import DisplayCustomers from "./DisplayCustomers";
+import { CusText } from "components/ui/typography";
+import { FontFamilyKIND } from "components/ComponentsType";
 
 function CustomersPage(): JSX.Element {
   const navigate = useNavigate();
@@ -13,11 +15,13 @@ function CustomersPage(): JSX.Element {
   return (
     <WhiteLayer padding="10px">
       <Wrapper column>
-        <Wrapper padding="40px 52px 12px 45px" borderB="1px solid #e0e0e0">
-          <Position yAxis="space-between" width="100%">
-            <Title size="lg" weight="medium">
-              {checkPageName(pageName)}
-            </Title>
+        <Wrapper padding="30px 45px 15px" borderB>
+          <Position yAxis="space-between" widthFull>
+            <CusText
+              text={checkPageName(pageName)}
+              size="xl"
+              font={FontFamilyKIND.BOLD}
+            />
             <Button
               kinds={ButtonType.NORMAL}
               btnSize={ButtonSize.CUSTOMER}

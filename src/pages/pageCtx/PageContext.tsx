@@ -14,19 +14,23 @@ interface PageProviderProps {
 
 const defaultStates: IPageContext = {
   page: 0,
-  length: 10,
+  length: 30,
 };
 
 const PageContext = createContext<IPageContext>(defaultStates);
 
 const PageProvider: FC<PageProviderProps> = ({ children }) => {
   const [page, setPage] = useState<number>(0);
-  const [length, updateLength] = useState<number>(10);
+  const [length, updateLength] = useState<number>(30);
+  const [customerLength, updateCustomerLength] = useState<number>(18);
   const [shouldUpdate, updateShouldUpdate] = useState<boolean>(false);
   const [checkedList, updateCheckedList] = useState<ICheckedItem[]>([]);
 
   const setLength = (val: number) => {
     updateLength(prev => prev + val);
+  };
+  const setCustomerLength = (val: number) => {
+    updateCustomerLength(prev => prev + val);
   };
   const setShouldUpdate = () => {
     updateShouldUpdate(prev => !prev);
@@ -54,6 +58,8 @@ const PageProvider: FC<PageProviderProps> = ({ children }) => {
         setShouldUpdate,
         checkedList,
         setCheckedList,
+        customerLength,
+        setCustomerLength,
       }}
     >
       {children}

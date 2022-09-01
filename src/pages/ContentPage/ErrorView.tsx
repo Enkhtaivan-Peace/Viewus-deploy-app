@@ -1,17 +1,23 @@
 import React, { FC } from "react";
-import { Position } from "styles/components";
 import styled from "styled-components";
+import { CusText } from "components/ui/typography";
 interface IErrorView {
   mt?: number;
+  first?: boolean;
+  last?: boolean;
+  text?: string;
 }
-const ErrorContainer = styled.div<{ mt?: number }>`
-  height: 100%;
-  margin-top: ${props => (props.mt ? props.mt : "0")}px;
+const ErrorContainer = styled.div<{ mt?: number; first?: boolean }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: ${props => (props.first ? "calc(100vh - 81px)" : "100vh")};
+  margin-top: ${props => (props.first ? "-45px" : "0")};
 `;
-const ErrorView: FC<IErrorView> = ({ mt }): JSX.Element => {
+const ErrorView: FC<IErrorView> = ({ mt, first, text }): JSX.Element => {
   return (
-    <ErrorContainer mt={mt}>
-      <Position heightFull>선택한 정보가 없습니다.</Position>
+    <ErrorContainer mt={mt} first={first}>
+      <CusText text={text ? text : "선택한 정보가 없습니다."} color="#BDBDBD" />
     </ErrorContainer>
   );
 };

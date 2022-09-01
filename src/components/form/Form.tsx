@@ -10,6 +10,7 @@ import {
 import LoginForm from "./LoginForm";
 import GeneralForm from "./GeneralForm";
 const Form: FC<FormProps> = ({
+  backUrl,
   fields,
   login,
   edit,
@@ -63,6 +64,7 @@ const Form: FC<FormProps> = ({
   }
   return (
     <GeneralForm
+      backUrl={backUrl}
       fields={fields}
       register={register}
       handleSubmit={handleSubmit}

@@ -10,6 +10,10 @@ import {
   FlexAlighItem,
   FlexJustifyContent,
   Padding,
+  InputPadding,
+  InputFontSize,
+  InputBorder,
+  InputBorderRadius,
 } from "styles/styleds";
 import { DirectionType } from "components/ComponentsType";
 
@@ -63,13 +67,14 @@ export const Text = styled.p<{
   mgTop?: number;
   mgRight?: number;
   mgLeft?: number;
+  truncate?: boolean;
+  width?: string;
 }>`
   ${FontFamily};
   ${TextSize};
   ${TextAlign}
-  font-family: ${props => props.theme.fontFamily.title};
-  font-weight: ${props => (props.weight ? props.weight : "0")};
-  white-space: pre-line;
+  white-space: ${props =>
+    props.truncate ? "nowrap" + " !important" : "pre-line"};
   color: ${props => {
     switch (props.color) {
       case "positive":
@@ -102,6 +107,7 @@ export const Text = styled.p<{
       : props.mgRight}px;
   margin-left: ${props =>
     props.mgLeft === undefined ? 0 : props.mgTop === 0 ? 0 : props.mgLeft}px;
+  width: ${props => (props.width ? props.width : "auto")};
 `;
 
 /**
@@ -305,14 +311,16 @@ export const Input = styled.input<{
   inputSize?: string;
   padding?: string;
   borderR?: number;
-  pr?: number;
-  small?: boolean;
+  fontSize?: number;
+  styleType?: string;
+  shape?: string;
 }>`
-  width: -webkit-fill-available;
-  height: ${(props => props.small && "20px") || "auto"};
-  padding: ${props => (props.small ? "0 10px" : "5px")};
-  border: none;
-  border-radius: 4px;
+  width: ${props => (props.inputSize ? props.inputSize : "100%")};
+  ${InputPadding}
+  ${InputFontSize}
+  ${InputBorder}
+  ${InputBorderRadius}
+  color: var(--font-primary);
 `;
 
 export const ListWrapper = styled.section`
@@ -449,10 +457,15 @@ export const Wrapper = styled.div<{
   grid?: boolean;
   col?: number;
   bg?: string;
-  borderB?: string;
+  borderB?: boolean;
   width?: string;
   minWidth?: string;
   heightFull?: boolean;
+  resMt?: boolean;
+  calcHeight?: boolean;
+  overflow?: "visible" | "hidden" | "auto" | "scroll";
+  heightScreen?: boolean;
+  minus?: number;
 }>`
   display: ${props => (props.grid ? "grid" : "flex")};
   position: relative;
@@ -461,20 +474,30 @@ export const Wrapper = styled.div<{
   flex-direction: ${props => (!props.grid && props.column ? "column" : "row")};
   width: ${props => (props.width ? props.width : "100%")};
   min-width: ${props => (props.minWidth ? props.minWidth : props.width)};
-  height: ${props => (props.heightFull ? "100%" : "auto")};
+  height: ${props =>
+    props.heightScreen
+      ? `calc(100vh - ${props.minus ? 47 + props.minus + "px" : "47px"})`
+      : props.heightFull
+      ? "100%"
+      : "auto"};
   grid-template-columns: ${props =>
     props.grid && `repeat(${props.col ? props.col : "3"}, 1fr)`};
   gap: ${props => (props.gap ? props.gap : "0px")};
   padding: ${props => (props.padding ? props.padding : "0")};
   margin: ${props => (props.margin ? props.margin : "0")};
+  margin-top: ${props => (props.resMt ? "5" : "0")}px;
   background: ${props => (props.bg ? props.bg : "transparent")};
-  border-bottom: ${props => (props.borderB ? props.borderB : "none")};
+  border-bottom: ${props => (props.borderB ? "1px solid #e0e0e0" : "none")};
+  overflow: ${props => (props.overflow ? props.overflow : "")};
 
   @media (max-width: 1430px) {
     grid-template-columns: repeat(2, 1fr);
   }
   @media (max-width: 920px) {
     width: 100%;
+  }
+  @media (min-width: 920px) {
+    margin-top: 0;
   }
 `;
 
@@ -504,24 +527,25 @@ export const WhiteLayer = styled.div<{
   width?: string;
 }>`
   height: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 47px);
   width: ${props => (props.width ? props.width : "100%")};
   padding: ${props => (props.padding ? props.padding : "0")};
   background-color: var(--primary);
+  overflow: hidden;
 `;
 
 export const Position = styled.div<{
   xAxis?: string;
   yAxis?: string;
-  width?: string;
   gap?: string;
   margin?: string;
+  widthFull?: boolean;
   heightFull?: boolean;
 }>`
   display: flex;
   justify-content: ${props => (props.yAxis ? props.yAxis : "center")};
   align-items: ${props => (props.xAxis ? props.xAxis : "center")};
-  width: ${props => (props.width ? props.width : "auto")};
+  width: ${props => (props.widthFull ? "100%" : "auto")};
   gap: ${props => (props.gap ? props.gap : "0px")};
   margin: ${props => (props.margin ? props.margin : "0")};
   height: ${props => (props.heightFull ? "100%" : "auto")};
@@ -590,7 +614,7 @@ export const IconBtn = styled.div<{
   width: ${props => (props.width ? props.width : "0px")};
   margin-left: ${props => (props.ml ? props.ml : "0")};
   margin-right: ${props => (props.mr ? props.mr : "0")};
-  margin-bottom: ${props => (props.small ? "-4" : "0")}px;
+  margin-bottom: ${props => (props.small ? "-5" : "0")}px;
   cursor: pointer;
   button {
     margin: 0;
@@ -598,5 +622,20 @@ export const IconBtn = styled.div<{
     border: none;
     outline: none;
     background: none;
+  }
+`;
+export const PanelContainer = styled.div<{
+  mr?: boolean;
+  ml?: boolean;
+  first?: boolean;
+}>`
+  width: 100%;
+  height: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  overflow: auto;
+  @media (min-width: 920px) {
+    margin-left: ${props => (props.ml ? "5" : "0")}px;
+    margin-right: ${props => (props.mr ? "5" : "0")}px;
   }
 `;

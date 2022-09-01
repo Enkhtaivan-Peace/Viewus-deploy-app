@@ -2,7 +2,7 @@
 import React, { FC, useMemo } from "react";
 import styled from "styled-components";
 import {
-  IResSlotContentList,
+  IResSlotContent,
   SortDirection,
 } from "../../pages/ContentPage/store/contentVo";
 import { IconBtn, Position, Text } from "styles/components";
@@ -18,7 +18,10 @@ import CheckBox, { CheckBoxType } from "../ui/CheckBox";
 import SortButton from "../ui/SortButton";
 import SVG from "../../styles/svgIcon";
 import useContent from "pages/ContentPage/store/contentHook";
-const Item = styled.div`
+import { CusText } from "components/ui/typography";
+const Item = styled.div<{
+  error?: boolean;
+}>`
   position: relative;
   height: 60px;
   width: 100%;
@@ -26,7 +29,8 @@ const Item = styled.div`
   padding: 5px 20px 5px 11px;
   border-radius: 1px;
   border-bottom: solid 1px #e0e0e0;
-  background-color: white;
+  background-color: ${props =>
+    props.error ? "rgba(255, 0, 0, .15)" : "white"};
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -62,10 +66,10 @@ const TextWrapper = styled.div`
   justify-content: space-between;
 `;
 
-const TextEllipsis = styled.p`
+const TextEllipsis = styled.p<{ white?: string }>`
   font-size: 8px;
   font-weight: 500;
-  white-space: nowrap;
+  white-space: ${props => (props.white ? props.white : "nowrap")};
   text-overflow: ellipsis;
   color: var(--fontPrimary);
   font-stretch: normal;
@@ -84,9 +88,10 @@ export enum ContentType {
   Edit = "edit",
   Share = "share",
 }
-interface IContentItemProps extends IResSlotContentList {
+interface IContentItemProps extends IResSlotContent {
   state: "view" | "edit" | "share";
   index?: number;
+  hasExtraItems?: boolean;
 }
 
 const ContentItem: FC<IContentItemProps> = ({
@@ -94,10 +99,11 @@ const ContentItem: FC<IContentItemProps> = ({
   thumbnail,
   title,
   content_date,
-  pp_id,
   content_id,
   state,
   use_flag,
+  hasExtraItems,
+  pp_name,
 }) => {
   const { shareContent, deleteContent, changeContentSort } = useContent();
   const formattedDate = useMemo(
@@ -122,7 +128,7 @@ const ContentItem: FC<IContentItemProps> = ({
   };
 
   return (
-    <Item>
+    <Item error={hasExtraItems}>
       {state === ContentType.Share ? (
         <CheckBox
           type={CheckBoxType.Round}
@@ -132,16 +138,20 @@ const ContentItem: FC<IContentItemProps> = ({
         />
       ) : (
         <Number>
-          <Text size={"sm"}>{index}</Text>
+          <CusText size="sm" text={index + ""} />
         </Number>
       )}
-      <Thumbnail src={thumbnail} />
+      <Thumbnail alt={thumbnail} src={thumbnail} />
       <TextWrapper>
-        <TextEllipsis>{title}</TextEllipsis>
+        {state === ContentType.Share ? (
+          <TextEllipsis white="normal">{title}</TextEllipsis>
+        ) : (
+          <TextEllipsis>{title}</TextEllipsis>
+        )}
         <Position yAxis={"left"} margin={"6px 0px"}>
           <TvIcon />
           <Text size={"sm"} mgTop={4}>
-            {pp_id}
+            {pp_name}
             <Divider>|</Divider>
             PP 전체 카테고리
             <Divider>|</Divider>
@@ -166,7 +176,7 @@ const ContentItem: FC<IContentItemProps> = ({
         <Position>
           <IconBtn width={"46px"}>
             <Button
-              kinds={ButtonType.NORMAL}
+              kinds={ButtonType.BORDER}
               iconPosition="center"
               color={ButtonColor.WHITE}
               iconName={ButtonIcon.DEL}

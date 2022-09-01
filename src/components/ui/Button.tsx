@@ -187,15 +187,11 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
       `;
     case ButtonSize.CUSTOMER:
       return css`
-        width: 70px;
-        height: 23px;
+        width: auto;
+        min-width: 70px;
+        padding: 4px 0;
+        font-size: 10px;
         border-radius: 2px;
-        font-family: Inter;
-        font-size: 8px;
-        font-weight: 500;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: normal;
         text-align: center;
         color: #ffff;
       `;
@@ -249,15 +245,12 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
       `;
     case ButtonSize.CONTENT:
       return css`
-        width: 70px;
-        height: 23px;
+        width: auto;
+        min-width: 70px;
+        padding: 4px 0;
         border-radius: 2px;
-        // border: solid 1px #c6c6c6;
-        font-family: Inter;
-        font-size: 8px;
+        font-size: 10px;
         font-weight: 500;
-        font-stretch: normal;
-        font-style: normal;
         line-height: normal;
         text-align: center;
         // color: #363636;
@@ -448,6 +441,10 @@ const BtnIcon = (
     case ButtonIcon.SHARE:
       return css`
         background-image: url(${SVG.Share(disabled)});
+      `;
+    case ButtonIcon.LIST:
+      return css`
+        background-image: url(${SVG.List(disabled)});
       `;
   }
 };

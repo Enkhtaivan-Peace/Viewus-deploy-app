@@ -1,16 +1,14 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import Http, { IRes } from "commons/Http";
 import {
-  IFetchContentSlot,
+  IFetchSlotSettings,
   IReqPostSlotContent,
   IResSaveSlotContent,
-  IResSlotContentList,
+  IResSlotContent,
   ISlotContentFetch,
   ISlotContentSearch,
-  ISortedSlotContentList,
   ICopyContentSlot,
   IBindedPPs,
-  ISwitchBindPP,
   SortDirection,
   PanelState,
 } from "./contentVo";
@@ -20,92 +18,88 @@ import { API_CONTENT, API_SLOT } from "../../../config/api";
 const name = "content";
 export interface IContentState {
   clickedPpId: number;
-  slotContentList: IResSlotContentList[];
-  allContentList: IResSlotContentList[];
-  slotContent: IFetchContentSlot[];
-  selectedSlot?: IFetchContentSlot;
+  slotContentList: IResSlotContent[];
+  allContentList: IResSlotContent[];
+  slotSettings: IFetchSlotSettings[];
+  selectedSlot?: IFetchSlotSettings;
   clickedSlotType?: string;
-  switchedList: ISwitchBindPP[];
+  switchedList: IBindedPPs[];
   addedPPList?: string | number[];
   importedPP?: string | number;
   copySlotContent?: ICopyContentSlot;
   panelState?: PanelState;
   slot_id?: number;
+  importedSlotSettings: IFetchSlotSettings[];
+  isRed: boolean;
 }
 
-export const apiFetchContent = createAppThunk<IContentState, any>(
-  `${name}/apiFetchContent`,
-  async (params, thunkApi) => {
-    const res = await Http.get<IRes<IContentState>>(`/slot/${params}`, params);
-    thunkApi.dispatch(
-      rdxFetchSlotContent({
-        value: res.data?.content as IContentState,
-      })
-    );
-    return res.data;
-  }
-);
+export const apiFetchSlotSettings = createAppThunk<
+  IFetchSlotSettings[],
+  number
+>(`${name}/apiFetchSlotSettings`, async (params, thunkApi) => {
+  const res = await Http.get<IRes<IFetchSlotSettings[]>>(`/slot/${params}`);
+  thunkApi.dispatch(rdxSetSlotSettings(res.data?.content || []));
+  return res.data;
+});
+export const apiImportContentSlot = createAppThunk<
+  IFetchSlotSettings[],
+  number
+>(`${name}/apiImportContentSlot`, async (params, thunkApi) => {
+  const res = await Http.get<IRes<IFetchSlotSettings[]>>(`/slot/${params}`);
+  thunkApi.dispatch(rdxSetImportSlotSettings(res.data?.content || []));
+  return res.data;
+});
 
 export const apiGSlotContentList = createAppThunk<
-  IResSlotContentList[],
+  IResSlotContent[],
   ISlotContentFetch
 >(`${name}/apiGSlotContentList`, async (params, thunkApi) => {
-  const res = await Http.get<IRes<IResSlotContentList[]>>(
+  const res = await Http.get<IRes<IResSlotContent[]>>(
     `${API_SLOT}${API_CONTENT}`,
     {
       params,
     }
   );
-  console.log("apiGSlotContentList", res);
   thunkApi.dispatch(rdxSetContentList(res.data.content || []));
   return res.data;
 });
 
-export const apiPostSlotContentList = createAppThunk<IReqPostSlotContent, any>(
-  `${name}/apiSortSlotContent`,
-  async (params, thunkApi) => {
-    const res = await Http.post<IRes<IReqPostSlotContent>>(
-      `${API_SLOT}${API_CONTENT}`,
-      params
-    );
-    console.log("apiPostSlotContentList: ", res);
-    return res.data;
-  }
-);
+export const apiPostSlotContentList = createAppThunk<
+  IReqPostSlotContent,
+  IReqPostSlotContent
+>(`${name}/apiSortSlotContent`, async (params, thunkApi) => {
+  const res = await Http.post<IRes<IReqPostSlotContent>>(
+    `${API_SLOT}${API_CONTENT}`,
+    params
+  );
+  return res.data;
+});
 
 export const apiSearchSlotContentList = createAppThunk<
-  IResSlotContentList[],
+  IResSlotContent[],
   ISlotContentSearch
 >(`${name}/apiGSlotContentList`, async (params, thunkApi) => {
-  const res = await Http.get<IRes<IResSlotContentList[]>>(API_CONTENT, {
+  const res = await Http.get<IRes<IResSlotContent[]>>(API_CONTENT, {
     params,
   });
-  console.log("apiSearchSlotContentList", res);
   thunkApi.dispatch(rdxSetAllContentList(res.data.content || []));
   return res.data;
 });
-export const apiSaveSlotContent = createAppThunk<IResSaveSlotContent, any>(
-  `${name}/apiSaveSlotContent`,
-  async (params, thunkApi) => {
-    const res = await Http.post<IRes<IResSaveSlotContent>>(`/slot`, {
-      params,
-    });
-    thunkApi.dispatch(rdxSaveSlotContent(params));
-    return res.data;
-  }
-);
+export const apiSaveSlotSettings = createAppThunk<
+  IResSaveSlotContent,
+  IFetchSlotSettings[]
+>(`${name}/apiSaveSlotContent`, async (params, thunkApi) => {
+  const res = await Http.post<IRes<IResSaveSlotContent>>(`/slot`, params);
+  thunkApi.dispatch(rdxSaveSlotContent());
+  console.log("apiSaveSlotSettings", res, params);
+  return res.data;
+});
 
-export const apiSlotCopy = createAppThunk<ICopyContentSlot, any>(
+export const apiSlotCopy = createAppThunk<ICopyContentSlot, string>(
   `${name}/apiSlotCopy`,
   async (params, thunkApi) => {
     const res = await Http.get<IRes<ICopyContentSlot>>(
-      `/slot/copy?pp_id=${params}`,
-      { params }
-    );
-    thunkApi.dispatch(
-      rdxCopySlotContent({
-        value: res.data?.content as ICopyContentSlot,
-      })
+      `/slot/copy?slot_id=${params}`
     );
     return res.data;
   }
@@ -119,11 +113,13 @@ const contentSlice = createSlice({
     panel2Content: undefined,
     clickedPpId: 0,
     selectedSlot: undefined,
-    slotContent: [],
+    slotSettings: [],
     slotContentList: [],
     allContentList: [],
     switchedList: [],
     slot_id: 0,
+    importedSlotSettings: [],
+    isRed: false,
   } as IContentState,
   reducers: {
     rdxClickPp(state: IContentState, action: PayloadAction<{ value: number }>) {
@@ -145,16 +141,15 @@ const contentSlice = createSlice({
     },
     rdxShowSlotContents(
       state: IContentState,
-      action: PayloadAction<IFetchContentSlot>
+      action: PayloadAction<IFetchSlotSettings>
     ) {
       state.selectedSlot = action.payload;
       state.panelState = PanelState.contents;
-      console.log("rdxShowSlotContents", action.payload);
     },
-    rdxEditSlotContents(state: IContentState, action: PayloadAction) {
+    rdxEditSlotContents(state: IContentState) {
       state.panelState = PanelState.editContents;
     },
-    rdxShowImportPP(state: IContentState, action: PayloadAction) {
+    rdxShowImportPP(state: IContentState) {
       state.panelState = PanelState.importPP;
     },
     rdxShowAddPP(
@@ -165,36 +160,36 @@ const contentSlice = createSlice({
       state.switchedList = action.payload.value;
       state.slot_id = action.payload.id;
     },
-    rdxClearPanel2(state: IContentState, action: PayloadAction) {
+    rdxClearPanel2(state: IContentState) {
       state.panelState = PanelState.slot;
     },
-    rdxClearContentEditState(state: IContentState, action: PayloadAction) {
+    rdxClearContentEditState(state: IContentState) {
       state.panelState = PanelState.contents;
     },
-    rdxFetchSlotContent(
+    rdxSetSlotSettings(
       state: IContentState,
-      action: PayloadAction<{ value: any }>
+      action: PayloadAction<IFetchSlotSettings[]>
     ) {
-      state.slotContent = action.payload.value;
+      state.slotSettings = action.payload;
     },
     rdxSetContentList(
       state: IContentState,
-      action: PayloadAction<IResSlotContentList[]>
+      action: PayloadAction<IResSlotContent[]>
     ) {
       action.payload.sort((a, b) => a.sort - b.sort);
       state.slotContentList = action.payload;
     },
     rdxSetAllContentList(
       state: IContentState,
-      action: PayloadAction<IResSlotContentList[]>
+      action: PayloadAction<IResSlotContent[]>
     ) {
       state.allContentList = action.payload;
     },
     rdxToggleSwitch(
       state: IContentState,
-      action: PayloadAction<{ value: any }>
+      action: PayloadAction<{ value: number }>
     ) {
-      state.slotContent.map(slot => {
+      state.slotSettings.map(slot => {
         if (slot.slot_id === action.payload.value) {
           if (slot.use_flag === 1) {
             slot.use_flag = 0;
@@ -204,37 +199,28 @@ const contentSlice = createSlice({
         }
       });
     },
-    rdxDelete(
+    rdxDeleteSlotBindedPp(
       state: IContentState,
       action: PayloadAction<{ slot_id: number; pp_id: number }>
     ) {
-      state.slotContent.map(el => {
+      state.slotSettings.map(el => {
         if (el.slot_id === action.payload.slot_id) {
-          el.binded_pps.map(el => {
-            if (el.pp_id === action.payload.pp_id) {
-              el.bind_crud = "delete";
-            }
+          el.binded_pps = el.binded_pps.filter(sl => {
+            if (sl.bind_id && sl.pp_id === action.payload.pp_id)
+              return (sl.bind_crud = "delete");
+            return sl.pp_id !== action.payload.pp_id;
           });
         }
       });
     },
-    rdxCopySlotContent(
-      state: IContentState,
-      action: PayloadAction<{ value: ICopyContentSlot }>
-    ) {
-      state.copySlotContent = action.payload.value;
-    },
-    rdxSaveSlotContent(
-      state: IContentState,
-      action: PayloadAction<{ value: IFetchContentSlot[] }>
-    ) {
-      state.slotContent = action.payload.value;
+    rdxSaveSlotContent(state: IContentState, action: PayloadAction) {
+      state.slotSettings;
     },
     rdxRefreshTimeChange(
       state: IContentState,
       action: PayloadAction<{ slot_id: number; newRefreshTime: number }>
     ) {
-      state.slotContent.map(slot => {
+      state.slotSettings.map(slot => {
         if (slot.slot_id === action.payload.slot_id) {
           slot.refresh_time = action.payload.newRefreshTime;
         }
@@ -244,7 +230,7 @@ const contentSlice = createSlice({
       state: IContentState,
       action: PayloadAction<{ slot_id: number; newSlotCount: number }>
     ) {
-      state.slotContent.map(slot => {
+      state.slotSettings.map(slot => {
         if (slot.slot_id === action.payload.slot_id) {
           slot.slot_count = action.payload.newSlotCount;
         }
@@ -270,8 +256,14 @@ const contentSlice = createSlice({
       for (let i = 0; i < state.slotContentList.length; i++) {
         let content = state.slotContentList[i];
         if (content.content_id === action.payload.id) {
-          console.log("rdxDeleteContent", action.payload.id, i);
           state.slotContentList.splice(i, 1);
+          break;
+        }
+      }
+      for (let i in state.allContentList) {
+        let content = state.allContentList[i];
+        if (content.content_id === action.payload.id) {
+          content.use_flag = false;
           break;
         }
       }
@@ -295,7 +287,6 @@ const contentSlice = createSlice({
             state.slotContentList[neightborIdx].sort -=
               action.payload.direction;
           }
-          console.log("sort", sort, neightborIdx);
           break;
         }
       }
@@ -310,26 +301,20 @@ const contentSlice = createSlice({
         newSlotPpCount: number;
       }>
     ) {
-      state.slotContent.map(slot => {
+      state.slotSettings.map(slot => {
         if (slot.slot_id === action.payload.slot_id) {
           slot.binded_pps.map(sl => {
             if (sl.pp_id === action.payload.slot_pp_id) {
               sl.slot_pp_count = action.payload.newSlotPpCount;
-              sl.bind_crud = "update";
+              if (sl.bind_id) sl.bind_crud = "update";
             }
           });
         }
       });
     },
-    rdxSortSlotContent(
-      state: IContentState,
-      action: PayloadAction<{ data: ISortedSlotContentList[] }>
-    ) {
-      console.log("SORT REDUX FUNCTION DOTROOS: ", action.payload.data);
-    },
     rdxSwitchedList(
       state: IContentState,
-      action: PayloadAction<{ event: boolean; data: ISwitchBindPP }>
+      action: PayloadAction<{ event: boolean; data: IBindedPPs }>
     ) {
       if (action.payload.event === true) {
         state.switchedList.push(action.payload.data);
@@ -340,11 +325,51 @@ const contentSlice = createSlice({
       }
     },
     rdxSwitchedListToPPlist(state: IContentState, action: PayloadAction) {
-      state.slotContent.map(el => {
+      state.slotSettings.map(el => {
         if (el.slot_id === state.slot_id) {
           el.binded_pps = state.switchedList;
         }
       });
+    },
+    rdxSetImportSlotSettings(
+      state: IContentState,
+      action: PayloadAction<IFetchSlotSettings[]>
+    ) {
+      state.importedSlotSettings = action.payload;
+    },
+    rdxImportSlotSettings(state: IContentState, action: PayloadAction) {
+      state.importedSlotSettings.map((importedSlot, index) => {
+        const slot = state.slotSettings[index];
+        slot.slot_type = importedSlot.slot_type;
+        slot.slot_count = importedSlot.slot_count;
+        slot.use_flag = importedSlot.use_flag;
+        slot.refresh_time = importedSlot.refresh_time;
+        const binded_pps = slot.binded_pps;
+        importedSlot.binded_pps.map(ipp => {
+          let updatePp;
+          for (let i = 0; i < binded_pps.length; i++) {
+            if (binded_pps[i].pp_id === ipp.pp_id) {
+              updatePp = binded_pps[i];
+              break;
+            }
+          }
+          if (updatePp) {
+            updatePp.slot_pp_count = ipp.slot_pp_count;
+            updatePp.bind_crud = "update";
+          } else {
+            updatePp = ipp;
+            updatePp.bind_crud = "insert";
+            updatePp.bind_id = undefined;
+            binded_pps.push(updatePp);
+          }
+        });
+      });
+    },
+    rdxIsRedChange(
+      state: IContentState,
+      action: PayloadAction<{ value: boolean }>
+    ) {
+      state.isRed = action.payload.value;
     },
   },
 });
@@ -355,10 +380,10 @@ export const {
   rdxImportPP2Slot,
   rdxEditSlotContents,
   rdxShowSlotContents,
-  rdxFetchSlotContent,
+  rdxSetSlotSettings,
   rdxSetContentList,
   rdxToggleSwitch,
-  rdxDelete,
+  rdxDeleteSlotBindedPp,
   rdxSaveSlotContent,
   rdxRefreshTimeChange,
   rdxCountChange,
@@ -367,13 +392,14 @@ export const {
   rdxClearContentEditState,
   rdxShowImportPP,
   rdxShowAddPP,
-  rdxSortSlotContent,
   rdxSetAllContentList,
   rdxShareContent,
-  rdxCopySlotContent,
   rdxSwitchedList,
   rdxDeleteContent,
   rdxChangeContentSort,
   rdxSwitchedListToPPlist,
+  rdxSetImportSlotSettings,
+  rdxImportSlotSettings,
+  rdxIsRedChange,
 } = contentSlice.actions;
 export default contentSlice.reducer;

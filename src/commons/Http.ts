@@ -26,6 +26,7 @@ const Http: AxiosInstance = axios.create({
  * 서버에서 반환되는 JSON 값 설정
  */
 export interface IRes<T> {
+  apiLink?: string;
   code: number;
   content?: T;
   message: string;

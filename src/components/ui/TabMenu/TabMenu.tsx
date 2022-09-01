@@ -5,9 +5,7 @@ import { TabWrapper } from "./style";
 import { ITabProps, ITabListProps } from "./TabMenuVO";
 import { TabProvider, useTabContext } from "./context/TabContext";
 function TabMenu(props: ITabProps): JSX.Element {
-  const { clickedTabId } = useTabContext();
-
-  console.log("clickedTabId------------------", clickedTabId);
+  // const { clickedTabId } = useTabContext();
   return (
     <TabProvider>
       <TabWrapper kinds={props.kinds ? props.kinds : TabType.TEXT}>

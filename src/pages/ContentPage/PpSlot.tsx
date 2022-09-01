@@ -51,10 +51,10 @@ const PpSlot = () => {
       )}
       <Wrapper>
         <Responsive>
-          <Wrapper width="60%" minWidth={"700px"}>
+          <Wrapper width="60%">
             <Panel1 />
           </Wrapper>
-          <Wrapper width="40%" minWidth={"600px"}>
+          <Wrapper width="40%" resMt>
             <Panel2 />
           </Wrapper>
         </Responsive>

@@ -25,6 +25,7 @@ export function useClosePopup(type: AbsPopupType | string) {
   const dispatch = useDispatch();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const close = async (state?: ButtonState, params?: any): Promise<void> => {
+    console.log(state, typeof params);
     if (callBack && typeof callBack === "function") {
       const st = state ? state : ButtonState.NO;
       if (returnData || params !== undefined) {
@@ -151,7 +152,6 @@ export function useAbsAlert<T>(
             style: { text: "확인", state: ButtonState.OK },
           },
         ],
-        // buttonComponent: buttonComponent,
         callBack: callBack,
       } as IPopupDo<string>)
     );
