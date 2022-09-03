@@ -91,6 +91,7 @@ export const Text = styled.p<{
         return `${props.color ? props.color : "var(--font-primary)"};`;
     }
   }};
+  font-weight: ${props => (props.weight ? props.weight : "500")};
   margin-bottom: ${props =>
     props.mgBottom === undefined
       ? 0
@@ -458,6 +459,7 @@ export const Wrapper = styled.div<{
   col?: number;
   bg?: string;
   borderB?: boolean;
+  borderT?: boolean;
   width?: string;
   minWidth?: string;
   heightFull?: boolean;
@@ -487,6 +489,7 @@ export const Wrapper = styled.div<{
   margin: ${props => (props.margin ? props.margin : "0")};
   margin-top: ${props => (props.resMt ? "5" : "0")}px;
   background: ${props => (props.bg ? props.bg : "transparent")};
+  border-top: ${props => (props.borderT ? "1px solid #e0e0e0" : "none")};
   border-bottom: ${props => (props.borderB ? "1px solid #e0e0e0" : "none")};
   overflow: ${props => (props.overflow ? props.overflow : "")};
 

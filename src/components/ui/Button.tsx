@@ -325,6 +325,37 @@ const BtnSize = (btnSize?: ButtonSize, thin?: boolean, ellipsis?: boolean) => {
         text-align: center;
         color: #acacac;
       `;
+    case ButtonSize.POPUP:
+      return css`
+        width: 392px;
+        height: 51px;
+        border: 0px;
+        margin: 3px 4px 0;
+        border-top: 1px solid;
+        background-color: var(--white);
+        font-family: Roboto;
+        font-size: 16px;
+        font-weight: 500;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+        color: #a1a1a1;
+      `;
+    case ButtonSize.COPY_POPUP_2:
+      return css`
+        border: 0px;
+        width: 18px;
+        height: 18px;
+        margin: -20px 0 -20px 0;
+      `;
+    case ButtonSize.COPY_POPUP:
+      return css`
+        width: 8px;
+        height: 8px;
+        margin-bottom: 3px;
+        /* opacity: 0.5; */
+      `;
   }
 };
 
@@ -446,6 +477,10 @@ const BtnIcon = (
       return css`
         background-image: url(${SVG.List(disabled)});
       `;
+    case ButtonIcon.COPY:
+      return css`
+        background-image: url(${SVG.copy(iconColor)});
+      `;
   }
 };
 
@@ -502,6 +537,13 @@ const ButtonComponent = styled.button<{
             border-color: ${BtnColor(props.color)?.disabled};
             color: ${BtnColor(props.color)?.disabled};
           }
+        `;
+      case ButtonType.NONE:
+        return css`
+          color: #a1a1a1;
+          border: none;
+          outline: none;
+          background: transparent;
         `;
     }
   }};

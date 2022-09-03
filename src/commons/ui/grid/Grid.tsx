@@ -305,7 +305,7 @@ function GridRow<Data>(props: IGridRow<Data>) {
             }_${i}`}
           >
             {props.setting?.map((hitem, hidx) =>
-              hitem.display === undefined || hitem.display === true ? (
+              hitem.display === undefined || hitem.display ? (
                 hitem.span === undefined ? (
                   hitem.tdDisplayNone ? (
                     <Fragment key={getTdKey(i, hitem.id.join("_"), hidx)}>
@@ -409,7 +409,9 @@ function Grid<
           <caption>testFix</caption>
           <colgroup>
             {props.setting?.map((item, idx) => {
-              return <col key={idx} style={{ width: item.width }}></col>;
+              if (item.display === undefined || item.display) {
+                return <col key={idx} style={{ width: item.width }}></col>;
+              }
             })}
           </colgroup>
           <thead>
@@ -435,13 +437,15 @@ function Grid<
                       );
                     }
                   default:
-                    return (
-                      <th
-                        key={idx + 1}
-                        scope="col"
-                        dangerouslySetInnerHTML={{ __html: item.header }}
-                      />
-                    );
+                    if (item.display === undefined || item.display) {
+                      return (
+                        <th
+                          key={idx + 1}
+                          scope="col"
+                          dangerouslySetInnerHTML={{ __html: item.header }}
+                        />
+                      );
+                    }
                 }
               })}
             </tr>
@@ -454,7 +458,9 @@ function Grid<
           <caption>test</caption>
           <colgroup>
             {props.setting?.map((item, idx) => {
-              return <col key={idx} style={{ width: item.width }}></col>;
+              if (item.display === undefined || item.display) {
+                return <col key={idx} style={{ width: item.width }}></col>;
+              }
             })}
           </colgroup>
           <thead>
@@ -483,13 +489,17 @@ function Grid<
                             );
                           }
                         default:
-                          return (
-                            <th
-                              key={idx}
-                              scope="col"
-                              dangerouslySetInnerHTML={{ __html: item.header }}
-                            />
-                          );
+                          if (item.display === undefined || item.display) {
+                            return (
+                              <th
+                                key={idx}
+                                scope="col"
+                                dangerouslySetInnerHTML={{
+                                  __html: item.header,
+                                }}
+                              />
+                            );
+                          }
                       }
                     } else {
                       const Component = item.headerElement;

@@ -8,8 +8,8 @@ import ErrorView from "../ErrorView";
 import { PanelContainer } from "styles/components";
 
 interface IRenderDataList {
-  data: any;
-  listType: any;
+  data: IResPPsa[];
+  listType: string;
 }
 const RenderDataList: FC<IRenderDataList> = ({
   data,
@@ -17,20 +17,38 @@ const RenderDataList: FC<IRenderDataList> = ({
 }): JSX.Element => {
   const { setCheckedList } = usePageContext();
   const [activeId, setActiveId] = useState<number>(0);
-  return data?.length > 0 ? (
-    data?.map((item: IResPPsa, idx: number) => (
-      <PpItem
-        key={idx}
-        activeId={activeId}
-        clickActiveId={setActiveId}
-        handleChecked={setCheckedList}
-        {...item}
-        listId={idx + 1}
-        listType={listType}
-      />
-    ))
-  ) : (
-    <ErrorView first text="등록된 정보가 없습니다." />
+
+  function checkPPCount(item: IResPPsa) {
+    return item.binded_pp_count > 0;
+  }
+
+  const filteredDataList = (listType: string): IResPPsa[] => {
+    if (listType === ListType.SINGLECLICKED) {
+      const filteredList = data?.length > 0 && data.filter(checkPPCount);
+      return filteredList as IResPPsa[];
+    }
+    return data;
+  };
+  const realDataList = filteredDataList(listType);
+
+  return (
+    <>
+      {realDataList ? (
+        realDataList?.map((item: IResPPsa, idx: number) => (
+          <PpItem
+            key={idx}
+            activeId={activeId}
+            clickActiveId={setActiveId}
+            handleChecked={setCheckedList}
+            {...item}
+            listId={idx + 1}
+            listType={listType}
+          />
+        ))
+      ) : (
+        <ErrorView first text="등록된 정보가 없습니다." />
+      )}
+    </>
   );
 };
 

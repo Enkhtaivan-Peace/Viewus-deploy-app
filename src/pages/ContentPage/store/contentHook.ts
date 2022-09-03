@@ -73,7 +73,7 @@ export interface IUseContentReturn extends IContentState {
   showPPToP2: () => Promise<void>;
   showSlotContents: (slot: IFetchSlotSettings) => Promise<void>;
   shareContent: (id: number) => Promise<void>;
-  copyContentSlot: (data: string) => Promise<ICopyContentSlot>;
+  copyContentSlot: (slot_id: number) => Promise<ICopyContentSlot>;
   deleteContent: (id: number) => Promise<void>;
   changeContentSort: (id: number, direction: SortDirection) => Promise<void>;
   switchedListToPPList: () => Promise<void>;
@@ -137,8 +137,8 @@ const useContent = () => {
   const showPPSwitchToP2 = (value: IBindedPPs[], id: number) => {
     dispatch(rdxShowAddPP({ value: value, id: id }));
   };
-  const copyContentSlot = async (data: string) => {
-    const resCode = await apiResult(apiSlotCopy, data);
+  const copyContentSlot = async (slot_id: number) => {
+    const resCode = await apiResult(apiSlotCopy, slot_id);
     return resCode?.content;
   };
 

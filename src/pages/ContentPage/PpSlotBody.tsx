@@ -1,14 +1,17 @@
 /* eslint-disable react/jsx-key */
 import { useEffect } from "react";
-import { useSelector } from "react-redux";
 import useContent from "./store/contentHook";
 import Panel1Header from "./Panel1/Panel1Header";
 import { ButtonColor, ButtonSize } from "components/ComponentsType";
 import Button from "components/ui/Button";
-import { useGridPopup } from "components/popup/popupHook";
+import {
+  useCopyPopup,
+  useScriptPopup,
+  useGridPopup,
+  useIconPopup,
+} from "components/popup/popupHook";
 import Switch from "components/ui/switch/switch";
 import PpSlotSwitch from "./PpSlotSwitch";
-import { State } from "store";
 import copy from "copy-to-clipboard";
 import {
   Divider,
@@ -48,13 +51,14 @@ const PpSlotBody = () => {
     copyContentSlot,
   } = useContent();
   const { GridPopup } = useGridPopup();
-  const fetchData = async (url: string) => {
-    const res = await copyContentSlot(url);
+  const { showCopyPopup } = useCopyPopup();
+  const fetchSlotScript = async (slot_id: number) => {
+    const res = await copyContentSlot(slot_id);
     return res;
   };
 
-  const handlePopup = async (url: string) => {
-    const data = await fetchData(url);
+  const handleCopyScript = async (slot_id: number, slot_name: string) => {
+    const data = await fetchSlotScript(slot_id);
     const copyPpScript = async (state: PopupCallBackParam) => {
       if (state === ButtonState.OK) {
         const copyScript = await copy(`${data?.script_dom}`);
@@ -65,9 +69,10 @@ const PpSlotBody = () => {
       const ppBind = (data.binded_pps || []).map(pps => pps.pp_name);
       const pp_title =
         pplist?.length > 0 ? pplist[clickedPpId - 1]?.name : null;
-      GridPopup(
-        `${ppBind} :::<<<>>>::: ${data?.script_dom}`,
-        `${pp_title}`,
+      showCopyPopup(
+        `[${slotTypeName(slot_name)}] 스크립트`,
+        ppBind,
+        data?.script_dom,
         copyPpScript
       );
     } else {
@@ -99,7 +104,9 @@ const PpSlotBody = () => {
                         text="스크립트 복사"
                         btnSize={ButtonSize.CONTENT_PP}
                         color={ButtonColor.WHITE}
-                        onClick={() => handlePopup(`${slot.slot_id}`)}
+                        onClick={() =>
+                          handleCopyScript(slot.slot_id, slot.slot_type)
+                        }
                       />
                       <Switch
                         id={`${slot.slot_id}`}

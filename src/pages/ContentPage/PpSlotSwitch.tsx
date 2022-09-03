@@ -50,7 +50,7 @@ const PpSlotSwitch: FunctionComponent<PpSlotSwitchProps> = ({ slot }) => {
   } = useContent();
 
   const countError = useMemo(
-    () => Sum(slot.binded_pps) > slot.slot_count,
+    () => Sum(slot.binded_pps) !== slot.slot_count,
     [slot]
   );
 

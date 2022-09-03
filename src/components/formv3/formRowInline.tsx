@@ -17,12 +17,25 @@ const FormRowInlineWrapper = styled.div`
 `;
 interface IFormRowInline {
   inputNames: Array<string>;
+  inputType: string;
+  edit?: boolean;
 }
-const FormRowInline: FC<IFormRowInline> = ({ inputNames }) => {
+const FormRowInline: FC<IFormRowInline> = ({
+  inputNames,
+  inputType,
+  edit,
+}): JSX.Element => {
   return (
     <FormRowInlineWrapper>
-      <FormRow inputName={inputNames[0]} label={"비밀번호"} />
       <FormRow
+        edit={edit}
+        inputType={inputType}
+        inputName={inputNames[0]}
+        label={"비밀번호"}
+      />
+      <FormRow
+        edit={edit}
+        inputType={inputType}
         inputName={inputNames[1]}
         label={"비밀번호 확인"}
         desc="공백없이 8~15글자의 영문 대소문자, 숫자, 일부 특수기호만을 조합해 만들어 주세요 (사용가능한 특수기호 : !@#$%^&*()_+=><)"

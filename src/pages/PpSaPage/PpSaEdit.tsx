@@ -13,11 +13,11 @@ interface IPpsaEdit {
 const PpSaEdit = () => {
   const { editedPPsa } = usePPsa();
   const location = useLocation();
-  const { domain, name, scrap_time } = location.state as IPpsaEdit;
+  const { id, domain, name, scrap_time } = location.state as IPpsaEdit;
   const navigate = useNavigate();
   const editPPsa = async (data: any) => {
+    console.log("PpsaEdit function data: ", data);
     const { name, domain, scrap_time } = data;
-    const { id } = location.state as IPpsaEdit;
     const resultCode = await editedPPsa(id, name, domain, scrap_time);
     if (resultCode === 200) {
       navigate(-1);

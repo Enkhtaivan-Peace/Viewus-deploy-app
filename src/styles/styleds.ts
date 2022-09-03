@@ -1,5 +1,5 @@
 import { css } from "styled-components";
-import { SearchType } from "components/searchInput/SearchInput";
+import { ListType } from "components/ComponentsType";
 /**
  * 상속시킬 스타일(css) 정의 파일
  */
@@ -174,15 +174,15 @@ export const InputPadding = css<{
 }>`
   padding: ${props => {
     switch (props.styleType) {
-      case "normal":
+      case ListType.NORMAL:
         return "6px";
-      case "switched":
+      case ListType.SWITCHED:
         return "8px 12px";
-      case "singleClicked":
+      case ListType.SINGLECLICKED:
         return "8px 12px";
-      case "login":
+      case ListType.LOGIN:
         return "16px 12px";
-      case "contentList":
+      case ListType.CONTENTLIST:
         return "8px 12px";
       default:
         return "10px";
@@ -195,11 +195,11 @@ export const InputFontSize = css<{
 }>`
   font-size: ${props => {
     switch (props.styleType) {
-      case "login":
+      case ListType.LOGIN:
         return "14px";
-      case "switched":
+      case ListType.SWITCHED:
         return "8px";
-      case "contentList":
+      case ListType.CONTENTLIST:
         return "8px";
       default:
         return "14px";
@@ -211,9 +211,9 @@ export const InputBorder = css<{
 }>`
   border: ${props => {
     switch (props.styleType) {
-      case "login":
+      case ListType.LOGIN:
         return "1px solid #E0E0E0";
-      case "contentList":
+      case ListType.CONTENTLIST:
         return "1px solid #E0E0E0";
       default:
         return "1px solid #E0E0E0";
@@ -225,9 +225,9 @@ export const InputBorderRadius = css<{
 }>`
   border-radius: ${props => {
     switch (props.styleType) {
-      case "switched":
+      case ListType.SWITCHED:
         return `100px`;
-      case "contentList":
+      case ListType.CONTENTLIST:
         return "100px";
       default:
         return `3px`;

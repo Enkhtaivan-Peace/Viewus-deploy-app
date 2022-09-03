@@ -12,3 +12,15 @@ const layers: {
 };
 
 export default layers;
+
+export function addLayer(
+  key: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  layer: React.LazyExoticComponent<React.ComponentType<any>>
+) {
+  layers[key] = layer;
+}
+
+export function getLayer(key: string) {
+  return layers[key];
+}

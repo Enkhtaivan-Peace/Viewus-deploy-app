@@ -11,6 +11,7 @@ export enum RadioType {
 export enum ButtonType {
   NORMAL = "normal",
   BORDER = "border",
+  NONE = "none",
 }
 
 export enum ButtonColor {
@@ -51,6 +52,9 @@ export enum ButtonSize {
   SEARCH = "search",
   CONTENT_PP = "CONTENT_PP",
   PP_Add = "PP_Add",
+  POPUP = "popup",
+  COPY_POPUP = "copy_popup",
+  COPY_POPUP_2 = "copy_popup_2",
 }
 
 export enum ButtonIcon {
@@ -68,6 +72,7 @@ export enum ButtonIcon {
   TV = "TV",
   SHARE = "Share",
   LIST = "List",
+  COPY = "copy",
 }
 
 export enum CommmonSVGType {
@@ -134,4 +139,5 @@ export enum ListType {
   SWITCHED = "switched",
   SINGLECLICKED = "singleClicked",
   CONTENTLIST = "contentList",
+  LOGIN = "login",
 }

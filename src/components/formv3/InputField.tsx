@@ -1,3 +1,4 @@
+import { ListType } from "components/ComponentsType";
 import React, { FC } from "react";
 import { useFormContext } from "react-hook-form";
 import styled from "styled-components";
@@ -15,7 +16,11 @@ const InputField: FC<IFormRow> = ({ inputName }): JSX.Element => {
 
   return (
     <InputFieldWrapper>
-      <Input inputSize="400px" styleType="login" {...register(inputName)} />
+      <Input
+        inputSize="400px"
+        styleType={ListType.LOGIN}
+        {...register(inputName)}
+      />
       <InputError inputName={inputName} />
     </InputFieldWrapper>
   );

@@ -19,6 +19,7 @@ import useCustomers from "./store/customersHook";
 import { usePageContext } from "../pageCtx/PageContext";
 import { useDeletePopup } from "../../components/popup/popupHook";
 import { CusText } from "components/ui/typography";
+import { useIconPopup } from "components/popup/popupHook";
 
 const CustomerBtn = styled.div`
   display: flex;
@@ -46,9 +47,25 @@ const Customer: FC<ICustomer> = ({ id, user_name, email, created_at }) => {
     () => (created_at ? moment(created_at).format("YYYY-MM-DD") : ""),
     [created_at]
   );
-
+  const { showIconPopup } = useIconPopup();
   const handleDelete = () => {
-    openDeletePopup("삭제 하시겠습니까?", `[${user_name}]`, runDeleteCustomer);
+    // openDeletePopup(
+    //   `[${user_name}]`,
+    //   "./images/pop_ico_del.png",
+    //   "삭제 하시겠습니까?",
+    //   runDeleteCustomer
+    // );
+    showIconPopup(
+      "./images/pop_ico_del.png",
+      "삭제 하시겠습니까?",
+      [
+        { text: "취소", state: ButtonState.NO },
+        { text: "삭제", state: ButtonState.OK },
+      ],
+      runDeleteCustomer,
+      `[${user_name}]`,
+      true
+    );
   };
 
   return (

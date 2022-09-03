@@ -1,6 +1,11 @@
-import Button from "components/ui/Button";
-import React, { useMemo } from "react";
-import { ButtonType, ButtonSize, ButtonColor } from "components/ComponentsType";
+import Button, { IButtonProps } from "components/ui/Button";
+import React from "react";
+import {
+  ButtonColor,
+  ButtonIcon,
+  ButtonSize,
+  ButtonType,
+} from "components/ComponentsType";
 import { ButtonBody, DividerPpName, HeaderTitleBox } from "../style";
 import useContent from "../store/contentHook";
 import { CusText } from "components/ui/typography";
@@ -9,15 +14,15 @@ import { State } from "store";
 import useLoading from "commons/loading/store/loadingHook";
 import LoadingView from "commons/loading/LoadingView";
 import usePPsa from "pages/PpSaPage/store/ppsaHook";
-import { IBindedPPs } from "../store/contentVo";
-import { useGridPopup } from "components/popup/popupHook";
+import { useIconPopup } from "components/popup/popupHook";
+
 const Panel1Header = (props: { headerName: string }) => {
   const { showPPToP2, clickedPpId, fetchSlotSettings, saveSlotSettings } =
     useContent();
   const { fetchPPsa } = usePPsa();
-  const { GridPopup } = useGridPopup();
   const { slotSettings } = useSelector((state: State) => state.content);
   const { on, off } = useLoading();
+  const { showIconPopup } = useIconPopup();
   const handlerSaveSettings = async () => {
     on();
     const newData = slotSettings.filter(slot => slot.binded_pps.length > 0);
@@ -28,7 +33,7 @@ const Panel1Header = (props: { headerName: string }) => {
       el.binded_pps.map(e => {
         plus += e.slot_pp_count as number;
       });
-      if (el.slot_count < plus) {
+      if (el.slot_count !== plus) {
         red = true;
       }
       plus = 0;
@@ -36,14 +41,20 @@ const Panel1Header = (props: { headerName: string }) => {
 
     if (red) {
       off();
-      GridPopup("콘텐츠 수량을 다시 확인 해주세요");
+      showIconPopup(
+        "./images/icon/ico_exclamation.png",
+        "콘텐츠 수량을 다시 확인 해주세요"
+      );
     } else {
       const resData = await saveSlotSettings(newData);
       if (resData === 200) {
         off();
         fetchPPsa("page=0&length=30");
         fetchSlotSettings(clickedPpId);
-        GridPopup("슬롯 정보가 저장되었습니다.");
+        showIconPopup(
+          "./images/icon/ico_check.png",
+          "슬롯 정보가 저장되었습니다."
+        );
       } else {
         off();
         alert(resData);

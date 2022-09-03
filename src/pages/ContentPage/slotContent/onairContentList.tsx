@@ -1,22 +1,15 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Wrapper, Text, Position } from "styles/components";
+import React, { useEffect, useState } from "react";
+import { Wrapper } from "styles/components";
 import useContent from "../store/contentHook";
 import ContentItem, {
   ContentType,
 } from "../../../components/content/contentItem";
 import List from "../../../components/ui/List";
 import PanelHeader from "../Panel2/PanelHeader";
-import {
-  PpSlotBody1,
-  OneAirEditBody,
-  OneAirTagBody,
-  Tag_1,
-  TagBody,
-} from "../style";
+import { PpSlotBody1 } from "../style";
 import { slotTypeName } from "../PpSlotBody";
 import { IBindedPPs } from "../store/contentVo";
-import { CusText } from "components/ui/typography";
-import NumberTag from "./numberTag";
+import OnAirEdit from "./onAirEdit";
 
 interface ContentListProps {
   type: ContentType.View | ContentType.Edit;
@@ -55,7 +48,7 @@ const OnairContentList = ({ type }: ContentListProps) => {
           slot_pp_count,
           pp_id,
           hasError:
-            slotContentList.filter(el => el.pp_id === pp_id).length >
+            slotContentList.filter(el => el.pp_id === pp_id).length !==
             (slot_pp_count as number),
         }))
       );
@@ -79,37 +72,7 @@ const OnairContentList = ({ type }: ContentListProps) => {
   return (
     <PpSlotBody1>
       {type === ContentType.Edit ? (
-        <OneAirEditBody>
-          <PanelHeader
-            error={
-              selectedSlot && slotContentList?.length > selectedSlot?.slot_count
-            }
-            title={`유통중인 콘텐 목록`}
-            text={`${slotContentList?.length}/${selectedSlot?.slot_count}`}
-          />
-          <Wrapper margin="0 6px">
-            <Position gap="10px">
-              {selectedSlot?.binded_pps ? (
-                selectedSlot?.binded_pps.map((pps, idx: number) => {
-                  const count = pps.slot_pp_count;
-                  const slotLen = slotContentList.filter(
-                    el => el.pp_id === pps.pp_id
-                  ).length;
-                  return (
-                    <NumberTag
-                      key={"tag" + idx}
-                      label={pps.pp_name!}
-                      count={count!}
-                      slotLen={slotLen}
-                    />
-                  );
-                })
-              ) : (
-                <div></div>
-              )}
-            </Position>
-          </Wrapper>
-        </OneAirEditBody>
+        <OnAirEdit />
       ) : (
         <PanelHeader
           title={`${slotTypeName(selectedSlot?.slot_type)} 유통 목록`}

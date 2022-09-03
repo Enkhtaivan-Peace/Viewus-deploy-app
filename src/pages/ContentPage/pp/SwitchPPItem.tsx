@@ -43,7 +43,15 @@ const SwitchPPItem = ({
 
   const handleChecked = (event: boolean, data: IResPPsa) => {
     const { id, name } = data;
+    let bind_id: number | undefined;
+    switchedList.map(el => {
+      if (el.pp_id === id) {
+        bind_id = el.bind_id;
+      }
+      return bind_id;
+    });
     const newData = {
+      bind_id: bind_id,
       pp_id: id,
       pp_name: name,
       slot_pp_count: 1,

@@ -95,7 +95,7 @@ export const apiSaveSlotSettings = createAppThunk<
   return res.data;
 });
 
-export const apiSlotCopy = createAppThunk<ICopyContentSlot, string>(
+export const apiSlotCopy = createAppThunk<ICopyContentSlot, number>(
   `${name}/apiSlotCopy`,
   async (params, thunkApi) => {
     const res = await Http.get<IRes<ICopyContentSlot>>(
@@ -319,9 +319,17 @@ const contentSlice = createSlice({
       if (action.payload.event === true) {
         state.switchedList.push(action.payload.data);
       } else {
-        state.switchedList = state.switchedList.filter(
-          el => el.pp_id !== action.payload.data.pp_id
-        );
+        if (!action.payload.data.bind_id) {
+          state.switchedList = state.switchedList.filter(
+            el => el.pp_id !== action.payload.data.pp_id
+          );
+        } else {
+          state.switchedList.map(el => {
+            if (el.bind_id === action.payload.data.bind_id) {
+              el.bind_crud = "delete";
+            }
+          });
+        }
       }
     },
     rdxSwitchedListToPPlist(state: IContentState, action: PayloadAction) {

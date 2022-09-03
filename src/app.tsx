@@ -7,7 +7,6 @@ import LoadingView from "commons/loading/LoadingView";
 import Layer from "commons/layers/LayerController";
 import MainRouters from "routers";
 import { BrowserRouter } from "react-router-dom";
-import DeletePopup from "components/popup/display/DeletePopup";
 import { PageProvider } from "pages/pageCtx/PageContext";
 
 function RootApp(): JSX.Element {

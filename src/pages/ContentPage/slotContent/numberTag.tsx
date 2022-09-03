@@ -13,7 +13,7 @@ const NumberTag: React.FC<INumberTag> = ({
   slotLen,
 }): JSX.Element => {
   const checkSlotLength = (slotLen: any): string => {
-    let color = slotLen > (count as number) ? "#FF0000" : "#000";
+    let color = slotLen !== (count as number) ? "#FF0000" : "#000";
     return color;
   };
   const checkText = (): string => {

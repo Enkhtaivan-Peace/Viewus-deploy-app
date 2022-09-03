@@ -2,8 +2,9 @@ import React, { FC } from "react";
 import InputField from "./InputField";
 import styled from "styled-components";
 import { Position, Wrapper } from "styles/components";
-import { CusText } from "components/ui/typography";
-import { FontFamilyKIND } from "components/ComponentsType";
+import { FormLabel, FormDesc } from "./formTypography";
+import SelectBox from "components/ui/SelectBox";
+import { selectOption } from "./formFields";
 import { useFormContext } from "react-hook-form";
 const FormRowWrapper = styled.div`
   width: auto;
@@ -11,41 +12,61 @@ const FormRowWrapper = styled.div`
   margin: 5px 0;
   background: #f5f5f5;
 `;
-const Label = styled.label`
-  display: flex;
-  justify-content: flex-end;
-  width: 136px;
-  margin-right: 15px;
-`;
-const Desc = styled.label`
-  display: flex;
-  justify-content: flex-start;
-  margin-left: 15px;
-`;
 
 interface IFormRow {
-  inputName: string;
   label: string;
   desc?: string;
   inline?: boolean;
+  inputName: string;
+  inputType: string;
+  edit?: boolean;
+  defaultValue?: any;
 }
-const FormRow: FC<IFormRow> = ({ inputName, label, desc }): JSX.Element => {
-  const {
-    formState: { isValid },
-    getFieldState,
-  } = useFormContext();
+const FormRow: FC<IFormRow> = ({
+  inputType,
+  inputName,
+  label,
+  desc,
+  edit,
+  defaultValue,
+  ...rest
+}): JSX.Element => {
+  const { register } = useFormContext();
+  console.log(`inputName=========>`, inputName);
+  const renderInputField = (inputType: string): JSX.Element => {
+    switch (inputType) {
+      case "text":
+        return <InputField inputName={inputName} />;
+      case "select":
+        return (
+          <>SelectBox</>
+          // <SelectBox
+          //   displayId="label"
+          //   valueId="value"
+          //   inputName={inputName}
+          //   listDropStyle
+          //   selectType={"id"}
+          //   data={selectOption}
+          //   edit={edit}
+          //   // placeholder={edit ? selectOption[0].label : ""}
+          //   // value={edit ? defaultValue.scrap_time : ""}
+          //   select={edit ? defaultValue.scrap_time : ""}
+          //   // {...rest}
+          //   register={register}
+          // />
+        );
+      default:
+        return <></>;
+    }
+  };
   return (
     <FormRowWrapper>
       <Wrapper column>
         <Wrapper>
           <Position>
-            <Label>
-              <CusText text={label} />
-            </Label>
-            <InputField inputName={inputName} />
-            <Desc>
-              <CusText text={desc!} size="sm" font={FontFamilyKIND.LIGHT} />
-            </Desc>
+            <FormLabel text={label} />
+            {renderInputField(inputType)}
+            <FormDesc text={desc!} />
           </Position>
         </Wrapper>
       </Wrapper>

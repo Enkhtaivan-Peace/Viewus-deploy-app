@@ -23,7 +23,7 @@ const useTableInstance = () => {
         await deletePPsa(id);
       }
     };
-    openDeletePopup("삭제 하시겠습니까?", name, runDelete);
+    // openDeletePopup("삭제 하시겠습니까?", name, runDelete);
   };
   const columns: Column<object>[] = React.useMemo(
     () => [

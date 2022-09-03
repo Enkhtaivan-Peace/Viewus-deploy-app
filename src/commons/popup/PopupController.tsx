@@ -3,7 +3,6 @@ import styled from "styled-components";
 import usePopup from "./store/absPopupHook";
 import { getPopup } from "./AbsPopupType";
 import Spinner from "../loading/display/Spinner";
-
 const PopupArea = styled.section`
   display: flex;
   position: fixed;
