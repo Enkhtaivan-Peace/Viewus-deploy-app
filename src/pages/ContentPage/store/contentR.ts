@@ -82,7 +82,16 @@ export const apiSearchSlotContentList = createAppThunk<
   const res = await Http.get<IRes<IResSlotContent[]>>(API_CONTENT, {
     params,
   });
-  thunkApi.dispatch(rdxSetAllContentList(res.data.content || []));
+  if (params.page) {
+    thunkApi.dispatch(
+      rdxSetAllContentList({
+        data: res.data.content || [],
+        page: `${params.page}`,
+      })
+    );
+  } else {
+    thunkApi.dispatch(rdxSetAllContentList({ data: res.data.content || [] }));
+  }
   return res.data;
 });
 export const apiSaveSlotSettings = createAppThunk<
@@ -181,9 +190,17 @@ const contentSlice = createSlice({
     },
     rdxSetAllContentList(
       state: IContentState,
-      action: PayloadAction<IResSlotContent[]>
+      action: PayloadAction<{ data: IResSlotContent[]; page?: string }>
     ) {
-      state.allContentList = action.payload;
+      if (action.payload.page) {
+        if (action.payload.data.length > 0) {
+          state.allContentList = state.allContentList.concat(
+            action.payload.data
+          );
+        }
+      } else {
+        state.allContentList = action.payload.data;
+      }
     },
     rdxToggleSwitch(
       state: IContentState,

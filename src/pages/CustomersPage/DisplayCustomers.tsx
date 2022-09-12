@@ -32,4 +32,4 @@ const DisplayCustomers: FC<any> = () => {
   );
 };
 
-export default DisplayCustomers;
+export default React.memo(DisplayCustomers);

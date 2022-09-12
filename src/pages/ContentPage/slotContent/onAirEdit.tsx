@@ -12,7 +12,7 @@ const OnAirEdit = () => {
         error={
           selectedSlot && slotContentList?.length > selectedSlot?.slot_count
         }
-        title={`유통중인 콘텐 목록`}
+        title={`유통중인 콘텐츠 목록`}
         text={`${slotContentList?.length}/${selectedSlot?.slot_count}`}
       />
       <Wrapper margin="0 6px">

@@ -6,6 +6,8 @@ import { PanelState } from "./store/contentVo";
 import { ButtonColor, ButtonType } from "../../components/ComponentsType";
 import Panel2 from "./Panel2/Panel2";
 import Panel1 from "./Panel1/Panel1";
+import { useIconPopup } from "components/popup/popupHook";
+import useLoading from "commons/loading/store/loadingHook";
 
 const PpSlot = () => {
   const {
@@ -15,15 +17,39 @@ const PpSlot = () => {
     selectedSlot,
     slotContentList,
   } = useContent();
+  const { showIconPopup } = useIconPopup();
+  const { on, off } = useLoading();
 
   const saveChangedContentList = async () => {
-    if (selectedSlot?.slot_id) {
-      const resCode = await saveSlotContentList({
-        slot_id: selectedSlot?.slot_id,
-        will_modify_contents: slotContentList,
-      });
-      if (resCode === 200) {
-        clearContentEditState();
+    on();
+    let isRed = false;
+    selectedSlot?.binded_pps.map(pps => {
+      const PpCount = pps.slot_pp_count;
+      const Content = slotContentList.filter(
+        li => li.pp_id === pps.pp_id
+      ).length;
+      if (PpCount !== Content) {
+        isRed = true;
+      }
+    });
+    if (isRed) {
+      off();
+      showIconPopup(
+        "warning",
+        "./images/icon/ico_exclamation.png",
+        "콘텐츠 수량을 다시 확인 해주세요"
+      );
+    } else {
+      if (selectedSlot?.slot_id) {
+        off();
+        const resCode = await saveSlotContentList({
+          slot_id: selectedSlot?.slot_id,
+          will_modify_contents: slotContentList,
+        });
+        if (resCode === 200) {
+          off();
+          clearContentEditState();
+        }
       }
     }
   };
@@ -63,4 +89,4 @@ const PpSlot = () => {
   );
 };
 
-export default PpSlot;
+export default React.memo(PpSlot);

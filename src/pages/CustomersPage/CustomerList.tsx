@@ -39,4 +39,4 @@ function CustomersPage(): JSX.Element {
   );
 }
 
-export default CustomersPage;
+export default React.memo(CustomersPage);

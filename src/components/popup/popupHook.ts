@@ -65,6 +65,7 @@ export function usePostCodePopup() {
 export function useIconPopup() {
   const dispatch = useDispatch();
   const showIconPopup = async (
+    type: string,
     icon: string,
     message: string,
     buttons?: IButton[],

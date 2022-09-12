@@ -6,28 +6,31 @@ import {
 import React from "react";
 import { IIconPopupData, PopupType } from "../PopupType";
 import styled from "styled-components";
-import { Position, Text, Wrapper } from "styles/components";
+import { Item, Position, Text, Wrapper } from "styles/components";
 import Button from "../../ui/Button";
 import { IButton } from "../../../commons/popup/store/absPopupVo";
 import { CusText } from "components/ui/typography";
 import { ButtonType } from "components/ComponentsType";
+import { PopupHeader, PopupWrapper, PopupBody } from "styles/layout";
 
 const IconComponent = styled.img<{
   iconName?: string;
+  isCloseBtn?: boolean;
 }>`
   width: 80px;
   height: 80px;
-  margin: auto;
+  margin-top: ${({ isCloseBtn }) => (isCloseBtn ? "0" : "20")}px;
+  margin-left: 160px;
+  margin-right: 160px;
 `;
-const PopupBody = styled.div`
-  text-align: center;
-`;
+
 const CloseButton = styled.button`
   color: #e3e3e3;
+  font-size: 18px;
   outline: none;
   border: none;
   background: transparent;
-  text-align: right;
+  float: right;
 `;
 const IconPopup = (): JSX.Element => {
   const { popupDo } = usePopupData<IIconPopupData>(PopupType.ICON);
@@ -36,27 +39,26 @@ const IconPopup = (): JSX.Element => {
     let border = buttons.length > 1 ? true : false;
     return border;
   };
-  console.log("popupdata+++++++++>", popupDo.data?.buttons?.length);
   return (
-    <AbsPopup type={PopupType.ICON}>
+    // <AbsPopup type={PopupType.ICON}>
+    <PopupWrapper>
       <Wrapper column>
         {popupDo.data?.isCloseBtn && (
-          <CloseButton onClick={() => close()}>x</CloseButton>
+          <PopupHeader>
+            <CloseButton onClick={() => close()}>x</CloseButton>
+          </PopupHeader>
         )}
-        <IconComponent src={popupDo.data?.icon} />
+        <IconComponent
+          isCloseBtn={popupDo.data?.isCloseBtn}
+          src={popupDo.data?.icon}
+        />
         <PopupBody>
-          <Text mgTop={20} align="center">
-            {popupDo.data?.title}
-          </Text>
-          <Text
-            mgTop={20}
-            mgBottom={20}
-            color="#363636"
-            size="xl"
-            align="center"
-          >
-            {popupDo.data?.message}
-          </Text>
+          <Position>
+            <CusText text={popupDo.data?.title} />
+          </Position>
+          <Position>
+            <CusText text={popupDo.data?.message} color="#363636" />
+          </Position>
         </PopupBody>
       </Wrapper>
       <Wrapper
@@ -75,7 +77,8 @@ const IconPopup = (): JSX.Element => {
           ))}
         </Position>
       </Wrapper>
-    </AbsPopup>
+    </PopupWrapper>
+    // </AbsPopup>
   );
 };
 

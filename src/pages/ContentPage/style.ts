@@ -201,11 +201,11 @@ export const TagBody = styled.div`
 export const OneAirTagBody = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  /* gap: 10px; */
   margin: 4px 0 3px 2px;
 `;
 export const Tag_1 = styled.div`
-  margin-right: 10px;
+  /* margin-right: 10px; */
   padding: 5px 16px 6px 17px;
   border-radius: 1px;
   border: solid 1px #dbdbdb;

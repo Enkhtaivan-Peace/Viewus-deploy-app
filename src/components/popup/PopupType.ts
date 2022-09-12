@@ -29,13 +29,11 @@ export interface ICopyPopupData {
 const Postcode = lazy(() => import("./display/DaumPostCode"));
 const Image = lazy(() => import("./display/ImagePopup"));
 const Grid = lazy(() => import("./display/GridPopup"));
-const DeletePopup = lazy(() => import("./display/DeletePopup"));
 const IconPopup = lazy(() => import("./display/IconPopup"));
 const CopyPopup = lazy(() => import("./display/CopyPopup"));
 
 addPopup(PopupType.POSTCODE, Postcode);
 addPopup(PopupType.IMAGE, Image);
 addPopup(PopupType.GRID, Grid);
-addPopup(PopupType.DELETEPOPUP, DeletePopup);
 addPopup(PopupType.ICON, IconPopup);
 addPopup(PopupType.COPY, CopyPopup);

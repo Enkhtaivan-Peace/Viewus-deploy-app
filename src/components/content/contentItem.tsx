@@ -6,7 +6,7 @@ import {
   SortDirection,
 } from "../../pages/ContentPage/store/contentVo";
 import { IconBtn, Position, Text } from "styles/components";
-import moment from "moment";
+import moment, { isDuration, now } from "moment";
 import {
   ButtonColor,
   ButtonIcon,
@@ -106,10 +106,25 @@ const ContentItem: FC<IContentItemProps> = ({
   pp_name,
 }) => {
   const { shareContent, deleteContent, changeContentSort } = useContent();
-  const formattedDate = useMemo(
-    () => (content_date ? moment(content_date).format("YYYY-MM-DD") : ""),
-    [content_date]
-  );
+
+  const timeConvert = useMemo(() => {
+    if (!content_date) return "";
+    const formattedDate = moment(content_date).format("YYYY-MM-DD");
+    const nowDate = moment(new Date());
+    const startDate = moment(content_date);
+    const duration = moment.duration(nowDate.diff(startDate));
+    const days = duration.days();
+    const hours = duration.hours();
+    const minutes = duration.minutes();
+    const timeDay = days === 0 ? "" : days + "일";
+    const timeHours = hours === 0 ? "" : hours + "시";
+    const timeMin = minutes + "분";
+    if (startDate >= nowDate || (days && minutes >= 1)) {
+      return `${formattedDate}`;
+    } else {
+      return `${timeDay} ${timeHours} ${timeMin}전`;
+    }
+  }, [content_date]);
 
   const shareItem = () => {
     shareContent(content_id);
@@ -155,7 +170,7 @@ const ContentItem: FC<IContentItemProps> = ({
             <Divider>|</Divider>
             PP 전체 카테고리
             <Divider>|</Divider>
-            {formattedDate}
+            {timeConvert}
           </Text>
         </Position>
       </TextWrapper>

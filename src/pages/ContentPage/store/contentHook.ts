@@ -52,7 +52,9 @@ export interface IUseContentReturn extends IContentState {
   searchContentList: (
     slot_id?: string | number,
     keyword?: string,
-    pp_id?: string
+    pp_id?: string,
+    length?: number | string,
+    page?: number | string
   ) => Promise<IResSlotContent[]>;
   saveSlotSettings: (data: IFetchSlotSettings[]) => Promise<number>;
   saveSlotContentList: (data: IReqPostSlotContent) => Promise<number>;
@@ -114,11 +116,15 @@ const useContent = () => {
   const searchContentList = async (
     slot_id: string | number,
     keyword?: string,
-    pp_id?: string
+    pp_id?: string,
+    length?: number | string,
+    page?: number | string
   ): Promise<IResSlotContent[]> => {
     const param: ISlotContentSearch = { slot_id };
     if (keyword) param.keyword = keyword;
     if (pp_id) param.pp_id = pp_id;
+    if (length) param.length = length;
+    if (page) param.page = page;
     const res = await apiResult(apiSearchSlotContentList, param);
     if (res && res.content) {
       return res.content;

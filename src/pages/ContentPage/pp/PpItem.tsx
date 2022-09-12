@@ -1,4 +1,4 @@
-import React, { FC } from "react";
+import React, { FC, useCallback, useMemo } from "react";
 import { CusText } from "components/ui/typography";
 import { IconBtn, Item, Position } from "styles/components";
 import styled from "styled-components";
@@ -16,8 +16,8 @@ interface IPpItem {
   id: number;
   name: string;
   binded_pp_count: number;
-  activeId: number;
   listType: string;
+  isSelected?: boolean;
   clickActiveId: (id: number) => void;
   handleChecked?: any;
 }
@@ -46,8 +46,8 @@ const PpItem: FC<IPpItem> = ({
   id,
   name,
   binded_pp_count,
+  isSelected,
   clickActiveId,
-  activeId,
   listType,
   handleChecked,
 }) => {
@@ -64,12 +64,15 @@ const PpItem: FC<IPpItem> = ({
         clickActiveId(id);
     }
   };
-  const classNames = (activeId: number, listType: string): string => {
-    if (listType === ListType.SWITCHED) {
-      return "";
-    }
-    return (activeId === id && "active-menu") || "";
-  };
+  const classNames = useCallback(
+    (isSelected: boolean, listType: string): string => {
+      if (listType === ListType.SWITCHED) {
+        return "";
+      }
+      return (isSelected && "active-menu") || "";
+    },
+    [isSelected, listType]
+  );
   const renderExtraItem = (listType: string): JSX.Element => {
     if (listType === ListType.SWITCHED) {
       const checkedItem = { id, name };
@@ -98,7 +101,10 @@ const PpItem: FC<IPpItem> = ({
     );
   };
   return (
-    <OneItem onClick={handleClick} className={classNames(activeId, listType)}>
+    <OneItem
+      onClick={handleClick}
+      className={classNames(isSelected!, listType)}
+    >
       <Item padding="xs">
         <Position yAxis="space-between">
           <Position gap="40px">
@@ -112,4 +118,4 @@ const PpItem: FC<IPpItem> = ({
   );
 };
 
-export default PpItem;
+export default React.memo(PpItem);

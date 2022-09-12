@@ -1,4 +1,4 @@
-import { FormEvent, FunctionComponent, useEffect, useMemo } from "react";
+import React, { FormEvent, FunctionComponent, useEffect, useMemo } from "react";
 import {
   ButtonColor,
   ButtonIcon,
@@ -208,4 +208,4 @@ const PpSlotSwitch: FunctionComponent<PpSlotSwitchProps> = ({ slot }) => {
   );
 };
 
-export default PpSlotSwitch;
+export default React.memo(PpSlotSwitch);

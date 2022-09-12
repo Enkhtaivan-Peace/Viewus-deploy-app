@@ -1,7 +1,7 @@
 import React, { FC } from "react";
 import { Text, Title } from "styles/components";
 interface TypoProps {
-  text: string;
+  text?: string;
   title?: boolean;
   font?: string;
   color?: string;

@@ -42,6 +42,7 @@ const Panel1Header = (props: { headerName: string }) => {
     if (red) {
       off();
       showIconPopup(
+        "warning",
         "./images/icon/ico_exclamation.png",
         "콘텐츠 수량을 다시 확인 해주세요"
       );
@@ -52,6 +53,7 @@ const Panel1Header = (props: { headerName: string }) => {
         fetchPPsa("page=0&length=30");
         fetchSlotSettings(clickedPpId);
         showIconPopup(
+          "warning",
           "./images/icon/ico_check.png",
           "슬롯 정보가 저장되었습니다."
         );
@@ -98,4 +100,4 @@ const Panel1Header = (props: { headerName: string }) => {
   );
 };
 
-export default Panel1Header;
+export default React.memo(Panel1Header);

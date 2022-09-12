@@ -48,4 +48,4 @@ const PpIndex: FC = (): JSX.Element => {
   );
 };
 
-export default PpIndex;
+export default React.memo(PpIndex);

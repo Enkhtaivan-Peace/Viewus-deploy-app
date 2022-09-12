@@ -51,4 +51,4 @@ const PpHeader: FC<IPpHeader> = ({
   return <></>;
 };
 
-export default PpHeader;
+export default React.memo(PpHeader);

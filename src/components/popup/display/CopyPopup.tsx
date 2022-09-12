@@ -52,7 +52,6 @@ const CopyPopup = (): JSX.Element => {
   const { popupDo } = usePopupData<ICopyPopupData>(PopupType.COPY);
   const { close } = useAbsPopupButton(PopupType.COPY);
   const ppName = popupDo.data?.pp_name as any;
-  console.log(ppName);
   return (
     <AbsPopup type={PopupType.COPY}>
       <CopyBody>

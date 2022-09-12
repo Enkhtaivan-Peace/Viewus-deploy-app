@@ -56,6 +56,7 @@ const Customer: FC<ICustomer> = ({ id, user_name, email, created_at }) => {
     //   runDeleteCustomer
     // );
     showIconPopup(
+      "delete",
       "./images/pop_ico_del.png",
       "삭제 하시겠습니까?",
       [

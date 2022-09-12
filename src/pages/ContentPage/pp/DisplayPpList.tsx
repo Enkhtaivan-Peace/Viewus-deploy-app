@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC, useCallback, useState } from "react";
 import { usePageContext } from "pages/pageCtx/PageContext";
 import { IResPPsa } from "pages/PpSaPage/store/ppsaVo";
 import PpItem from "./PpItem";
@@ -22,22 +22,25 @@ const RenderDataList: FC<IRenderDataList> = ({
     return item.binded_pp_count > 0;
   }
 
-  const filteredDataList = (listType: string): IResPPsa[] => {
-    if (listType === ListType.SINGLECLICKED) {
-      const filteredList = data?.length > 0 && data.filter(checkPPCount);
-      return filteredList as IResPPsa[];
-    }
-    return data;
-  };
+  const filteredDataList = useCallback(
+    (listType: string): IResPPsa[] => {
+      if (listType === ListType.SINGLECLICKED) {
+        const filteredList = data?.length > 0 && data.filter(checkPPCount);
+        return filteredList as IResPPsa[];
+      }
+      return data;
+    },
+    [data, listType]
+  );
   const realDataList = filteredDataList(listType);
 
   return (
     <>
-      {realDataList ? (
+      {realDataList?.length > 0 ? (
         realDataList?.map((item: IResPPsa, idx: number) => (
           <PpItem
             key={idx}
-            activeId={activeId}
+            isSelected={activeId === item.id}
             clickActiveId={setActiveId}
             handleChecked={setCheckedList}
             {...item}
@@ -76,4 +79,4 @@ const DisplayPpList: FC<IDisplayPpList> = ({ listType }): JSX.Element => {
   );
 };
 
-export default DisplayPpList;
+export default React.memo(DisplayPpList);

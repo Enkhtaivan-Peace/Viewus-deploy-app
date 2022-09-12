@@ -69,6 +69,8 @@ export type ISlotContentSearch = {
   slot_id: string | number;
   keyword?: string;
   pp_id?: string;
+  length?: number | string;
+  page?: string | number;
 };
 
 export enum PanelState {

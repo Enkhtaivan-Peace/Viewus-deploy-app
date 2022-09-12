@@ -46,10 +46,7 @@ const Switch = (props: ISwitch) => {
       checkedIcon={<CheckedText>사용</CheckedText>}
       onChange={(checked, event, id) => {
         setValue(checked);
-
-        if (props.change) {
-          props.change(checked);
-        }
+        props.change && props.change(checked);
       }}
       name={props.name}
       checked={value}
@@ -61,4 +58,4 @@ const Switch = (props: ISwitch) => {
     />
   );
 };
-export default Switch;
+export default React.memo(Switch);

@@ -1,5 +1,5 @@
 /* eslint-disable react/jsx-key */
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import useContent from "./store/contentHook";
 import Panel1Header from "./Panel1/Panel1Header";
 import { ButtonColor, ButtonSize } from "components/ComponentsType";
@@ -138,4 +138,4 @@ const PpSlotBody = () => {
   );
 };
 
-export default PpSlotBody;
+export default React.memo(PpSlotBody);

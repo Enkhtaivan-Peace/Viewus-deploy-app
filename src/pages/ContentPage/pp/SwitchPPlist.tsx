@@ -65,4 +65,4 @@ const SwitchPPlist = () => {
   );
 };
 
-export default SwitchPPlist;
+export default React.memo(SwitchPPlist);

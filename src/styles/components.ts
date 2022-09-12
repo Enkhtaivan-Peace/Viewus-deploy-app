@@ -489,8 +489,8 @@ export const Wrapper = styled.div<{
   margin: ${props => (props.margin ? props.margin : "0")};
   margin-top: ${props => (props.resMt ? "5" : "0")}px;
   background: ${props => (props.bg ? props.bg : "transparent")};
-  border-top: ${props => (props.borderT ? "1px solid #e0e0e0" : "none")};
-  border-bottom: ${props => (props.borderB ? "1px solid #e0e0e0" : "none")};
+  border-top: ${props => (props.borderT ? "1px solid #C1C1C1" : "none")};
+  border-bottom: ${props => (props.borderB ? "1px solid #C1C1C1" : "none")};
   overflow: ${props => (props.overflow ? props.overflow : "")};
 
   @media (max-width: 1430px) {
@@ -563,6 +563,7 @@ export const Item = styled.div<{
   border?: string;
   borderRadius?: string;
 }>`
+  display: block;
   ${Padding};
   margin: ${props => (props.margin ? props.margin : "0")};
   width: ${props => (props.width ? props.width : "auto")};

@@ -22,4 +22,4 @@ const ErrorView: FC<IErrorView> = ({ mt, first, text }): JSX.Element => {
   );
 };
 
-export default ErrorView;
+export default React.memo(ErrorView);

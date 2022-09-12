@@ -46,4 +46,4 @@ const SlotHeader = ({ title, buttons }: SlotHeaderProps) => {
   );
 };
 
-export default SlotHeader;
+export default React.memo(SlotHeader);

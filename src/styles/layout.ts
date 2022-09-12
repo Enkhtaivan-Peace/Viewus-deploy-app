@@ -8,8 +8,7 @@ import styled from "styled-components";
 // 윈도우 팝업 스타일
 export const PopupWrapper = styled.div`
   overflow-y: auto;
-  padding: 0 20px 120px;
-
+  background: #fff;
   .content {
     position: relative;
     padding-top: 15px;
@@ -25,7 +24,7 @@ export const PopupHeader = styled.section`
   position: relative;
   background-color: #fff;
   z-index: 99;
-
+  padding-right: 5px;
   &.is-scroll {
     top: -100%;
   }
@@ -41,3 +40,9 @@ export const PopupHeader = styled.section`
     transition: all 0.5s ease-in-out;
   }
 `;
+export const PopupBody = styled.div`
+  margin: 0 auto;
+  padding: 40px;
+`;
+
+export const Center = styled.div``;
